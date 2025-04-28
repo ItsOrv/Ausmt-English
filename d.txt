@@ -56,3 +56,13 @@
 - نوع پرداخت (حضوری یا کارت به کارت)  
 - نحوه پرداخت (قسطی یا کامل)  
 - وضعیت تأیید پرداخت  
+- لینک عکس فیش (در صورت وجود)  
+- وضعیت پرداخت (قسط اول و دوم)
+
+### اطلاعات فایل `.env`:
+```
+API_ID=xxxxxx
+API_HASH=xxxxxxxxxxxxxxxxxxxxxxxxxxxx
+BOT_TOKEN=xxxxxxxxxxxxxxxxxxxxxxxx
+ADMIN_ID=123456789
+CARD_NUMBER=6219-xxxx-xxxx-xxxx
