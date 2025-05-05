@@ -13,3 +13,12 @@
 
 ## نیازمندی‌ها
 
+- Python 3.7 یا بالاتر
+- Telethon
+- SQLite3
+- python-dotenv
+- pandas
+- openpyxl
+
+## نصب و راه‌اندازی
+
