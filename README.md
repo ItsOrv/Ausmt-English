@@ -22,3 +22,13 @@
 
 ## نصب و راه‌اندازی
 
+1. نصب پکیج‌های مورد نیاز:
+
+```bash
+pip install telethon python-dotenv pandas openpyxl
+```
+
+2. کپی فایل `.env.example` به `.env` و تنظیم مقادیر مورد نیاز:
+
+```bash
+cp .env.example .env
