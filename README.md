@@ -32,3 +32,12 @@ pip install telethon python-dotenv pandas openpyxl
 
 ```bash
 cp .env.example .env
+```
+
+3. ویرایش فایل `.env` و تنظیم موارد زیر:
+   - اطلاعات API تلگرام (`API_ID`, `API_HASH`, `BOT_TOKEN`)
+   - شناسه تلگرام ادمین (`ADMIN_ID`)
+   - اطلاعات پرداخت کارت به کارت
+   - مسیر فایل اکسل دانشجویان
+
+4. اجرای ربات:
