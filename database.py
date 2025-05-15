@@ -8,3 +8,13 @@ logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
 )
+logger = logging.getLogger(__name__)
+
+class Database:
+    def __init__(self, db_name="language_courses.db"):
+        """Initialize database connection and create tables if they don't exist."""
+        self.conn = sqlite3.connect(db_name)
+        self.cursor = self.conn.cursor()
+        self._create_tables()
+    
+    def _create_tables(self):
