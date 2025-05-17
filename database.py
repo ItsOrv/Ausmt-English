@@ -18,3 +18,12 @@ class Database:
         self._create_tables()
     
     def _create_tables(self):
+        """Create necessary tables if they don't exist."""
+        # Terms table
+        self.cursor.execute('''
+        CREATE TABLE IF NOT EXISTS terms (
+            id INTEGER PRIMARY KEY,
+            name TEXT NOT NULL,
+            description TEXT
+        )
+        ''')
