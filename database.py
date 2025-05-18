@@ -27,3 +27,13 @@ class Database:
             description TEXT
         )
         ''')
+        
+        # Teachers table
+        self.cursor.execute('''
+        CREATE TABLE IF NOT EXISTS teachers (
+            id INTEGER PRIMARY KEY,
+            name TEXT NOT NULL,
+            term_id INTEGER,
+            bio TEXT,
+            FOREIGN KEY (term_id) REFERENCES terms(id)
+        )
