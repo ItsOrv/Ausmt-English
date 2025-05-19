@@ -37,3 +37,12 @@ class Database:
             bio TEXT,
             FOREIGN KEY (term_id) REFERENCES terms(id)
         )
+        ''')
+        
+        # Courses table
+        self.cursor.execute('''
+        CREATE TABLE IF NOT EXISTS courses (
+            id INTEGER PRIMARY KEY,
+            term_id INTEGER,
+            teacher_id INTEGER,
+            day TEXT,
