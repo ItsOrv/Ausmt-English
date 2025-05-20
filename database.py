@@ -46,3 +46,12 @@ class Database:
             term_id INTEGER,
             teacher_id INTEGER,
             day TEXT,
+            time TEXT,
+            location TEXT,
+            topics TEXT,
+            price INTEGER,
+            FOREIGN KEY (term_id) REFERENCES terms(id),
+            FOREIGN KEY (teacher_id) REFERENCES teachers(id)
+        )
+        ''')
+        
