@@ -55,3 +55,13 @@ class Database:
         )
         ''')
         
+        # Users table
+        self.cursor.execute('''
+        CREATE TABLE IF NOT EXISTS users (
+            telegram_id INTEGER PRIMARY KEY,
+            student_id TEXT UNIQUE,
+            first_name TEXT,
+            last_name TEXT,
+            registration_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+        ''')
