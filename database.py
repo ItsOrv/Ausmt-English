@@ -65,3 +65,12 @@ class Database:
             registration_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )
         ''')
+        
+        # Registrations table
+        self.cursor.execute('''
+        CREATE TABLE IF NOT EXISTS registrations (
+            id INTEGER PRIMARY KEY,
+            telegram_id INTEGER,
+            student_id TEXT,
+            course_id INTEGER,
+            term_id INTEGER,
