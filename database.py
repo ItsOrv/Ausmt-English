@@ -84,3 +84,12 @@ class Database:
             registration_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
             FOREIGN KEY (telegram_id) REFERENCES users(telegram_id),
             FOREIGN KEY (course_id) REFERENCES courses(id),
+            FOREIGN KEY (term_id) REFERENCES terms(id),
+            FOREIGN KEY (teacher_id) REFERENCES teachers(id)
+        )
+        ''')
+        
+        # FAQ table
+        self.cursor.execute('''
+        CREATE TABLE IF NOT EXISTS faq (
+            id INTEGER PRIMARY KEY,
