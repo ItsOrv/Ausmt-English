@@ -93,3 +93,12 @@ class Database:
         self.cursor.execute('''
         CREATE TABLE IF NOT EXISTS faq (
             id INTEGER PRIMARY KEY,
+            question TEXT NOT NULL,
+            answer TEXT NOT NULL
+        )
+        ''')
+        
+        # About info table
+        self.cursor.execute('''
+        CREATE TABLE IF NOT EXISTS about (
+            id INTEGER PRIMARY KEY,
