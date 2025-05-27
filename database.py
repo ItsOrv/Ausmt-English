@@ -102,3 +102,13 @@ class Database:
         self.cursor.execute('''
         CREATE TABLE IF NOT EXISTS about (
             id INTEGER PRIMARY KEY,
+            title TEXT NOT NULL,
+            content TEXT NOT NULL
+        )
+        ''')
+        
+        self.conn.commit()
+    
+    def add_sample_data(self):
+        """Add sample data to the database for testing purposes."""
+        # Sample terms
