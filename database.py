@@ -112,3 +112,12 @@ class Database:
     def add_sample_data(self):
         """Add sample data to the database for testing purposes."""
         # Sample terms
+        terms = [
+            (1, "ترم 1 زبان", "دوره مقدماتی زبان انگلیسی"),
+            (2, "ترم 2 زبان", "دوره پیش‌متوسطه زبان انگلیسی"),
+            (3, "ترم 3 زبان", "دوره متوسطه زبان انگلیسی"),
+            (4, "ترم 4 زبان", "دوره پیشرفته زبان انگلیسی")
+        ]
+        self.cursor.executemany("INSERT OR IGNORE INTO terms (id, name, description) VALUES (?, ?, ?)", terms)
+        
+        # Sample teachers
