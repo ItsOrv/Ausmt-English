@@ -121,3 +121,13 @@ class Database:
         self.cursor.executemany("INSERT OR IGNORE INTO terms (id, name, description) VALUES (?, ?, ?)", terms)
         
         # Sample teachers
+        teachers = [
+            (1, "دکتر محمدی", 1, "دکترای آموزش زبان انگلیسی از دانشگاه تهران"),
+            (2, "دکتر علوی", 1, "دکترای زبان شناسی از دانشگاه شیراز"),
+            (3, "استاد رضایی", 2, "کارشناسی ارشد مترجمی زبان انگلیسی"),
+            (4, "دکتر صادقی", 3, "دکترای زبان و ادبیات انگلیسی"),
+            (5, "استاد کریمی", 4, "مدرک DELTA از دانشگاه کمبریج")
+        ]
+        self.cursor.executemany("INSERT OR IGNORE INTO teachers (id, name, term_id, bio) VALUES (?, ?, ?, ?)", teachers)
+        
+        # Sample courses
