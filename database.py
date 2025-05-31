@@ -131,3 +131,12 @@ class Database:
         self.cursor.executemany("INSERT OR IGNORE INTO teachers (id, name, term_id, bio) VALUES (?, ?, ?, ?)", teachers)
         
         # Sample courses
+        courses = [
+            (1, 1, 1, "شنبه", "14:00-16:00", "کلاس 101", "گرامر پایه، مکالمه مقدماتی", 2500000),
+            (2, 1, 2, "یکشنبه", "10:00-12:00", "کلاس 102", "گرامر پایه، مکالمه مقدماتی", 2500000),
+            (3, 2, 3, "دوشنبه", "16:00-18:00", "کلاس 201", "مکالمه پیش‌متوسطه، درک مطلب", 3000000),
+            (4, 3, 4, "سه‌شنبه", "14:00-16:00", "کلاس 301", "مکالمه متوسطه، نوشتار", 3500000),
+            (5, 4, 5, "چهارشنبه", "18:00-20:00", "کلاس 401", "مکالمه پیشرفته، آمادگی آزمون", 4000000)
+        ]
+        self.cursor.executemany("INSERT OR IGNORE INTO courses (id, term_id, teacher_id, day, time, location, topics, price) VALUES (?, ?, ?, ?, ?, ?, ?, ?)", courses)
+        
