@@ -149,3 +149,13 @@ class Database:
             (5, "مدرک پایان دوره دارای اعتبار است؟", "بله، مدرک پایان دوره دارای مهر رسمی انجمن زبان دانشگاه است.")
         ]
         self.cursor.executemany("INSERT OR IGNORE INTO faq (id, question, answer) VALUES (?, ?, ?)", faqs)
+        
+        # About info
+        about_info = [
+            (1, "انجمن زبان دانشگاه", """انجمن زبان دانشگاه از سال 1390 با هدف ارتقای سطح زبان انگلیسی دانشجویان تأسیس شده است. 
+            مدرسین این انجمن از اساتید برجسته دانشگاه و دارای مدارک معتبر بین‌المللی هستند.
+            تاکنون بیش از 5000 دانشجو در دوره‌های مختلف انجمن شرکت کرده‌اند.""")
+        ]
+        self.cursor.executemany("INSERT OR IGNORE INTO about (id, title, content) VALUES (?, ?, ?)", about_info)
+        
+        self.conn.commit()
