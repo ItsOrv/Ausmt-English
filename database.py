@@ -159,3 +159,12 @@ class Database:
         self.cursor.executemany("INSERT OR IGNORE INTO about (id, title, content) VALUES (?, ?, ?)", about_info)
         
         self.conn.commit()
+    
+    def get_terms(self):
+        """Get all available terms."""
+        self.cursor.execute("SELECT id, name, description FROM terms")
+        return self.cursor.fetchall()
+    
+    def get_teachers_by_term(self, term_id):
+        """Get all teachers for a specific term."""
+        self.cursor.execute("SELECT id, name, bio FROM teachers WHERE term_id = ?", (term_id,))
