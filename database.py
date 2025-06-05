@@ -168,3 +168,13 @@ class Database:
     def get_teachers_by_term(self, term_id):
         """Get all teachers for a specific term."""
         self.cursor.execute("SELECT id, name, bio FROM teachers WHERE term_id = ?", (term_id,))
+        return self.cursor.fetchall()
+    
+    def get_course_details(self, term_id, teacher_id):
+        """Get course details for a specific term and teacher."""
+        self.cursor.execute("""
+        SELECT c.id, t.name, c.day, c.time, c.location, c.topics, c.price 
+        FROM courses c
+        JOIN terms t ON c.term_id = t.id
+        WHERE c.term_id = ? AND c.teacher_id = ?
+        """, (term_id, teacher_id))
