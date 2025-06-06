@@ -178,3 +178,12 @@ class Database:
         JOIN terms t ON c.term_id = t.id
         WHERE c.term_id = ? AND c.teacher_id = ?
         """, (term_id, teacher_id))
+        return self.cursor.fetchone()
+    
+    def register_user(self, telegram_id, student_id, first_name, last_name):
+        """Register a new user or update existing user."""
+        try:
+            self.cursor.execute("""
+            INSERT OR REPLACE INTO users (telegram_id, student_id, first_name, last_name)
+            VALUES (?, ?, ?, ?)
+            """, (telegram_id, student_id, first_name, last_name))
