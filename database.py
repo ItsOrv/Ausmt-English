@@ -187,3 +187,12 @@ class Database:
             INSERT OR REPLACE INTO users (telegram_id, student_id, first_name, last_name)
             VALUES (?, ?, ?, ?)
             """, (telegram_id, student_id, first_name, last_name))
+            self.conn.commit()
+            return True
+        except Exception as e:
+            logger.error(f"Error registering user: {e}")
+            return False
+    
+    def add_registration(self, telegram_id, student_id, course_id, term_id, teacher_id, payment_type, payment_method):
+        """Add a new course registration."""
+        try:
