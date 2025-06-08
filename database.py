@@ -196,3 +196,13 @@ class Database:
     def add_registration(self, telegram_id, student_id, course_id, term_id, teacher_id, payment_type, payment_method):
         """Add a new course registration."""
         try:
+            self.cursor.execute("""
+            INSERT INTO registrations 
+            (telegram_id, student_id, course_id, term_id, teacher_id, payment_type, payment_method)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+            """, (telegram_id, student_id, course_id, term_id, teacher_id, payment_type, payment_method))
+            self.conn.commit()
+            return self.cursor.lastrowid
+        except Exception as e:
+            logger.error(f"Error adding registration: {e}")
+            return None
