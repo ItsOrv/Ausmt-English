@@ -206,3 +206,12 @@ class Database:
         except Exception as e:
             logger.error(f"Error adding registration: {e}")
             return None
+    
+    def update_registration_receipt(self, registration_id, receipt_photo_link):
+        """Update a registration with receipt photo link."""
+        try:
+            self.cursor.execute("""
+            UPDATE registrations 
+            SET receipt_photo_link = ?
+            WHERE id = ?
+            """, (receipt_photo_link, registration_id))
