@@ -215,3 +215,13 @@ class Database:
             SET receipt_photo_link = ?
             WHERE id = ?
             """, (receipt_photo_link, registration_id))
+            self.conn.commit()
+            return True
+        except Exception as e:
+            logger.error(f"Error updating registration receipt: {e}")
+            return False
+    
+    def update_payment_status(self, registration_id, payment_status, is_first_payment=True):
+        """Update the payment status for a registration."""
+        try:
+            if is_first_payment:
