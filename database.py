@@ -225,3 +225,12 @@ class Database:
         """Update the payment status for a registration."""
         try:
             if is_first_payment:
+                self.cursor.execute("""
+                UPDATE registrations 
+                SET payment_status = ?, first_payment_confirmed = 1
+                WHERE id = ?
+                """, (payment_status, registration_id))
+            else:
+                self.cursor.execute("""
+                UPDATE registrations 
+                SET payment_status = ?, second_payment_confirmed = 1
