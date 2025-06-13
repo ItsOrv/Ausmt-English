@@ -234,3 +234,12 @@ class Database:
                 self.cursor.execute("""
                 UPDATE registrations 
                 SET payment_status = ?, second_payment_confirmed = 1
+                WHERE id = ?
+                """, (payment_status, registration_id))
+            self.conn.commit()
+            return True
+        except Exception as e:
+            logger.error(f"Error updating payment status: {e}")
+            return False
+    
+    def get_registration_by_id(self, registration_id):
