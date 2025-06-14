@@ -243,3 +243,13 @@ class Database:
             return False
     
     def get_registration_by_id(self, registration_id):
+        """Get registration details by ID."""
+        self.cursor.execute("""
+        SELECT r.*, u.first_name, u.last_name, c.price, t.name as teacher_name, tm.name as term_name
+        FROM registrations r
+        JOIN users u ON r.telegram_id = u.telegram_id
+        JOIN courses c ON r.course_id = c.id
+        JOIN teachers t ON r.teacher_id = t.id
+        JOIN terms tm ON r.term_id = tm.id
+        WHERE r.id = ?
+        """, (registration_id,))
