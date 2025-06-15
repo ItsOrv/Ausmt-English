@@ -253,3 +253,12 @@ class Database:
         JOIN terms tm ON r.term_id = tm.id
         WHERE r.id = ?
         """, (registration_id,))
+        return self.cursor.fetchone()
+    
+    def get_user_registrations(self, telegram_id):
+        """Get all registrations for a user."""
+        self.cursor.execute("""
+        SELECT r.id, tm.name as term_name, t.name as teacher_name, c.price, 
+               r.payment_status, r.first_payment_confirmed, r.second_payment_confirmed,
+               r.payment_type, r.payment_method, r.registration_date
+        FROM registrations r
