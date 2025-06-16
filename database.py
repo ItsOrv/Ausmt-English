@@ -262,3 +262,13 @@ class Database:
                r.payment_status, r.first_payment_confirmed, r.second_payment_confirmed,
                r.payment_type, r.payment_method, r.registration_date
         FROM registrations r
+        JOIN courses c ON r.course_id = c.id
+        JOIN teachers t ON r.teacher_id = t.id
+        JOIN terms tm ON r.term_id = tm.id
+        WHERE r.telegram_id = ?
+        ORDER BY r.registration_date DESC
+        """, (telegram_id,))
+        return self.cursor.fetchall()
+    
+    def get_pending_registrations(self):
+        """Get all pending registrations for admin review."""
