@@ -281,3 +281,12 @@ class Database:
         JOIN users u ON r.telegram_id = u.telegram_id
         JOIN courses c ON r.course_id = c.id
         JOIN teachers t ON r.teacher_id = t.id
+        JOIN terms tm ON r.term_id = tm.id
+        WHERE r.payment_status = 'pending'
+        ORDER BY r.registration_date ASC
+        """)
+        return self.cursor.fetchall()
+    
+    def get_faq(self):
+        """Get all FAQ items."""
+        self.cursor.execute("SELECT question, answer FROM faq")
