@@ -290,3 +290,13 @@ class Database:
     def get_faq(self):
         """Get all FAQ items."""
         self.cursor.execute("SELECT question, answer FROM faq")
+        return self.cursor.fetchall()
+    
+    def get_about(self):
+        """Get about information."""
+        self.cursor.execute("SELECT title, content FROM about")
+        return self.cursor.fetchone()
+    
+    def check_student_id(self, student_id):
+        """Check if a student ID exists in the database."""
+        # In a real application, this would check the Excel file
