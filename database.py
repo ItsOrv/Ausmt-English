@@ -300,3 +300,9 @@ class Database:
     def check_student_id(self, student_id):
         """Check if a student ID exists in the database."""
         # In a real application, this would check the Excel file
+        # For now, we'll simulate it with sample data
+        return True, "محمد", "احمدی"
+    
+    def close(self):
+        """Close the database connection."""
+        self.conn.close() 
