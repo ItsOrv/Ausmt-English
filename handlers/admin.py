@@ -11,3 +11,12 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+# Create database instance
+db = Database()
+
+# Admin state storage
+admin_state = {}
+
+async def register_admin_handlers(bot):
+    """Register all admin handlers."""
+    
