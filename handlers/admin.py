@@ -30,3 +30,12 @@ async def register_admin_handlers(bot):
         if sender_id != Config.ADMIN_ID:
             await event.respond("شما مجوز دسترسی به پنل ادمین را ندارید.")
             return
+        
+        admin_message = """🔐 **پنل مدیریت**
+
+به پنل مدیریت ربات ثبت‌نام دوره‌های زبان خوش آمدید.
+لطفا از منوی زیر گزینه مورد نظر خود را انتخاب کنید:"""
+        
+        await event.respond(admin_message, buttons=KeyboardManager.admin_menu())
+    
+    @bot.on(events.NewMessage(pattern='📊 مدیریت پرداخت‌ها'))
