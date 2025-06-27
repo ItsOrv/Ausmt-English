@@ -39,3 +39,12 @@ async def register_admin_handlers(bot):
         await event.respond(admin_message, buttons=KeyboardManager.admin_menu())
     
     @bot.on(events.NewMessage(pattern='📊 مدیریت پرداخت‌ها'))
+    async def manage_payments_handler(event):
+        """Handler for managing payments."""
+        sender = await event.get_sender()
+        sender_id = sender.id
+        
+        # Check if sender is admin
+        if sender_id != Config.ADMIN_ID:
+            return
+        
