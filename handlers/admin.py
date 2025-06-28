@@ -48,3 +48,13 @@ async def register_admin_handlers(bot):
         if sender_id != Config.ADMIN_ID:
             return
         
+        # Get pending registrations
+        pending_registrations = db.get_pending_registrations()
+        
+        if not pending_registrations:
+            await event.respond("در حال حاضر هیچ درخواست پرداخت در انتظار تأیید وجود ندارد.",
+                               buttons=KeyboardManager.back_to_main())
+            return
+        
+        # Format pending registrations
+        message = "**درخواست‌های پرداخت در انتظار تأیید:**\n\n"
