@@ -67,3 +67,13 @@ async def register_admin_handlers(bot):
             
             message += f"""--- درخواست شماره {i} ---
 نام: {first_name} {last_name}
+شماره دانشجویی: {student_id}
+دوره: {term_name} با استاد {teacher_name}
+نوع پرداخت: {payment_type} ({payment_info})
+مبلغ: {payment_amount:,} تومان
+
+"""
+        
+        message += "\nبرای بررسی جزئیات و تأیید/رد درخواست‌ها، از دکمه‌های ارسال شده در پیام‌های مربوط به هر درخواست استفاده کنید."
+        
+        await event.respond(message, buttons=KeyboardManager.back_to_main())
