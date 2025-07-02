@@ -77,3 +77,12 @@ async def register_admin_handlers(bot):
         message += "\nبرای بررسی جزئیات و تأیید/رد درخواست‌ها، از دکمه‌های ارسال شده در پیام‌های مربوط به هر درخواست استفاده کنید."
         
         await event.respond(message, buttons=KeyboardManager.back_to_main())
+    
+    @bot.on(events.NewMessage(pattern='📨 ارسال پیام گروهی'))
+    async def broadcast_message_handler(event):
+        """Handler for sending broadcast messages."""
+        sender = await event.get_sender()
+        sender_id = sender.id
+        
+        # Check if sender is admin
+        if sender_id != Config.ADMIN_ID:
