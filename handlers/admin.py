@@ -86,3 +86,12 @@ async def register_admin_handlers(bot):
         
         # Check if sender is admin
         if sender_id != Config.ADMIN_ID:
+            return
+        
+        admin_state[sender_id] = {'state': 'awaiting_broadcast_message'}
+        
+        await event.respond("""لطفا پیام خود را برای ارسال به همه کاربران ربات وارد کنید:
+
+برای لغو عملیات، دستور /cancel را ارسال کنید.""")
+    
+    @bot.on(events.NewMessage(func=lambda e: e.is_private and not e.text.startswith('/') and e.sender_id == Config.ADMIN_ID))
