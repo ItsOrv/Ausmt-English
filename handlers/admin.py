@@ -95,3 +95,13 @@ async def register_admin_handlers(bot):
 برای لغو عملیات، دستور /cancel را ارسال کنید.""")
     
     @bot.on(events.NewMessage(func=lambda e: e.is_private and not e.text.startswith('/') and e.sender_id == Config.ADMIN_ID))
+    async def admin_message_handler(event):
+        """Handler for processing admin messages."""
+        sender = await event.get_sender()
+        sender_id = sender.id
+        
+        # Check if admin is in broadcasting state
+        if sender_id in admin_state and admin_state[sender_id].get('state') == 'awaiting_broadcast_message':
+            # Get broadcast message
+            broadcast_message = event.text
+            
