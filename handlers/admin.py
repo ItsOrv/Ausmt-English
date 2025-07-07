@@ -114,3 +114,13 @@ async def register_admin_handlers(bot):
 {broadcast_message}
 
 آیا از ارسال این پیام به تمام کاربران اطمینان دارید؟"""
+            
+            await event.respond(confirm_message, buttons=[
+                [events.Button.inline("✅ بله، ارسال شود", data="confirm_broadcast")],
+                [events.Button.inline("❌ خیر، لغو شود", data="cancel_broadcast")]
+            ])
+    
+    @bot.on(events.CallbackQuery(pattern=r'confirm_broadcast'))
+    async def confirm_broadcast_handler(event):
+        """Handler for confirming broadcast message."""
+        sender = await event.get_sender()
