@@ -124,3 +124,12 @@ async def register_admin_handlers(bot):
     async def confirm_broadcast_handler(event):
         """Handler for confirming broadcast message."""
         sender = await event.get_sender()
+        sender_id = sender.id
+        
+        # Check if sender is admin
+        if sender_id != Config.ADMIN_ID:
+            await event.answer("شما مجوز انجام این عملیات را ندارید.", alert=True)
+            return
+        
+        # Check if admin is in confirm broadcast state
+        if sender_id in admin_state and admin_state[sender_id].get('state') == 'confirm_broadcast':
