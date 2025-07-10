@@ -142,3 +142,13 @@ async def register_admin_handlers(bot):
             if not users:
                 await event.edit("هیچ کاربری برای ارسال پیام یافت نشد.")
                 return
+            
+            # Count successful sends
+            successful_sends = 0
+            
+            # Send broadcast message
+            await event.edit("در حال ارسال پیام گروهی...")
+            
+            for user_id in users:
+                try:
+                    await bot.send_message(user_id[0], f"**پیام از طرف انجمن زبان**:\n\n{broadcast_message}")
