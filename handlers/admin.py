@@ -161,3 +161,13 @@ async def register_admin_handlers(bot):
             
             await bot.send_message(sender_id, f"پیام گروهی با موفقیت به {successful_sends} کاربر از {len(users)} کاربر ارسال شد.",
                                   buttons=KeyboardManager.back_to_main())
+    
+    @bot.on(events.CallbackQuery(pattern=r'cancel_broadcast'))
+    async def cancel_broadcast_handler(event):
+        """Handler for cancelling broadcast message."""
+        sender = await event.get_sender()
+        sender_id = sender.id
+        
+        # Check if sender is admin
+        if sender_id != Config.ADMIN_ID:
+            await event.answer("شما مجوز انجام این عملیات را ندارید.", alert=True)
