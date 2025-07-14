@@ -171,3 +171,12 @@ async def register_admin_handlers(bot):
         # Check if sender is admin
         if sender_id != Config.ADMIN_ID:
             await event.answer("شما مجوز انجام این عملیات را ندارید.", alert=True)
+            return
+        
+        # Clear admin state
+        admin_state.pop(sender_id, None)
+        
+        await event.edit("ارسال پیام گروهی لغو شد.", buttons=KeyboardManager.back_to_main())
+    
+    @bot.on(events.NewMessage(pattern='/cancel'))
+    async def cancel_admin_handler(event):
