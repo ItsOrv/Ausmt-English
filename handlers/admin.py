@@ -180,3 +180,12 @@ async def register_admin_handlers(bot):
     
     @bot.on(events.NewMessage(pattern='/cancel'))
     async def cancel_admin_handler(event):
+        """Handler for admin cancelling operations."""
+        sender = await event.get_sender()
+        sender_id = sender.id
+        
+        # Check if sender is admin
+        if sender_id != Config.ADMIN_ID:
+            return
+        
+        # Clear admin state
