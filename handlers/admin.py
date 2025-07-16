@@ -189,3 +189,8 @@ async def register_admin_handlers(bot):
             return
         
         # Clear admin state
+        admin_state.pop(sender_id, None)
+        
+        await event.respond("عملیات لغو شد.", buttons=KeyboardManager.back_to_main())
+    
+    logger.info("Admin handlers registered successfully") 
