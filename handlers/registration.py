@@ -12,3 +12,13 @@ from utils.excel_handler import ExcelHandler
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+)
+logger = logging.getLogger(__name__)
+
+# Create database and Excel handler instances
+db = Database()
+excel_handler = ExcelHandler()
+
+# Dictionary to store user states and data
+user_data = {}
+
