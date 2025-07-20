@@ -22,3 +22,12 @@ excel_handler = ExcelHandler()
 # Dictionary to store user states and data
 user_data = {}
 
+async def register_registration_handlers(bot):
+    """Register all registration and payment related handlers."""
+    
+    @bot.on(events.CallbackQuery(pattern=r'register'))
+    async def registration_start_handler(event):
+        """Handler for starting the registration process."""
+        sender = await event.get_sender()
+        sender_id = sender.id
+        
