@@ -31,3 +31,12 @@ async def register_registration_handlers(bot):
         sender = await event.get_sender()
         sender_id = sender.id
         
+        # Get course details from the message
+        message = await event.get_message()
+        message_text = message.raw_text
+        
+        # Extract course information from the message text
+        # In a real app, this would be stored in a user session
+        try:
+            term_name = message_text.split("🔖 **ترم**: ")[1].split("\n")[0]
+            teacher_name = message_text.split("👨‍🏫 **استاد**: ")[1].split("\n")[0]
