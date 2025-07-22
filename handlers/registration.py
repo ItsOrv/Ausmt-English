@@ -40,3 +40,13 @@ async def register_registration_handlers(bot):
         try:
             term_name = message_text.split("🔖 **ترم**: ")[1].split("\n")[0]
             teacher_name = message_text.split("👨‍🏫 **استاد**: ")[1].split("\n")[0]
+            price = int(message_text.split("💰 **شهریه**: ")[1].split(" تومان")[0].replace(",", ""))
+            
+            # Get IDs from names
+            term_id = db.cursor.execute("SELECT id FROM terms WHERE name = ?", (term_name,)).fetchone()[0]
+            teacher_id = db.cursor.execute("SELECT id FROM teachers WHERE name = ?", (teacher_name,)).fetchone()[0]
+            course_id = db.cursor.execute("SELECT id FROM courses WHERE term_id = ? AND teacher_id = ?", 
+                                          (term_id, teacher_id)).fetchone()[0]
+            
+            # Store registration info in user_data
+            user_data[sender_id] = {
