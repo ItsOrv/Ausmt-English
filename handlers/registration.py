@@ -50,3 +50,12 @@ async def register_registration_handlers(bot):
             
             # Store registration info in user_data
             user_data[sender_id] = {
+                'term_id': term_id,
+                'term_name': term_name,
+                'teacher_id': teacher_id,
+                'teacher_name': teacher_name,
+                'course_id': course_id,
+                'price': price,
+                'registration_state': 'awaiting_student_id'
+            }
+            
