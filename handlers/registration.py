@@ -59,3 +59,13 @@ async def register_registration_handlers(bot):
                 'registration_state': 'awaiting_student_id'
             }
             
+            # Ask for student ID
+            await event.edit("لطفا شماره دانشجویی خود را وارد کنید:")
+            
+        except Exception as e:
+            logger.error(f"Error extracting course info: {e}")
+            await event.edit("خطایی در فرآیند ثبت‌نام رخ داد. لطفا مجددا تلاش کنید.")
+    
+    @bot.on(events.NewMessage(func=lambda e: e.is_private and not e.text.startswith('/')))
+    async def message_handler(event):
+        """Handler for processing user messages during registration."""
