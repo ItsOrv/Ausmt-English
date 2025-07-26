@@ -69,3 +69,12 @@ async def register_registration_handlers(bot):
     @bot.on(events.NewMessage(func=lambda e: e.is_private and not e.text.startswith('/')))
     async def message_handler(event):
         """Handler for processing user messages during registration."""
+        sender = await event.get_sender()
+        sender_id = sender.id
+        
+        # Check if user is in registration process
+        if sender_id in user_data:
+            state = user_data[sender_id].get('registration_state')
+            
+            # Handle student ID input
+            if state == 'awaiting_student_id':
