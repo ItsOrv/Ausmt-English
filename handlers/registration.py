@@ -78,3 +78,12 @@ async def register_registration_handlers(bot):
             
             # Handle student ID input
             if state == 'awaiting_student_id':
+                student_id = event.text.strip()
+                
+                # Validate student ID (simple validation for now)
+                if not re.match(r'^\d{7,10}$', student_id):
+                    await event.respond("شماره دانشجویی باید بین 7 تا 10 رقم باشد. لطفا مجددا وارد کنید:")
+                    return
+                
+                # Check student ID in Excel file
+                exists, first_name, last_name = excel_handler.check_student_id(student_id)
