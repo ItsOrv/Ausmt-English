@@ -87,3 +87,13 @@ async def register_registration_handlers(bot):
                 
                 # Check student ID in Excel file
                 exists, first_name, last_name = excel_handler.check_student_id(student_id)
+                
+                if exists:
+                    # Store student info
+                    user_data[sender_id]['student_id'] = student_id
+                    user_data[sender_id]['first_name'] = first_name
+                    user_data[sender_id]['last_name'] = last_name
+                    user_data[sender_id]['registration_state'] = 'confirm_student_info'
+                    
+                    # Ask for confirmation
+                    confirm_message = f"""اطلاعات دانشجویی شما:
