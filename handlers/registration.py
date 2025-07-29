@@ -97,3 +97,12 @@ async def register_registration_handlers(bot):
                     
                     # Ask for confirmation
                     confirm_message = f"""اطلاعات دانشجویی شما:
+
+نام و نام خانوادگی: **{first_name} {last_name}**
+شماره دانشجویی: **{student_id}**
+
+آیا اطلاعات فوق صحیح است؟"""
+                    
+                    await event.respond(confirm_message, buttons=KeyboardManager.confirm_keyboard())
+                else:
+                    await event.respond("شماره دانشجویی وارد شده در سیستم یافت نشد. لطفا مجددا وارد کنید یا با پشتیبانی تماس بگیرید.")
