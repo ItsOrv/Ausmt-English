@@ -106,3 +106,13 @@ async def register_registration_handlers(bot):
                     await event.respond(confirm_message, buttons=KeyboardManager.confirm_keyboard())
                 else:
                     await event.respond("شماره دانشجویی وارد شده در سیستم یافت نشد. لطفا مجددا وارد کنید یا با پشتیبانی تماس بگیرید.")
+            
+    @bot.on(events.CallbackQuery(pattern=r'confirm'))
+    async def confirm_student_info_handler(event):
+        """Handler for confirming student information."""
+        sender = await event.get_sender()
+        sender_id = sender.id
+        
+        if sender_id in user_data and user_data[sender_id].get('registration_state') == 'confirm_student_info':
+            # Update registration state
+            user_data[sender_id]['registration_state'] = 'select_payment_type'
