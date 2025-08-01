@@ -116,3 +116,12 @@ async def register_registration_handlers(bot):
         if sender_id in user_data and user_data[sender_id].get('registration_state') == 'confirm_student_info':
             # Update registration state
             user_data[sender_id]['registration_state'] = 'select_payment_type'
+            
+            # Register user in database
+            db.register_user(
+                telegram_id=sender_id,
+                student_id=user_data[sender_id]['student_id'],
+                first_name=user_data[sender_id]['first_name'],
+                last_name=user_data[sender_id]['last_name']
+            )
+            
