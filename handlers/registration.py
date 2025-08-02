@@ -125,3 +125,12 @@ async def register_registration_handlers(bot):
                 last_name=user_data[sender_id]['last_name']
             )
             
+            # Ask for payment type
+            await event.edit("لطفا نوع پرداخت را انتخاب کنید:", 
+                             buttons=KeyboardManager.payment_type_menu())
+    
+    @bot.on(events.CallbackQuery(pattern=r'payment_type_(in_person|card)'))
+    async def payment_type_handler(event):
+        """Handler for payment type selection."""
+        sender = await event.get_sender()
+        sender_id = sender.id
