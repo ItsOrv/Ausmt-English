@@ -134,3 +134,13 @@ async def register_registration_handlers(bot):
         """Handler for payment type selection."""
         sender = await event.get_sender()
         sender_id = sender.id
+        payment_type = event.data.decode('utf-8').split('_')[-1]
+        
+        if sender_id in user_data and user_data[sender_id].get('registration_state') == 'select_payment_type':
+            # Store payment type
+            user_data[sender_id]['payment_type'] = 'in_person' if payment_type == 'in_person' else 'card'
+            user_data[sender_id]['registration_state'] = 'select_payment_method'
+            
+            # Ask for payment method
+            await event.edit("لطفا نحوه پرداخت را انتخاب کنید:", 
+                             buttons=KeyboardManager.payment_method_menu())
