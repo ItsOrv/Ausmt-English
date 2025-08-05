@@ -153,3 +153,13 @@ async def register_registration_handlers(bot):
         payment_method = event.data.decode('utf-8').split('_')[-1]
         
         if sender_id in user_data and user_data[sender_id].get('registration_state') == 'select_payment_method':
+            # Store payment method
+            user_data[sender_id]['payment_method'] = payment_method
+            
+            # Add registration to database
+            registration_id = db.add_registration(
+                telegram_id=sender_id,
+                student_id=user_data[sender_id]['student_id'],
+                course_id=user_data[sender_id]['course_id'],
+                term_id=user_data[sender_id]['term_id'],
+                teacher_id=user_data[sender_id]['teacher_id'],
