@@ -163,3 +163,12 @@ async def register_registration_handlers(bot):
                 course_id=user_data[sender_id]['course_id'],
                 term_id=user_data[sender_id]['term_id'],
                 teacher_id=user_data[sender_id]['teacher_id'],
+                payment_type=user_data[sender_id]['payment_type'],
+                payment_method=payment_method
+            )
+            
+            if not registration_id:
+                await event.edit("خطایی در ثبت درخواست رخ داد. لطفا مجددا تلاش کنید.")
+                return
+            
+            # Store registration ID
