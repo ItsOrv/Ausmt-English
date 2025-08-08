@@ -172,3 +172,12 @@ async def register_registration_handlers(bot):
                 return
             
             # Store registration ID
+            user_data[sender_id]['registration_id'] = registration_id
+            
+            # Calculate payment amount
+            price = user_data[sender_id]['price']
+            if payment_method == 'installment':
+                payment_amount = price // 2
+                payment_text = f"قسط اول: {payment_amount:,} تومان"
+            else:
+                payment_amount = price
