@@ -181,3 +181,13 @@ async def register_registration_handlers(bot):
                 payment_text = f"قسط اول: {payment_amount:,} تومان"
             else:
                 payment_amount = price
+                payment_text = f"مبلغ کامل: {payment_amount:,} تومان"
+            
+            user_data[sender_id]['payment_amount'] = payment_amount
+            
+            # Process according to payment type
+            if user_data[sender_id]['payment_type'] == 'in_person':
+                # Process in-person payment
+                user_data[sender_id]['registration_state'] = 'in_person_payment'
+                
+                message = f"""درخواست ثبت‌نام شما با موفقیت ثبت شد.
