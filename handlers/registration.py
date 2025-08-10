@@ -191,3 +191,12 @@ async def register_registration_handlers(bot):
                 user_data[sender_id]['registration_state'] = 'in_person_payment'
                 
                 message = f"""درخواست ثبت‌نام شما با موفقیت ثبت شد.
+
+**اطلاعات پرداخت حضوری:**
+دوره: {user_data[sender_id]['term_name']} با استاد {user_data[sender_id]['teacher_name']}
+{payment_text}
+
+لطفا در ساعات اداری به دفتر انجمن مراجعه کنید و پس از پرداخت، شماره رسید را به این ربات ارسال کنید.
+
+آدرس دفتر انجمن: ساختمان مرکزی دانشگاه، طبقه دوم، اتاق 204
+ساعات کاری: شنبه تا چهارشنبه، 8 الی 16"""
