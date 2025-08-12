@@ -210,3 +210,12 @@ async def register_registration_handlers(bot):
 نوع پرداخت: {'قسطی' if payment_method == 'installment' else 'کامل'}
 مبلغ: {payment_amount:,} تومان"""
                 
+                try:
+                    admin_id = Config.ADMIN_ID
+                    if admin_id:
+                        await bot.send_message(admin_id, admin_message, 
+                                               buttons=KeyboardManager.admin_payment_approval())
+                except Exception as e:
+                    logger.error(f"Error notifying admin: {e}")
+                
+                await event.edit(message, buttons=KeyboardManager.back_to_main())
