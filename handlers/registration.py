@@ -219,3 +219,13 @@ async def register_registration_handlers(bot):
                     logger.error(f"Error notifying admin: {e}")
                 
                 await event.edit(message, buttons=KeyboardManager.back_to_main())
+                
+            else:
+                # Process card payment
+                user_data[sender_id]['registration_state'] = 'card_payment'
+                
+                message = f"""درخواست ثبت‌نام شما با موفقیت ثبت شد.
+
+**اطلاعات پرداخت کارت به کارت:**
+دوره: {user_data[sender_id]['term_name']} با استاد {user_data[sender_id]['teacher_name']}
+{payment_text}
