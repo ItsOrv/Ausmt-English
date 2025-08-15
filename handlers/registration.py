@@ -229,3 +229,12 @@ async def register_registration_handlers(bot):
 **اطلاعات پرداخت کارت به کارت:**
 دوره: {user_data[sender_id]['term_name']} با استاد {user_data[sender_id]['teacher_name']}
 {payment_text}
+
+لطفا مبلغ را به شماره کارت زیر واریز کنید و تصویر رسید پرداخت را ارسال نمایید:
+
+🏦 شماره کارت: {Config.CARD_NUMBER}
+📝 به نام: {Config.CARD_OWNER}"""
+                
+                await event.edit(message)
+    
+    @bot.on(events.NewMessage(func=lambda e: e.is_private and e.photo))
