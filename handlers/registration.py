@@ -238,3 +238,12 @@ async def register_registration_handlers(bot):
                 await event.edit(message)
     
     @bot.on(events.NewMessage(func=lambda e: e.is_private and e.photo))
+    async def receipt_photo_handler(event):
+        """Handler for processing receipt photos."""
+        sender = await event.get_sender()
+        sender_id = sender.id
+        
+        if sender_id in user_data and user_data[sender_id].get('registration_state') == 'card_payment':
+            # Download and save the photo
+            photo = await event.download_media(file=f"data/receipts/{sender_id}_{datetime.now().strftime('%Y%m%d%H%M%S')}.jpg")
+            
