@@ -247,3 +247,13 @@ async def register_registration_handlers(bot):
             # Download and save the photo
             photo = await event.download_media(file=f"data/receipts/{sender_id}_{datetime.now().strftime('%Y%m%d%H%M%S')}.jpg")
             
+            if photo:
+                # Update registration with receipt photo
+                db.update_registration_receipt(
+                    registration_id=user_data[sender_id]['registration_id'],
+                    receipt_photo_link=photo
+                )
+                
+                # Notify admin
+                admin_message = f"""درخواست بررسی پرداخت کارت به کارت جدید:
+
