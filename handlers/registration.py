@@ -257,3 +257,12 @@ async def register_registration_handlers(bot):
                 # Notify admin
                 admin_message = f"""درخواست بررسی پرداخت کارت به کارت جدید:
 
+نام و نام خانوادگی: {user_data[sender_id]['first_name']} {user_data[sender_id]['last_name']}
+شماره دانشجویی: {user_data[sender_id]['student_id']}
+دوره: {user_data[sender_id]['term_name']} با استاد {user_data[sender_id]['teacher_name']}
+نوع پرداخت: {'قسطی' if user_data[sender_id]['payment_method'] == 'installment' else 'کامل'}
+مبلغ: {user_data[sender_id]['payment_amount']:,} تومان"""
+                
+                # Make registration ID available to admin for approval/rejection
+                user_data[sender_id]['receipt_data'] = {
+                    'registration_id': user_data[sender_id]['registration_id'],
