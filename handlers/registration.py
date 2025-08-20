@@ -266,3 +266,13 @@ async def register_registration_handlers(bot):
                 # Make registration ID available to admin for approval/rejection
                 user_data[sender_id]['receipt_data'] = {
                     'registration_id': user_data[sender_id]['registration_id'],
+                    'is_first_payment': True
+                }
+                
+                try:
+                    admin_id = Config.ADMIN_ID
+                    if admin_id:
+                        # Send message with photo to admin
+                        await bot.send_file(admin_id, photo, caption=admin_message, 
+                                           buttons=KeyboardManager.admin_payment_approval())
+                except Exception as e:
