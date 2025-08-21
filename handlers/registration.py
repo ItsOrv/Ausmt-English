@@ -276,3 +276,12 @@ async def register_registration_handlers(bot):
                         await bot.send_file(admin_id, photo, caption=admin_message, 
                                            buttons=KeyboardManager.admin_payment_approval())
                 except Exception as e:
+                    logger.error(f"Error notifying admin: {e}")
+                
+                # Thank user and update state
+                await event.respond("""تصویر رسید پرداخت شما دریافت شد.
+پس از بررسی و تأیید، نتیجه به شما اطلاع داده خواهد شد.
+با تشکر از ثبت‌نام شما.""", buttons=KeyboardManager.back_to_main())
+                
+                # Reset user registration state
+                user_data[sender_id]['registration_state'] = 'receipt_submitted'
