@@ -285,3 +285,12 @@ async def register_registration_handlers(bot):
                 
                 # Reset user registration state
                 user_data[sender_id]['registration_state'] = 'receipt_submitted'
+            else:
+                await event.respond("خطا در دریافت تصویر رسید. لطفا مجددا تلاش کنید.")
+    
+    @bot.on(events.NewMessage(pattern='📄 پیگیری وضعیت ثبت‌نام و پرداخت'))
+    async def check_status_handler(event):
+        """Handler for checking registration status."""
+        sender = await event.get_sender()
+        sender_id = sender.id
+        
