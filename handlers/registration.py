@@ -294,3 +294,13 @@ async def register_registration_handlers(bot):
         sender = await event.get_sender()
         sender_id = sender.id
         
+        # Get user registrations
+        registrations = db.get_user_registrations(sender_id)
+        
+        if not registrations:
+            await event.respond("شما هیچ ثبت‌نامی انجام نداده‌اید.", 
+                                buttons=KeyboardManager.back_to_main())
+            return
+        
+        # Format registration information
+        status_message = "**وضعیت ثبت‌نام و پرداخت‌های شما:**\n\n"
