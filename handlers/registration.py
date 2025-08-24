@@ -304,3 +304,12 @@ async def register_registration_handlers(bot):
         
         # Format registration information
         status_message = "**وضعیت ثبت‌نام و پرداخت‌های شما:**\n\n"
+        
+        for i, reg in enumerate(registrations, 1):
+            reg_id, term_name, teacher_name, price, payment_status, first_payment, second_payment, payment_type, payment_method, reg_date = reg
+            
+            # Format payment status
+            if payment_status == 'confirmed':
+                status_text = "✅ تأیید شده"
+            elif payment_status == 'rejected':
+                status_text = "❌ رد شده"
