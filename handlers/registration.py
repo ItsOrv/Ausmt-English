@@ -313,3 +313,13 @@ async def register_registration_handlers(bot):
                 status_text = "✅ تأیید شده"
             elif payment_status == 'rejected':
                 status_text = "❌ رد شده"
+            else:
+                status_text = "⏳ در انتظار تأیید"
+            
+            # Format payment method
+            if payment_method == 'installment':
+                if first_payment and second_payment:
+                    payment_text = "پرداخت قسطی (هر دو قسط پرداخت شده)"
+                elif first_payment:
+                    payment_text = "پرداخت قسطی (قسط اول پرداخت شده)"
+                else:
