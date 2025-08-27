@@ -323,3 +323,12 @@ async def register_registration_handlers(bot):
                 elif first_payment:
                     payment_text = "پرداخت قسطی (قسط اول پرداخت شده)"
                 else:
+                    payment_text = "پرداخت قسطی (هیچ قسطی پرداخت نشده)"
+            else:
+                payment_text = "پرداخت کامل"
+            
+            # Format message
+            status_message += f"""--- ثبت‌نام شماره {i} ---
+دوره: {term_name} با استاد {teacher_name}
+نوع پرداخت: {payment_type} ({payment_text})
+وضعیت: {status_text}
