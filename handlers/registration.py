@@ -332,3 +332,12 @@ async def register_registration_handlers(bot):
 دوره: {term_name} با استاد {teacher_name}
 نوع پرداخت: {payment_type} ({payment_text})
 وضعیت: {status_text}
+تاریخ ثبت‌نام: {reg_date}
+"""
+            
+            # Add second payment button if needed
+            if payment_method == 'installment' and first_payment and not second_payment and payment_status == 'confirmed':
+                user_data[sender_id] = {
+                    'registration_id': reg_id,
+                    'term_name': term_name,
+                    'teacher_name': teacher_name,
