@@ -341,3 +341,13 @@ async def register_registration_handlers(bot):
                     'registration_id': reg_id,
                     'term_name': term_name,
                     'teacher_name': teacher_name,
+                    'payment_amount': price // 2,  # Half price for second installment
+                    'payment_type': payment_type
+                }
+                
+                status_message += "\nبرای پرداخت قسط دوم از دکمه زیر استفاده کنید:"
+                
+                await event.respond(status_message, 
+                                   buttons=KeyboardManager.second_payment_menu(reg_id))
+                return
+        
