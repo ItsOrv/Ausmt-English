@@ -351,3 +351,12 @@ async def register_registration_handlers(bot):
                                    buttons=KeyboardManager.second_payment_menu(reg_id))
                 return
         
+        await event.respond(status_message, buttons=KeyboardManager.back_to_main())
+    
+    @bot.on(events.CallbackQuery(pattern=r'pay_second_installment_(\d+)'))
+    async def second_payment_handler(event):
+        """Handler for second installment payment."""
+        sender = await event.get_sender()
+        sender_id = sender.id
+        registration_id = int(event.data.decode('utf-8').split('_')[-1])
+        
