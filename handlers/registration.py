@@ -360,3 +360,13 @@ async def register_registration_handlers(bot):
         sender_id = sender.id
         registration_id = int(event.data.decode('utf-8').split('_')[-1])
         
+        # Get registration details
+        registration = db.get_registration_by_id(registration_id)
+        
+        if not registration:
+            await event.edit("اطلاعات ثبت‌نام یافت نشد. لطفا با پشتیبانی تماس بگیرید.")
+            return
+        
+        # Prepare user data for second payment
+        user_data[sender_id] = {
+            'registration_id': registration_id,
