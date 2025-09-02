@@ -370,3 +370,12 @@ async def register_registration_handlers(bot):
         # Prepare user data for second payment
         user_data[sender_id] = {
             'registration_id': registration_id,
+            'payment_amount': registration[14] // 2,  # Half of the course price
+            'payment_type': registration[7],
+            'registration_state': 'second_payment'
+        }
+        
+        # Check payment type
+        if registration[7] == 'in_person':
+            # In-person payment instructions
+            message = f"""**اطلاعات پرداخت قسط دوم (حضوری):**
