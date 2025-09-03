@@ -379,3 +379,12 @@ async def register_registration_handlers(bot):
         if registration[7] == 'in_person':
             # In-person payment instructions
             message = f"""**اطلاعات پرداخت قسط دوم (حضوری):**
+
+مبلغ: {user_data[sender_id]['payment_amount']:,} تومان
+
+لطفا در ساعات اداری به دفتر انجمن مراجعه کنید و پس از پرداخت، شماره رسید را به این ربات ارسال کنید.
+
+آدرس دفتر انجمن: ساختمان مرکزی دانشگاه، طبقه دوم، اتاق 204
+ساعات کاری: شنبه تا چهارشنبه، 8 الی 16"""
+            
+            await event.edit(message, buttons=KeyboardManager.back_to_main())
