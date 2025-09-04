@@ -388,3 +388,13 @@ async def register_registration_handlers(bot):
 ساعات کاری: شنبه تا چهارشنبه، 8 الی 16"""
             
             await event.edit(message, buttons=KeyboardManager.back_to_main())
+            
+            # Notify admin
+            admin_message = f"""درخواست پرداخت حضوری قسط دوم:
+
+نام و نام خانوادگی: {registration[15]} {registration[16]}
+شماره دانشجویی: {registration[2]}
+دوره: {registration[19]} با استاد {registration[18]}
+مبلغ: {user_data[sender_id]['payment_amount']:,} تومان"""
+            
+            try:
