@@ -398,3 +398,12 @@ async def register_registration_handlers(bot):
 مبلغ: {user_data[sender_id]['payment_amount']:,} تومان"""
             
             try:
+                admin_id = Config.ADMIN_ID
+                if admin_id:
+                    await bot.send_message(admin_id, admin_message, 
+                                         buttons=KeyboardManager.admin_payment_approval())
+            except Exception as e:
+                logger.error(f"Error notifying admin: {e}")
+        else:
+            # Card payment instructions
+            message = f"""**اطلاعات پرداخت قسط دوم (کارت به کارت):**
