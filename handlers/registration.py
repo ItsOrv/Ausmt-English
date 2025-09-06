@@ -407,3 +407,13 @@ async def register_registration_handlers(bot):
         else:
             # Card payment instructions
             message = f"""**اطلاعات پرداخت قسط دوم (کارت به کارت):**
+
+مبلغ: {user_data[sender_id]['payment_amount']:,} تومان
+
+لطفا مبلغ را به شماره کارت زیر واریز کنید و تصویر رسید پرداخت را ارسال نمایید:
+
+🏦 شماره کارت: {Config.CARD_NUMBER}
+📝 به نام: {Config.CARD_OWNER}"""
+            
+            await event.edit(message)
+            
