@@ -417,3 +417,12 @@ async def register_registration_handlers(bot):
             
             await event.edit(message)
             
+            # Set state for receipt handling
+            user_data[sender_id]['registration_state'] = 'second_payment_receipt'
+    
+    # Admin payment approval handling
+    @bot.on(events.CallbackQuery(pattern=r'admin_(approve|reject)'))
+    async def admin_payment_handler(event):
+        """Handler for admin payment approval or rejection."""
+        sender = await event.get_sender()
+        sender_id = sender.id
