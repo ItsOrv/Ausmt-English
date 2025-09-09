@@ -426,3 +426,12 @@ async def register_registration_handlers(bot):
         """Handler for admin payment approval or rejection."""
         sender = await event.get_sender()
         sender_id = sender.id
+        action = event.data.decode('utf-8').split('_')[1]
+        
+        # Only admin can approve/reject payments
+        if sender_id != Config.ADMIN_ID:
+            await event.answer("شما مجوز انجام این عملیات را ندارید.", alert=True)
+            return
+        
+        # Get message to extract registration info
+        message = await event.get_message()
