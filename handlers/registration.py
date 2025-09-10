@@ -435,3 +435,13 @@ async def register_registration_handlers(bot):
         
         # Get message to extract registration info
         message = await event.get_message()
+        message_text = message.raw_text
+        
+        # Extract student info from message
+        try:
+            lines = message_text.split('\n')
+            name_line = [line for line in lines if "نام و نام خانوادگی:" in line][0]
+            student_id_line = [line for line in lines if "شماره دانشجویی:" in line][0]
+            
+            name = name_line.split(": ")[1].strip()
+            student_id = student_id_line.split(": ")[1].strip()
