@@ -445,3 +445,12 @@ async def register_registration_handlers(bot):
             
             name = name_line.split(": ")[1].strip()
             student_id = student_id_line.split(": ")[1].strip()
+            
+            # Find the user and registration in database
+            telegram_id = db.cursor.execute("SELECT telegram_id FROM users WHERE student_id = ?", 
+                                           (student_id,)).fetchone()[0]
+            
+            # Get the most recent pending registration for this user
+            registration_id = db.cursor.execute("""
+            SELECT id FROM registrations 
+            WHERE telegram_id = ? AND payment_status = 'pending'
