@@ -454,3 +454,13 @@ async def register_registration_handlers(bot):
             registration_id = db.cursor.execute("""
             SELECT id FROM registrations 
             WHERE telegram_id = ? AND payment_status = 'pending'
+            ORDER BY registration_date DESC LIMIT 1
+            """, (telegram_id,)).fetchone()[0]
+            
+            # Check if this is a second payment
+            is_second_payment = "قسط دوم" in message_text
+            
+            # Update payment status
+            new_status = 'confirmed' if action == 'approve' else 'rejected'
+            db.update_payment_status(registration_id, new_status, not is_second_payment)
+            
