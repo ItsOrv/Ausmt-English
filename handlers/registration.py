@@ -464,3 +464,12 @@ async def register_registration_handlers(bot):
             new_status = 'confirmed' if action == 'approve' else 'rejected'
             db.update_payment_status(registration_id, new_status, not is_second_payment)
             
+            # Notify user
+            if action == 'approve':
+                user_message = f"""پرداخت شما با موفقیت تأیید شد.
+
+{f'قسط {"دوم" if is_second_payment else "اول"} پرداخت شد.' if "قسطی" in message_text else 'پرداخت کامل انجام شد.'}
+
+با تشکر از ثبت‌نام شما در دوره."""
+            else:
+                user_message = f"""متأسفانه پرداخت شما تأیید نشد.
