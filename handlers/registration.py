@@ -473,3 +473,12 @@ async def register_registration_handlers(bot):
 با تشکر از ثبت‌نام شما در دوره."""
             else:
                 user_message = f"""متأسفانه پرداخت شما تأیید نشد.
+
+دلیل: تصویر رسید پرداخت نامعتبر یا ناخوانا.
+
+لطفا مجددا اقدام کنید یا با پشتیبانی تماس بگیرید."""
+            
+            await bot.send_message(telegram_id, user_message, buttons=KeyboardManager.back_to_main())
+            
+            # Update admin message
+            await event.edit(f"{message_text}\n\n{'✅ تأیید شد' if action == 'approve' else '❌ رد شد'}")
