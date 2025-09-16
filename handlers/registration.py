@@ -482,3 +482,13 @@ async def register_registration_handlers(bot):
             
             # Update admin message
             await event.edit(f"{message_text}\n\n{'✅ تأیید شد' if action == 'approve' else '❌ رد شد'}")
+            
+        except Exception as e:
+            logger.error(f"Error in admin payment handler: {e}")
+            await event.answer("خطا در پردازش درخواست. لطفا مجددا تلاش کنید.", alert=True)
+    
+    @bot.on(events.CallbackQuery(pattern=r'cancel'))
+    async def cancel_handler(event):
+        """Handler for cancelling operations."""
+        sender = await event.get_sender()
+        sender_id = sender.id
