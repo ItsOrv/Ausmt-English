@@ -492,3 +492,12 @@ async def register_registration_handlers(bot):
         """Handler for cancelling operations."""
         sender = await event.get_sender()
         sender_id = sender.id
+        
+        if sender_id in user_data:
+            # Clear user data
+            user_data.pop(sender_id, None)
+        
+        await event.edit("عملیات لغو شد. به منوی اصلی بازگشتید.", 
+                        buttons=KeyboardManager.main_menu())
+    
+    logger.info("Registration handlers registered successfully") 
