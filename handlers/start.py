@@ -8,3 +8,12 @@ from utils.config import Config
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+)
+logger = logging.getLogger(__name__)
+
+# Create database instance
+db = Database()
+
+async def register_start_handlers(bot):
+    """Register all start and main menu handlers."""
+    
