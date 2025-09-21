@@ -17,3 +17,12 @@ db = Database()
 async def register_start_handlers(bot):
     """Register all start and main menu handlers."""
     
+    @bot.on(events.NewMessage(pattern='/start'))
+    async def start_handler(event):
+        """Handler for /start command."""
+        sender = await event.get_sender()
+        logger.info(f"Start command received from {sender.id}")
+        
+        # Welcome message with user's first name
+        welcome_message = f"""سلام {sender.first_name}! 👋
+
