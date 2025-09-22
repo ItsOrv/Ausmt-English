@@ -26,3 +26,13 @@ async def register_start_handlers(bot):
         # Welcome message with user's first name
         welcome_message = f"""سلام {sender.first_name}! 👋
 
+به ربات ثبت‌نام دوره‌های زبان انجمن خوش آمدید.
+لطفا از منوی زیر گزینه مورد نظر خود را انتخاب کنید:"""
+        
+        # Send welcome message with main menu keyboard
+        await event.respond(welcome_message, buttons=KeyboardManager.main_menu())
+    
+    @bot.on(events.NewMessage(pattern='📚 مشاهده دوره‌ها'))
+    async def view_courses_handler(event):
+        """Handler for viewing courses."""
+        # Get all terms from database
