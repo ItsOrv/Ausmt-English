@@ -36,3 +36,12 @@ async def register_start_handlers(bot):
     async def view_courses_handler(event):
         """Handler for viewing courses."""
         # Get all terms from database
+        terms = db.get_terms()
+        
+        await event.respond("لطفا ترم مورد نظر خود را انتخاب کنید:", 
+                           buttons=KeyboardManager.terms_menu(terms))
+    
+    @bot.on(events.CallbackQuery(pattern=r'term_(\d+)'))
+    async def term_selection_handler(event):
+        """Handler for term selection."""
+        # Extract term ID from callback data
