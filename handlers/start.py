@@ -45,3 +45,13 @@ async def register_start_handlers(bot):
     async def term_selection_handler(event):
         """Handler for term selection."""
         # Extract term ID from callback data
+        term_id = int(event.data.decode('utf-8').split('_')[1])
+        
+        # Get teachers for this term
+        teachers = db.get_teachers_by_term(term_id)
+        
+        # Store term selection in user data (will be implemented in session management)
+        # For now, we'll use a simple callback data approach
+        
+        await event.edit("لطفا استاد مورد نظر خود را انتخاب کنید:",
+                        buttons=KeyboardManager.teachers_menu(teachers))
