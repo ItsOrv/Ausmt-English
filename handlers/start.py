@@ -55,3 +55,12 @@ async def register_start_handlers(bot):
         
         await event.edit("لطفا استاد مورد نظر خود را انتخاب کنید:",
                         buttons=KeyboardManager.teachers_menu(teachers))
+    
+    @bot.on(events.CallbackQuery(pattern=r'teacher_(\d+)'))
+    async def teacher_selection_handler(event):
+        """Handler for teacher selection."""
+        # Extract teacher ID from callback data
+        teacher_id = int(event.data.decode('utf-8').split('_')[1])
+        
+        # Get term ID from previous selection (would be in user session in real app)
+        # For now, we'll query the database directly
