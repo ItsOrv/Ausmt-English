@@ -64,3 +64,12 @@ async def register_start_handlers(bot):
         
         # Get term ID from previous selection (would be in user session in real app)
         # For now, we'll query the database directly
+        query = await event.get_message()
+        prev_data = query.raw_text
+        
+        # This would be replaced with proper session management
+        # For demonstration, we'll assume a fixed term ID
+        term_id = db.cursor.execute("SELECT term_id FROM teachers WHERE id = ?", (teacher_id,)).fetchone()[0]
+        
+        # Get course details
+        course_details = db.get_course_details(term_id, teacher_id)
