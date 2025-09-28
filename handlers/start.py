@@ -73,3 +73,13 @@ async def register_start_handlers(bot):
         
         # Get course details
         course_details = db.get_course_details(term_id, teacher_id)
+        
+        if not course_details:
+            await event.edit("متأسفانه جزئیات دوره یافت نشد. لطفا با پشتیبانی تماس بگیرید.")
+            return
+        
+        # Unpack course details
+        course_id, term_name, day, time, location, topics, price = course_details
+        
+        # Format course details
+        details_message = f"""**جزئیات دوره**
