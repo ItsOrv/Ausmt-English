@@ -83,3 +83,12 @@ async def register_start_handlers(bot):
         
         # Format course details
         details_message = f"""**جزئیات دوره**
+
+🔖 **ترم**: {term_name}
+👨‍🏫 **استاد**: {db.cursor.execute("SELECT name FROM teachers WHERE id = ?", (teacher_id,)).fetchone()[0]}
+📅 **روز**: {day}
+🕒 **ساعت**: {time}
+📍 **مکان**: {location}
+📚 **مباحث**: {topics}
+💰 **شهریه**: {price:,} تومان
+
