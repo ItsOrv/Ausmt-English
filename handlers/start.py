@@ -92,3 +92,13 @@ async def register_start_handlers(bot):
 📚 **مباحث**: {topics}
 💰 **شهریه**: {price:,} تومان
 
+برای ثبت‌نام و پرداخت دکمه زیر را فشار دهید:"""
+        
+        # Store course info in callback data
+        callback_data = f"course_{course_id}_term_{term_id}_teacher_{teacher_id}"
+        
+        await event.edit(details_message, buttons=KeyboardManager.registration_menu())
+    
+    @bot.on(events.CallbackQuery(pattern=r'back_to_main'))
+    async def back_to_main_handler(event):
+        """Handler for back to main menu button."""
