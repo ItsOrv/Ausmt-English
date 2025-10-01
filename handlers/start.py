@@ -102,3 +102,12 @@ async def register_start_handlers(bot):
     @bot.on(events.CallbackQuery(pattern=r'back_to_main'))
     async def back_to_main_handler(event):
         """Handler for back to main menu button."""
+        sender = await event.get_sender()
+        
+        # Welcome message with user's first name
+        welcome_message = f"""منوی اصلی
+
+لطفا گزینه مورد نظر خود را انتخاب کنید:"""
+        
+        await event.edit(welcome_message, buttons=KeyboardManager.main_menu())
+    
