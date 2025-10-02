@@ -111,3 +111,13 @@ async def register_start_handlers(bot):
         
         await event.edit(welcome_message, buttons=KeyboardManager.main_menu())
     
+    @bot.on(events.CallbackQuery(pattern=r'back_to_terms'))
+    async def back_to_terms_handler(event):
+        """Handler for back to terms selection button."""
+        # Get all terms from database
+        terms = db.get_terms()
+        
+        await event.edit("لطفا ترم مورد نظر خود را انتخاب کنید:", 
+                         buttons=KeyboardManager.terms_menu(terms))
+    
+    @bot.on(events.CallbackQuery(pattern=r'back_to_teachers'))
