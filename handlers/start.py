@@ -121,3 +121,12 @@ async def register_start_handlers(bot):
                          buttons=KeyboardManager.terms_menu(terms))
     
     @bot.on(events.CallbackQuery(pattern=r'back_to_teachers'))
+    async def back_to_teachers_handler(event):
+        """Handler for back to teachers selection button."""
+        # This would ideally use session data to get the last selected term
+        # For demonstration, we'll assume the user is viewing a course
+        # with a teacher who belongs to a term, so we'll get the term from there
+        query = await event.get_message()
+        message_text = query.raw_text
+        
+        # Extract term from message (in a real app, use session data)
