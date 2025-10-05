@@ -130,3 +130,12 @@ async def register_start_handlers(bot):
         message_text = query.raw_text
         
         # Extract term from message (in a real app, use session data)
+        try:
+            term_name = message_text.split("🔖 **ترم**: ")[1].split("\n")[0]
+            term_id = db.cursor.execute("SELECT id FROM terms WHERE name = ?", (term_name,)).fetchone()[0]
+        except:
+            # Fallback to first term if parsing fails
+            term_id = 1
+        
+        # Get teachers for this term
+        teachers = db.get_teachers_by_term(term_id)
