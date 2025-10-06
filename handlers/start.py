@@ -139,3 +139,13 @@ async def register_start_handlers(bot):
         
         # Get teachers for this term
         teachers = db.get_teachers_by_term(term_id)
+        
+        await event.edit("لطفا استاد مورد نظر خود را انتخاب کنید:",
+                         buttons=KeyboardManager.teachers_menu(teachers))
+    
+    @bot.on(events.NewMessage(pattern='ℹ️ درباره انجمن'))
+    async def about_handler(event):
+        """Handler for about the association."""
+        # Get about information from database
+        about = db.get_about()
+        
