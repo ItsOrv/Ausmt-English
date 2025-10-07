@@ -149,3 +149,12 @@ async def register_start_handlers(bot):
         # Get about information from database
         about = db.get_about()
         
+        if about:
+            title, content = about
+            about_message = f"""**{title}**
+
+{content}"""
+        else:
+            about_message = "اطلاعاتی درباره انجمن وجود ندارد."
+        
+        await event.respond(about_message, buttons=KeyboardManager.back_to_main())
