@@ -158,3 +158,13 @@ async def register_start_handlers(bot):
             about_message = "اطلاعاتی درباره انجمن وجود ندارد."
         
         await event.respond(about_message, buttons=KeyboardManager.back_to_main())
+    
+    @bot.on(events.NewMessage(pattern='❓ سوالات متداول'))
+    async def faq_handler(event):
+        """Handler for FAQ."""
+        # Get FAQ items from database
+        faq_items = db.get_faq()
+        
+        if faq_items:
+            faq_message = "**سوالات متداول**\n\n"
+            for i, (question, answer) in enumerate(faq_items, 1):
