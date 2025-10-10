@@ -168,3 +168,12 @@ async def register_start_handlers(bot):
         if faq_items:
             faq_message = "**سوالات متداول**\n\n"
             for i, (question, answer) in enumerate(faq_items, 1):
+                faq_message += f"**{i}. {question}**\n{answer}\n\n"
+        else:
+            faq_message = "در حال حاضر سوالی در بخش سوالات متداول وجود ندارد."
+        
+        await event.respond(faq_message, buttons=KeyboardManager.back_to_main())
+    
+    @bot.on(events.NewMessage(pattern='📞 ارتباط با پشتیبانی'))
+    async def contact_support_handler(event):
+        """Handler for contacting support."""
