@@ -177,3 +177,12 @@ async def register_start_handlers(bot):
     @bot.on(events.NewMessage(pattern='📞 ارتباط با پشتیبانی'))
     async def contact_support_handler(event):
         """Handler for contacting support."""
+        support_message = """**ارتباط با پشتیبانی**
+
+برای ارتباط با پشتیبانی می‌توانید از راه‌های زیر اقدام کنید:
+
+📱 **شماره تماس**: 021-12345678
+📧 **ایمیل**: support@example.com
+🌐 **کانال تلگرام**: @language_association
+⏰ **ساعات پاسخگویی**: شنبه تا چهارشنبه، ساعت 8 تا 16"""
+        
