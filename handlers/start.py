@@ -186,3 +186,6 @@ async def register_start_handlers(bot):
 🌐 **کانال تلگرام**: @language_association
 ⏰ **ساعات پاسخگویی**: شنبه تا چهارشنبه، ساعت 8 تا 16"""
         
+        await event.respond(support_message, buttons=KeyboardManager.back_to_main())
+    
+    logger.info("Start and main menu handlers registered successfully") 
