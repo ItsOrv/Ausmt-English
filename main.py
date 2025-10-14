@@ -14,3 +14,13 @@ from handlers.admin import register_admin_handlers
 # Set up logging
 logging.basicConfig(
     level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+)
+logger = logging.getLogger(__name__)
+
+# Ensure data directories exist
+os.makedirs('data/receipts', exist_ok=True)
+
+async def main():
+    """
+    Main function to start the bot.
