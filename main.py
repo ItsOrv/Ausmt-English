@@ -24,3 +24,12 @@ os.makedirs('data/receipts', exist_ok=True)
 async def main():
     """
     Main function to start the bot.
+    """
+    # Load environment variables
+    load_dotenv()
+    
+    # Validate configuration
+    if not Config.validate_config():
+        logger.error("Invalid configuration. Please check your .env file.")
+        return
+    
