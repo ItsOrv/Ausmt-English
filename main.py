@@ -33,3 +33,12 @@ async def main():
         logger.error("Invalid configuration. Please check your .env file.")
         return
     
+    # Initialize database
+    db = Database()
+    
+    # Add sample data for testing
+    db.add_sample_data()
+    logger.info("Sample data added to database.")
+    
+    # Create the Telegram client
+    bot = TelegramClient('language_course_bot', Config.API_ID, Config.API_HASH)
