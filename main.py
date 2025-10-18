@@ -42,3 +42,13 @@ async def main():
     
     # Create the Telegram client
     bot = TelegramClient('language_course_bot', Config.API_ID, Config.API_HASH)
+    
+    # Register handlers
+    await register_start_handlers(bot)
+    await register_registration_handlers(bot)
+    await register_admin_handlers(bot)
+    
+    logger.info("Starting the bot...")
+    
+    # Start the bot
+    await bot.start(bot_token=Config.BOT_TOKEN)
