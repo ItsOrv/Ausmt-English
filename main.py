@@ -52,3 +52,12 @@ async def main():
     
     # Start the bot
     await bot.start(bot_token=Config.BOT_TOKEN)
+    logger.info("Bot started. Press Ctrl+C to stop.")
+    
+    # Run the bot until disconnected
+    await bot.run_until_disconnected()
+    
+    # Close database connection
+    db.close()
+
+if __name__ == "__main__":
