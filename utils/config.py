@@ -20,3 +20,13 @@ class Config:
     API_HASH = os.getenv('API_HASH')
     BOT_TOKEN = os.getenv('BOT_TOKEN')
     
+    # Admin Telegram ID
+    ADMIN_ID = int(os.getenv('ADMIN_ID', 0))
+    
+    # Payment information
+    CARD_NUMBER = os.getenv('CARD_NUMBER', '6219-xxxx-xxxx-xxxx')
+    CARD_OWNER = os.getenv('CARD_OWNER', 'نام صاحب حساب')
+    
+    # Excel file path
+    EXCEL_PATH = os.getenv('EXCEL_PATH', 'data/students.xlsx')
+    
