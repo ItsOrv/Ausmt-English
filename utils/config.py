@@ -39,3 +39,13 @@ class Config:
         if missing_vars:
             logger.error(f"Missing required environment variables: {', '.join(missing_vars)}")
             logger.error("Please create a .env file with these variables or set them in the environment.")
+            return False
+        
+        # Check if ADMIN_ID is a valid integer
+        try:
+            int(cls.ADMIN_ID)
+        except ValueError:
+            logger.error("ADMIN_ID must be a valid integer (Telegram user ID)")
+            return False
+            
+        return True 
