@@ -26,3 +26,12 @@ class ExcelHandler:
             os.makedirs(os.path.dirname(self.excel_path), exist_ok=True)
             
             # Create sample Excel file
+            df = pd.DataFrame({
+                'student_id': ['9512345', '9623456', '9734567', '9845678', '9956789'],
+                'first_name': ['محمد', 'علی', 'فاطمه', 'زهرا', 'امیر'],
+                'last_name': ['احمدی', 'محمدی', 'حسینی', 'رضایی', 'کریمی'],
+                'major': ['مهندسی کامپیوتر', 'مهندسی برق', 'مهندسی عمران', 'علوم کامپیوتر', 'پزشکی'],
+                'entry_year': [1395, 1396, 1397, 1398, 1399]
+            })
+            
+            df.to_excel(self.excel_path, index=False)
