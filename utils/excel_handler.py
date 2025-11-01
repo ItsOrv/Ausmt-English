@@ -35,3 +35,13 @@ class ExcelHandler:
             })
             
             df.to_excel(self.excel_path, index=False)
+            logger.info(f"Created sample Excel file at {self.excel_path}")
+    
+    def check_student_id(self, student_id):
+        """
+        Check if a student ID exists in the Excel file.
+        
+        Args:
+            student_id (str): Student ID to check
+            
+        Returns:
