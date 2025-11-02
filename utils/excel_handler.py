@@ -45,3 +45,12 @@ class ExcelHandler:
             student_id (str): Student ID to check
             
         Returns:
+            tuple: (exists, first_name, last_name) or (False, None, None) if not found
+        """
+        try:
+            df = pd.read_excel(self.excel_path)
+            
+            # Convert student_id to string to ensure proper comparison
+            df['student_id'] = df['student_id'].astype(str)
+            student_id = str(student_id)
+            
