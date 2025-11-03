@@ -54,3 +54,12 @@ class ExcelHandler:
             df['student_id'] = df['student_id'].astype(str)
             student_id = str(student_id)
             
+            # Find the student
+            student = df[df['student_id'] == student_id]
+            
+            if not student.empty:
+                first_name = student['first_name'].iloc[0]
+                last_name = student['last_name'].iloc[0]
+                return True, first_name, last_name
+            else:
+                return False, None, None
