@@ -63,3 +63,7 @@ class ExcelHandler:
                 return True, first_name, last_name
             else:
                 return False, None, None
+                
+        except Exception as e:
+            logger.error(f"Error checking student ID: {e}")
+            return False, None, None 
