@@ -13,3 +13,13 @@ class KeyboardManager:
     Class to manage keyboard creation for the Telegram bot.
     All keyboard buttons are defined here for easy management and consistency.
     """
+    
+    @staticmethod
+    def main_menu():
+        """Create main menu keyboard."""
+        keyboard = [
+            [Button.text("📚 مشاهده دوره‌ها", resize=True)],
+            [Button.text("📄 پیگیری وضعیت ثبت‌نام و پرداخت", resize=True)],
+            [Button.text("ℹ️ درباره انجمن", resize=True)],
+            [Button.text("❓ سوالات متداول", resize=True)],
+            [Button.text("📞 ارتباط با پشتیبانی", resize=True)]
