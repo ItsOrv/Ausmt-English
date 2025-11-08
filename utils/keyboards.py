@@ -23,3 +23,12 @@ class KeyboardManager:
             [Button.text("ℹ️ درباره انجمن", resize=True)],
             [Button.text("❓ سوالات متداول", resize=True)],
             [Button.text("📞 ارتباط با پشتیبانی", resize=True)]
+        ]
+        return keyboard
+    
+    @staticmethod
+    def terms_menu(terms):
+        """
+        Create keyboard for terms selection.
+        
+        Args:
