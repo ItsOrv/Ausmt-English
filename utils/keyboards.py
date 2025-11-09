@@ -32,3 +32,12 @@ class KeyboardManager:
         Create keyboard for terms selection.
         
         Args:
+            terms (list): List of (id, name, description) tuples for each term
+            
+        Returns:
+            list: Keyboard buttons for terms
+        """
+        keyboard = []
+        for term_id, term_name, _ in terms:
+            keyboard.append([Button.inline(term_name, data=f"term_{term_id}")])
+        
