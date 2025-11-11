@@ -41,3 +41,13 @@ class KeyboardManager:
         for term_id, term_name, _ in terms:
             keyboard.append([Button.inline(term_name, data=f"term_{term_id}")])
         
+        # Add back button
+        keyboard.append([Button.inline("🔙 بازگشت به منوی اصلی", data="back_to_main")])
+        return keyboard
+    
+    @staticmethod
+    def teachers_menu(teachers):
+        """
+        Create keyboard for teachers selection.
+        
+        Args:
