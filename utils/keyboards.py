@@ -51,3 +51,12 @@ class KeyboardManager:
         Create keyboard for teachers selection.
         
         Args:
+            teachers (list): List of (id, name, bio) tuples for each teacher
+            
+        Returns:
+            list: Keyboard buttons for teachers
+        """
+        keyboard = []
+        for teacher_id, teacher_name, _ in teachers:
+            keyboard.append([Button.inline(teacher_name, data=f"teacher_{teacher_id}")])
+        
