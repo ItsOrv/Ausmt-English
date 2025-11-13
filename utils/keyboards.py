@@ -60,3 +60,13 @@ class KeyboardManager:
         for teacher_id, teacher_name, _ in teachers:
             keyboard.append([Button.inline(teacher_name, data=f"teacher_{teacher_id}")])
         
+        # Add back button
+        keyboard.append([Button.inline("🔙 بازگشت به انتخاب ترم", data="back_to_terms")])
+        return keyboard
+    
+    @staticmethod
+    def registration_menu():
+        """Create registration keyboard."""
+        keyboard = [
+            [Button.inline("ثبت‌نام و پرداخت ✅", data="register")],
+            [Button.inline("🔙 بازگشت به انتخاب استاد", data="back_to_teachers")]
