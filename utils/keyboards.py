@@ -70,3 +70,12 @@ class KeyboardManager:
         keyboard = [
             [Button.inline("ثبت‌نام و پرداخت ✅", data="register")],
             [Button.inline("🔙 بازگشت به انتخاب استاد", data="back_to_teachers")]
+        ]
+        return keyboard
+    
+    @staticmethod
+    def payment_type_menu():
+        """Create payment type selection keyboard."""
+        keyboard = [
+            [Button.inline("💵 پرداخت حضوری", data="payment_type_in_person")],
+            [Button.inline("💳 پرداخت کارت به کارت", data="payment_type_card")]
