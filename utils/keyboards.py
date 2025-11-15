@@ -79,3 +79,12 @@ class KeyboardManager:
         keyboard = [
             [Button.inline("💵 پرداخت حضوری", data="payment_type_in_person")],
             [Button.inline("💳 پرداخت کارت به کارت", data="payment_type_card")]
+        ]
+        return keyboard
+    
+    @staticmethod
+    def payment_method_menu():
+        """Create payment method selection keyboard."""
+        keyboard = [
+            [Button.inline("پرداخت کامل 💯", data="payment_method_full")],
+            [Button.inline("پرداخت در دو قسط 💸", data="payment_method_installment")]
