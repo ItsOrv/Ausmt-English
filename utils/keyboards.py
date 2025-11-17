@@ -88,3 +88,13 @@ class KeyboardManager:
         keyboard = [
             [Button.inline("پرداخت کامل 💯", data="payment_method_full")],
             [Button.inline("پرداخت در دو قسط 💸", data="payment_method_installment")]
+        ]
+        return keyboard
+    
+    @staticmethod
+    def confirm_keyboard():
+        """Create confirmation keyboard."""
+        keyboard = [
+            [Button.inline("تأیید ✅", data="confirm")],
+            [Button.inline("انصراف ❌", data="cancel")]
+        ]
