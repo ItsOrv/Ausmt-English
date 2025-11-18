@@ -98,3 +98,12 @@ class KeyboardManager:
             [Button.inline("تأیید ✅", data="confirm")],
             [Button.inline("انصراف ❌", data="cancel")]
         ]
+        return keyboard
+    
+    @staticmethod
+    def admin_payment_approval():
+        """Create admin payment approval keyboard."""
+        keyboard = [
+            [Button.inline("تأیید پرداخت ✅", data="admin_approve")],
+            [Button.inline("عدم تأیید پرداخت ❌", data="admin_reject")]
+        ]
