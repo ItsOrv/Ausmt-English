@@ -107,3 +107,13 @@ class KeyboardManager:
             [Button.inline("تأیید پرداخت ✅", data="admin_approve")],
             [Button.inline("عدم تأیید پرداخت ❌", data="admin_reject")]
         ]
+        return keyboard
+    
+    @staticmethod
+    def back_to_main():
+        """Create back to main menu keyboard."""
+        keyboard = [
+            [Button.inline("🔙 بازگشت به منوی اصلی", data="back_to_main")]
+        ]
+        return keyboard
+    
