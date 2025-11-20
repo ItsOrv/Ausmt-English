@@ -117,3 +117,12 @@ class KeyboardManager:
         ]
         return keyboard
     
+    @staticmethod
+    def second_payment_menu(registration_id):
+        """Create second payment menu keyboard."""
+        keyboard = [
+            [Button.inline("پرداخت قسط دوم 💰", data=f"pay_second_installment_{registration_id}")],
+            [Button.inline("🔙 بازگشت", data="back_to_main")]
+        ]
+        return keyboard
+    
