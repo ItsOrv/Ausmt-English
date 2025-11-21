@@ -126,3 +126,12 @@ class KeyboardManager:
         ]
         return keyboard
     
+    @staticmethod
+    def admin_menu():
+        """Create admin menu keyboard."""
+        keyboard = [
+            [Button.text("📊 مدیریت پرداخت‌ها", resize=True)],
+            [Button.text("📨 ارسال پیام گروهی", resize=True)],
+            [Button.text("🔙 بازگشت به منوی اصلی", resize=True)]
+        ]
+        return keyboard 
