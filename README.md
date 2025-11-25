@@ -54,6 +54,16 @@ python main.py
 ```
 # ستون‌های فایل اکسل (حروف ستون به عنوان مقادیر)
 EMAIL_COLUMN=A             # ستون ایمیل
+FIRST_NAME_COLUMN=C        # ستون نام
+LAST_NAME_COLUMN=E         # ستون نام خانوادگی
+FATHER_NAME_COLUMN=G       # ستون نام پدر
+FACULTY_COLUMN=I           # ستون دانشکده
+MAJOR_COLUMN=K             # ستون رشته
+EDUCATION_LEVEL_COLUMN=N   # ستون مقطع تحصیلی
+PHONE_COLUMN=Y             # ستون شماره تماس
+```
+
+توجه داشته باشید که شماره دانشجویی باید در ستون اول (A) قرار گیرد و این ستون برای جستجو و شناسایی دانشجویان استفاده می‌شود.
 
 ## ساختار پروژه
 
