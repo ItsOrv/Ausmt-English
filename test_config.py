@@ -7,3 +7,13 @@ print("Column mappings:")
 print(f"  Email: {Config.EMAIL_COLUMN}")
 print(f"  First Name: {Config.FIRST_NAME_COLUMN}")
 print(f"  Last Name: {Config.LAST_NAME_COLUMN}")
+print(f"  Father Name: {Config.FATHER_NAME_COLUMN}")
+print(f"  Faculty: {Config.FACULTY_COLUMN}")
+print(f"  Major: {Config.MAJOR_COLUMN}")
+print(f"  Education Level: {Config.EDUCATION_LEVEL_COLUMN}")
+print(f"  Phone: {Config.PHONE_COLUMN}")
+
+try:
+    print("\nInitializing Excel handler...")
+    handler = ExcelHandler()
+    print("Column indices:", handler.column_indices)
