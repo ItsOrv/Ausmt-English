@@ -17,3 +17,6 @@ try:
     print("\nInitializing Excel handler...")
     handler = ExcelHandler()
     print("Column indices:", handler.column_indices)
+    print("Excel handler initialized successfully!")
+except Exception as e:
+    print(f"Error initializing Excel handler: {e}") 
