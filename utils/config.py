@@ -30,6 +30,11 @@ class Config:
     # Excel file path
     EXCEL_PATH = os.getenv('EXCEL_PATH', 'data/students.xlsx')
     
+    # Excel column mappings
+    EMAIL_COLUMN = os.getenv('EMAIL_COLUMN', 'A')
+    FIRST_NAME_COLUMN = os.getenv('FIRST_NAME_COLUMN', 'C')
+    LAST_NAME_COLUMN = os.getenv('LAST_NAME_COLUMN', 'E')
+    FATHER_NAME_COLUMN = os.getenv('FATHER_NAME_COLUMN', 'G')
     @classmethod
     def validate_config(cls):
         """Validate that all required environment variables are set."""
