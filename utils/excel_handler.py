@@ -2,6 +2,9 @@ import os
 import pandas as pd
 import logging
 from dotenv import load_dotenv
+from utils.config import Config
+import openpyxl
+from openpyxl.utils import column_index_from_string
 
 # Load environment variables
 load_dotenv()
@@ -16,7 +19,8 @@ logger = logging.getLogger(__name__)
 class ExcelHandler:
     def __init__(self):
         """Initialize Excel handler with path from environment variables."""
-        self.excel_path = os.getenv('EXCEL_PATH', 'data/students.xlsx')
+        self.excel_path = Config.EXCEL_PATH
+        # Store column indices (convert from Excel column letters to numeric indices)
         self._validate_excel_file()
     
     def _validate_excel_file(self):
