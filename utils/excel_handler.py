@@ -21,6 +21,16 @@ class ExcelHandler:
         """Initialize Excel handler with path from environment variables."""
         self.excel_path = Config.EXCEL_PATH
         # Store column indices (convert from Excel column letters to numeric indices)
+        self.column_indices = {
+            'email': column_index_from_string(Config.EMAIL_COLUMN) - 1,
+            'first_name': column_index_from_string(Config.FIRST_NAME_COLUMN) - 1,
+            'last_name': column_index_from_string(Config.LAST_NAME_COLUMN) - 1,
+            'father_name': column_index_from_string(Config.FATHER_NAME_COLUMN) - 1,
+            'faculty': column_index_from_string(Config.FACULTY_COLUMN) - 1,
+            'major': column_index_from_string(Config.MAJOR_COLUMN) - 1,
+            'education_level': column_index_from_string(Config.EDUCATION_LEVEL_COLUMN) - 1,
+            'phone': column_index_from_string(Config.PHONE_COLUMN) - 1
+        }
         self._validate_excel_file()
     
     def _validate_excel_file(self):
