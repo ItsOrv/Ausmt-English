@@ -45,6 +45,16 @@ class ExcelHandler:
             
             # Create sample data with cells in the correct columns
             sample_data = [
+                # Student 1
+                ('9512345', 'محمد', 'احمدی', 'علی', 'مهندسی', 'کامپیوتر', 'کارشناسی', 'mohammad@example.com', '09123456789'),
+                # Student 2
+                ('9623456', 'علی', 'محمدی', 'حسن', 'علوم پایه', 'فیزیک', 'کارشناسی ارشد', 'ali@example.com', '09123456788'),
+                # Student 3
+                ('9734567', 'فاطمه', 'حسینی', 'محمود', 'علوم انسانی', 'روانشناسی', 'کارشناسی', 'fateme@example.com', '09123456787'),
+                # Student 4
+                ('9845678', 'زهرا', 'رضایی', 'رضا', 'مهندسی', 'برق', 'دکتری', 'zahra@example.com', '09123456786'),
+                # Student 5
+                ('9956789', 'امیر', 'کریمی', 'مجید', 'پزشکی', 'پزشکی عمومی', 'دکتری', 'amir@example.com', '09123456785')
             logger.info(f"Created sample Excel file at {self.excel_path}")
     
     def check_student_id(self, student_id):
