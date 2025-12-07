@@ -55,6 +55,16 @@ class ExcelHandler:
                 ('9845678', 'زهرا', 'رضایی', 'رضا', 'مهندسی', 'برق', 'دکتری', 'zahra@example.com', '09123456786'),
                 # Student 5
                 ('9956789', 'امیر', 'کریمی', 'مجید', 'پزشکی', 'پزشکی عمومی', 'دکتری', 'amir@example.com', '09123456785')
+            ]
+            
+            # Add student_id in the first column (assuming it's column 0)
+            student_id_col = 0
+            for row_idx, student in enumerate(sample_data, start=1):
+                ws.cell(row=row_idx, column=student_id_col+1, value=student[0])
+                
+                # Add other data in their respective columns
+                ws.cell(row=row_idx, column=self.column_indices['email']+1, value=student[7])
+                ws.cell(row=row_idx, column=self.column_indices['first_name']+1, value=student[1])
             logger.info(f"Created sample Excel file at {self.excel_path}")
     
     def check_student_id(self, student_id):
