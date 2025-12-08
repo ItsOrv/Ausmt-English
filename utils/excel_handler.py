@@ -65,6 +65,15 @@ class ExcelHandler:
                 # Add other data in their respective columns
                 ws.cell(row=row_idx, column=self.column_indices['email']+1, value=student[7])
                 ws.cell(row=row_idx, column=self.column_indices['first_name']+1, value=student[1])
+                ws.cell(row=row_idx, column=self.column_indices['last_name']+1, value=student[2])
+                ws.cell(row=row_idx, column=self.column_indices['father_name']+1, value=student[3])
+                ws.cell(row=row_idx, column=self.column_indices['faculty']+1, value=student[4])
+                ws.cell(row=row_idx, column=self.column_indices['major']+1, value=student[5])
+                ws.cell(row=row_idx, column=self.column_indices['education_level']+1, value=student[6])
+                ws.cell(row=row_idx, column=self.column_indices['phone']+1, value=student[8])
+            
+            # Save the workbook
+            wb.save(self.excel_path)
             logger.info(f"Created sample Excel file at {self.excel_path}")
     
     def check_student_id(self, student_id):
@@ -78,7 +87,7 @@ class ExcelHandler:
             tuple: (exists, first_name, last_name) or (False, None, None) if not found
         """
         try:
-            df = pd.read_excel(self.excel_path)
+            # Load the Excel file
             
             # Convert student_id to string to ensure proper comparison
             df['student_id'] = df['student_id'].astype(str)
