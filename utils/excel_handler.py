@@ -88,18 +88,21 @@ class ExcelHandler:
         """
         try:
             # Load the Excel file
+            wb = openpyxl.load_workbook(self.excel_path)
+            ws = wb.active
             
             # Convert student_id to string to ensure proper comparison
-            df['student_id'] = df['student_id'].astype(str)
             student_id = str(student_id)
             
             # Find the student
-            student = df[df['student_id'] == student_id]
+            found = False
+            first_name = None
+            last_name = None
             
-            if not student.empty:
-                first_name = student['first_name'].iloc[0]
-                last_name = student['last_name'].iloc[0]
-                return True, first_name, last_name
+            # Debug: Print all student IDs in the Excel file
+            logger.info(f"Looking for student ID: {student_id}")
+            logger.info("Student IDs in the Excel file:")
+            for row in ws.iter_rows(min_row=1, max_col=1, max_row=ws.max_row):
             else:
                 return False, None, None
                 
