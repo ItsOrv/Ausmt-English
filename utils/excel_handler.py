@@ -103,8 +103,16 @@ class ExcelHandler:
             logger.info(f"Looking for student ID: {student_id}")
             logger.info("Student IDs in the Excel file:")
             for row in ws.iter_rows(min_row=1, max_col=1, max_row=ws.max_row):
-            else:
-                return False, None, None
+                cell_value = str(row[0].value) if row[0].value is not None else ""
+                logger.info(f"  {cell_value}")
+                
+            # Assuming student_id is in column A (index 0)
+            for row in ws.iter_rows(min_row=1, max_col=ws.max_column, max_row=ws.max_row):
+                cell_value = str(row[0].value) if row[0].value is not None else ""
+                logger.info(f"Comparing '{cell_value}' with '{student_id}'")
+                
+                if cell_value == student_id:
+                    logger.info(f"Match found! Fetching first_name from column index {self.column_indices['first_name']}")
                 
         except Exception as e:
             logger.error(f"Error checking student ID: {e}")
