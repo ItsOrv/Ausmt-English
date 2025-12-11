@@ -113,6 +113,15 @@ class ExcelHandler:
                 
                 if cell_value == student_id:
                     logger.info(f"Match found! Fetching first_name from column index {self.column_indices['first_name']}")
+                    logger.info(f"Fetching last_name from column index {self.column_indices['last_name']}")
+                    
+                    first_name = row[self.column_indices['first_name']].value
+                    last_name = row[self.column_indices['last_name']].value
+                    logger.info(f"Found student: {first_name} {last_name}")
+                    found = True
+                    break
+            
+            return found, first_name, last_name
                 
         except Exception as e:
             logger.error(f"Error checking student ID: {e}")
