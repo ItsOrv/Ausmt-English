@@ -271,10 +271,10 @@ class Database:
         return self.cursor.fetchall()
     
     def get_pending_registrations(self):
-        """Get all pending registrations for admin review."""
+        """Get all pending registrations with user and course details"""
         self.cursor.execute("""
-        SELECT r.id, u.first_name, u.last_name, u.student_id, 
-               tm.name as term_name, t.name as teacher_name, c.price, 
+            SELECT r.id, u.first_name, u.last_name, u.student_id, 
+                   tm.name as term_name, t.name as teacher_name, c.price, 
                r.payment_type, r.payment_method, r.receipt_photo_link,
                r.first_payment_confirmed, r.second_payment_confirmed
         FROM registrations r
