@@ -275,15 +275,15 @@ class Database:
         self.cursor.execute("""
             SELECT r.id, u.first_name, u.last_name, u.student_id, 
                    tm.name as term_name, t.name as teacher_name, c.price, 
-               r.payment_type, r.payment_method, r.receipt_photo_link,
-               r.first_payment_confirmed, r.second_payment_confirmed
-        FROM registrations r
-        JOIN users u ON r.telegram_id = u.telegram_id
-        JOIN courses c ON r.course_id = c.id
-        JOIN teachers t ON r.teacher_id = t.id
-        JOIN terms tm ON r.term_id = tm.id
-        WHERE r.payment_status = 'pending'
-        ORDER BY r.registration_date ASC
+                   r.payment_type, r.payment_method, r.receipt_photo_link,
+                   r.first_payment_confirmed, r.second_payment_confirmed
+            FROM registrations r
+            JOIN users u ON r.telegram_id = u.telegram_id
+            JOIN courses c ON r.course_id = c.id
+            JOIN teachers t ON r.teacher_id = t.id
+            JOIN terms tm ON r.term_id = tm.id
+            WHERE r.payment_status = 'pending'
+            ORDER BY r.registration_date ASC
         """)
         return self.cursor.fetchall()
     
