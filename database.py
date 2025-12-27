@@ -288,12 +288,12 @@ class Database:
         return self.cursor.fetchall()
     
     def get_faq(self):
-        """Get all FAQ items."""
-        self.cursor.execute("SELECT question, answer FROM faq")
+        """Get all FAQ items"""
+        self.cursor.execute("SELECT id, question, answer FROM faq")
         return self.cursor.fetchall()
     
     def get_about(self):
-        """Get about information."""
+        """Get about text"""
         self.cursor.execute("SELECT title, content FROM about")
         return self.cursor.fetchone()
     
@@ -305,4 +305,10 @@ class Database:
     
     def close(self):
         """Close the database connection."""
-        self.conn.close() 
+        self.conn.close()
+
+    # New methods for admin functionality
+    def get_all_teachers(self):
+        """Get all teachers"""
+        self.cursor.execute("SELECT * FROM teachers")
+        return self.cursor.fetchall()
