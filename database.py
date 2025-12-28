@@ -312,3 +312,12 @@ class Database:
         """Get all teachers"""
         self.cursor.execute("SELECT * FROM teachers")
         return self.cursor.fetchall()
+        
+    def get_all_courses(self):
+        """Get all courses"""
+        self.cursor.execute("SELECT * FROM courses")
+        return self.cursor.fetchall()
+        
+    def get_total_users(self):
+        """Get total number of users"""
+        self.cursor.execute("SELECT COUNT(*) FROM users")
