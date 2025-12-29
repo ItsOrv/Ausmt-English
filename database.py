@@ -321,3 +321,12 @@ class Database:
     def get_total_users(self):
         """Get total number of users"""
         self.cursor.execute("SELECT COUNT(*) FROM users")
+        return self.cursor.fetchone()[0]
+        
+    def get_total_registrations(self):
+        """Get total number of registrations"""
+        self.cursor.execute("SELECT COUNT(*) FROM registrations")
+        return self.cursor.fetchone()[0]
+        
+    def get_completed_payments(self):
+        """Get number of completed payments"""
