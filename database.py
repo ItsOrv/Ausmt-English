@@ -330,3 +330,13 @@ class Database:
         
     def get_completed_payments(self):
         """Get number of completed payments"""
+        self.cursor.execute("SELECT COUNT(*) FROM registrations WHERE payment_status = 'approved'")
+        return self.cursor.fetchone()[0]
+        
+    def get_pending_payments(self):
+        """Get number of pending payments"""
+        self.cursor.execute("SELECT COUNT(*) FROM registrations WHERE payment_status = 'pending'")
+        return self.cursor.fetchone()[0]
+        
+    def add_teacher(self, name, term_id, bio):
+        """Add a new teacher"""
