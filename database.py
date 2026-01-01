@@ -340,3 +340,12 @@ class Database:
         
     def add_teacher(self, name, term_id, bio):
         """Add a new teacher"""
+        self.cursor.execute(
+            "INSERT INTO teachers (name, term_id, bio) VALUES (?, ?, ?)",
+            (name, term_id, bio)
+        )
+        self.conn.commit()
+        return self.cursor.lastrowid
+        
+    def update_teacher(self, teacher_id, name, term_id, bio):
+        """Update teacher information"""
