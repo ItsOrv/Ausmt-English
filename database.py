@@ -349,3 +349,13 @@ class Database:
         
     def update_teacher(self, teacher_id, name, term_id, bio):
         """Update teacher information"""
+        self.cursor.execute(
+            "UPDATE teachers SET name = ?, term_id = ?, bio = ? WHERE id = ?",
+            (name, term_id, bio, teacher_id)
+        )
+        self.conn.commit()
+        return self.cursor.rowcount > 0
+        
+    def delete_teacher(self, teacher_id):
+        """Delete a teacher"""
+        self.cursor.execute("DELETE FROM teachers WHERE id = ?", (teacher_id,))
