@@ -359,3 +359,12 @@ class Database:
     def delete_teacher(self, teacher_id):
         """Delete a teacher"""
         self.cursor.execute("DELETE FROM teachers WHERE id = ?", (teacher_id,))
+        self.conn.commit()
+        return self.cursor.rowcount > 0
+        
+    def add_course(self, term_id, teacher_id, day, time, location, topics, price):
+        """Add a new course"""
+        self.cursor.execute(
+            "INSERT INTO courses (term_id, teacher_id, day, time, location, topics, price) VALUES (?, ?, ?, ?, ?, ?, ?)",
+            (term_id, teacher_id, day, time, location, topics, price)
+        )
