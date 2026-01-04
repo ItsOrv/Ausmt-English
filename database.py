@@ -368,3 +368,13 @@ class Database:
             "INSERT INTO courses (term_id, teacher_id, day, time, location, topics, price) VALUES (?, ?, ?, ?, ?, ?, ?)",
             (term_id, teacher_id, day, time, location, topics, price)
         )
+        self.conn.commit()
+        return self.cursor.lastrowid
+        
+    def update_course(self, course_id, term_id, teacher_id, day, time, location, topics, price):
+        """Update course information"""
+        self.cursor.execute(
+            "UPDATE courses SET term_id = ?, teacher_id = ?, day = ?, time = ?, location = ?, topics = ?, price = ? WHERE id = ?",
+            (term_id, teacher_id, day, time, location, topics, price, course_id)
+        )
+        self.conn.commit()
