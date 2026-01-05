@@ -378,3 +378,12 @@ class Database:
             (term_id, teacher_id, day, time, location, topics, price, course_id)
         )
         self.conn.commit()
+        return self.cursor.rowcount > 0
+        
+    def delete_course(self, course_id):
+        """Delete a course"""
+        self.cursor.execute("DELETE FROM courses WHERE id = ?", (course_id,))
+        self.conn.commit()
+        return self.cursor.rowcount > 0
+        
+    def add_term(self, name, description):
