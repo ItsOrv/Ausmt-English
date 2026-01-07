@@ -387,3 +387,12 @@ class Database:
         return self.cursor.rowcount > 0
         
     def add_term(self, name, description):
+        """Add a new term"""
+        self.cursor.execute(
+            "INSERT INTO terms (name, description) VALUES (?, ?)",
+            (name, description)
+        )
+        self.conn.commit()
+        return self.cursor.lastrowid
+        
+    def update_term(self, term_id, name, description):
