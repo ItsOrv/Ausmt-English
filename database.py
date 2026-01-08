@@ -396,3 +396,13 @@ class Database:
         return self.cursor.lastrowid
         
     def update_term(self, term_id, name, description):
+        """Update term information"""
+        self.cursor.execute(
+            "UPDATE terms SET name = ?, description = ? WHERE id = ?",
+            (name, description, term_id)
+        )
+        self.conn.commit()
+        return self.cursor.rowcount > 0
+        
+    def delete_term(self, term_id):
+        """Delete a term"""
