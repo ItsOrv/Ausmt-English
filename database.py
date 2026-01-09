@@ -406,3 +406,12 @@ class Database:
         
     def delete_term(self, term_id):
         """Delete a term"""
+        self.cursor.execute("DELETE FROM terms WHERE id = ?", (term_id,))
+        self.conn.commit()
+        return self.cursor.rowcount > 0
+        
+    def add_faq(self, question, answer):
+        """Add a new FAQ item"""
+        self.cursor.execute(
+            "INSERT INTO faq (question, answer) VALUES (?, ?)",
+            (question, answer)
