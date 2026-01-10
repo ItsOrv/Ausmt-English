@@ -415,3 +415,13 @@ class Database:
         self.cursor.execute(
             "INSERT INTO faq (question, answer) VALUES (?, ?)",
             (question, answer)
+        )
+        self.conn.commit()
+        return self.cursor.lastrowid
+        
+    def update_faq(self, faq_id, question, answer):
+        """Update FAQ information"""
+        self.cursor.execute(
+            "UPDATE faq SET question = ?, answer = ? WHERE id = ?",
+            (question, answer, faq_id)
+        )
