@@ -425,3 +425,11 @@ class Database:
             "UPDATE faq SET question = ?, answer = ? WHERE id = ?",
             (question, answer, faq_id)
         )
+        self.conn.commit()
+        return self.cursor.rowcount > 0
+        
+    def delete_faq(self, faq_id):
+        """Delete a FAQ item"""
+        self.cursor.execute("DELETE FROM faq WHERE id = ?", (faq_id,))
+        self.conn.commit()
+        return self.cursor.rowcount > 0 
