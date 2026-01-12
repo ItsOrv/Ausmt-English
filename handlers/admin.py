@@ -1,8 +1,13 @@
 """
-import logging
-from utils.keyboards import KeyboardManager
-from database import Database
-from utils.config import Config
+This file serves as an entry point for the admin functionality.
+The admin functionality has been modularized into separate files:
+- admin_core.py - Core admin functionality
+- admin_utils.py - Utility functions for admin
+- admin_broadcast.py - Broadcasting functionality
+- admin_teachers.py - Teacher management
+- admin_courses.py - Course management
+- admin_terms.py - Term management
+- admin_faq.py - FAQ management
 
 # Set up logging
 logging.basicConfig(
