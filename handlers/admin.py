@@ -8,16 +8,18 @@ The admin functionality has been modularized into separate files:
 - admin_courses.py - Course management
 - admin_terms.py - Term management
 - admin_faq.py - FAQ management
+- admin_payments.py - Payment management
+"""
 
-# Set up logging
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+from handlers.admin_core import (
+    admin_handler,
+    back_to_admin_menu_handler,
+    cancel_admin_handler,
+    register_admin_handlers
 )
-logger = logging.getLogger(__name__)
 
-# Create database instance
-db = Database()
+# Re-export key components for backwards compatibility
+__all__ = [
 
 # Admin state storage
 admin_state = {}
