@@ -20,12 +20,14 @@ from handlers.admin_core import (
 
 # Re-export key components for backwards compatibility
 __all__ = [
+    'admin_handler', 
+    'back_to_admin_menu_handler',
+    'cancel_admin_handler',
+    'register_admin_handlers'
+]
 
-# Admin state storage
-admin_state = {}
-
-async def register_admin_handlers(bot):
-    """Register all admin handlers."""
+# The main registration function register_admin_handlers in admin_core.py
+# will register all handlers from the modular admin components.    """Register all admin handlers."""
     
     @bot.on(events.NewMessage(pattern='/admin'))
     async def admin_handler(event):
