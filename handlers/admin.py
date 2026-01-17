@@ -27,16 +27,7 @@ __all__ = [
 ]
 
 # The main registration function register_admin_handlers in admin_core.py
-# will register all handlers from the modular admin components.            await event.respond("شما مجوز دسترسی به پنل ادمین را ندارید.")
-            return
-        
-        admin_message = """🔐 **پنل مدیریت**
-
-به پنل مدیریت ربات ثبت‌نام دوره‌های زبان خوش آمدید.
-لطفا از منوی زیر گزینه مورد نظر خود را انتخاب کنید:"""
-        
-        await event.respond(admin_message, buttons=KeyboardManager.admin_menu())
-    
+# will register all handlers from the modular admin components.    
     @bot.on(events.NewMessage(pattern='📊 مدیریت پرداخت‌ها'))
     async def manage_payments_handler(event):
         """Handler for managing payments."""
