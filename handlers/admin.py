@@ -27,17 +27,7 @@ __all__ = [
 ]
 
 # The main registration function register_admin_handlers in admin_core.py
-# will register all handlers from the modular admin components.    
-    @bot.on(events.NewMessage(pattern='📊 مدیریت پرداخت‌ها'))
-    async def manage_payments_handler(event):
-        """Handler for managing payments."""
-        sender = await event.get_sender()
-        sender_id = sender.id
-        
-        # Check if sender is admin
-        if sender_id != Config.ADMIN_ID:
-            return
-        
+# will register all handlers from the modular admin components.        
         # Get pending registrations
         pending_registrations = db.get_pending_registrations()
         
