@@ -27,16 +27,7 @@ __all__ = [
 ]
 
 # The main registration function register_admin_handlers in admin_core.py
-# will register all handlers from the modular admin components.        
-        # Get pending registrations
-        pending_registrations = db.get_pending_registrations()
-        
-        if not pending_registrations:
-            await event.respond("در حال حاضر هیچ درخواست پرداخت در انتظار تأیید وجود ندارد.",
-                               buttons=KeyboardManager.back_to_main())
-            return
-        
-        # Format pending registrations
+# will register all handlers from the modular admin components.        # Format pending registrations
         message = "**درخواست‌های پرداخت در انتظار تأیید:**\n\n"
         
         for i, reg in enumerate(pending_registrations, 1):
