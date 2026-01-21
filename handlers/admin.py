@@ -27,16 +27,7 @@ __all__ = [
 ]
 
 # The main registration function register_admin_handlers in admin_core.py
-# will register all handlers from the modular admin components.        # Format pending registrations
-        message = "**درخواست‌های پرداخت در انتظار تأیید:**\n\n"
-        
-        for i, reg in enumerate(pending_registrations, 1):
-            reg_id, first_name, last_name, student_id, term_name, teacher_name, price, payment_type, payment_method, receipt_link, first_payment, second_payment = reg
-            
-            payment_info = f"قسط {'دوم' if second_payment else 'اول'}" if payment_method == 'installment' else "پرداخت کامل"
-            payment_amount = price // 2 if payment_method == 'installment' and not second_payment else price
-            
-            message += f"""--- درخواست شماره {i} ---
+# will register all handlers from the modular admin components.            message += f"""--- درخواست شماره {i} ---
 نام: {first_name} {last_name}
 شماره دانشجویی: {student_id}
 دوره: {term_name} با استاد {teacher_name}
