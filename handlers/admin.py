@@ -27,17 +27,7 @@ __all__ = [
 ]
 
 # The main registration function register_admin_handlers in admin_core.py
-# will register all handlers from the modular admin components.            message += f"""--- درخواست شماره {i} ---
-نام: {first_name} {last_name}
-شماره دانشجویی: {student_id}
-دوره: {term_name} با استاد {teacher_name}
-نوع پرداخت: {payment_type} ({payment_info})
-مبلغ: {payment_amount:,} تومان
-
-"""
-        
-        message += "\nبرای بررسی جزئیات و تأیید/رد درخواست‌ها، از دکمه‌های ارسال شده در پیام‌های مربوط به هر درخواست استفاده کنید."
-        
+# will register all handlers from the modular admin components.        
         await event.respond(message, buttons=KeyboardManager.back_to_main())
     
     @bot.on(events.NewMessage(pattern='📨 ارسال پیام گروهی'))
