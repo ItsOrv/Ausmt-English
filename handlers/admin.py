@@ -27,17 +27,7 @@ __all__ = [
 ]
 
 # The main registration function register_admin_handlers in admin_core.py
-# will register all handlers from the modular admin components.        # Check if sender is admin
-        if sender_id != Config.ADMIN_ID:
-            return
-        
-        admin_state[sender_id] = {'state': 'awaiting_broadcast_message'}
-        
-        await event.respond("""لطفا پیام خود را برای ارسال به همه کاربران ربات وارد کنید:
-
-برای لغو عملیات، دستور /cancel را ارسال کنید.""")
-    
-    @bot.on(events.NewMessage(func=lambda e: e.is_private and not e.text.startswith('/') and e.sender_id == Config.ADMIN_ID))
+# will register all handlers from the modular admin components.    @bot.on(events.NewMessage(func=lambda e: e.is_private and not e.text.startswith('/') and e.sender_id == Config.ADMIN_ID))
     async def admin_message_handler(event):
         """Handler for processing admin messages."""
         sender = await event.get_sender()
