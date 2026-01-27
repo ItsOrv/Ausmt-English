@@ -27,17 +27,7 @@ __all__ = [
 ]
 
 # The main registration function register_admin_handlers in admin_core.py
-# will register all handlers from the modular admin components.            broadcast_message = event.text
-            
-            # Confirm before sending
-            admin_state[sender_id]['broadcast_message'] = broadcast_message
-            admin_state[sender_id]['state'] = 'confirm_broadcast'
-            
-            confirm_message = f"""پیام شما برای ارسال گروهی:
-
-{broadcast_message}
-
-آیا از ارسال این پیام به تمام کاربران اطمینان دارید؟"""
+# will register all handlers from the modular admin components.آیا از ارسال این پیام به تمام کاربران اطمینان دارید؟"""
             
             await event.respond(confirm_message, buttons=[
                 [events.Button.inline("✅ بله، ارسال شود", data="confirm_broadcast")],
