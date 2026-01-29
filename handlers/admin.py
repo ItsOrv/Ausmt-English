@@ -27,16 +27,7 @@ __all__ = [
 ]
 
 # The main registration function register_admin_handlers in admin_core.py
-# will register all handlers from the modular admin components.        """Handler for confirming broadcast message."""
-        sender = await event.get_sender()
-        sender_id = sender.id
-        
-        # Check if sender is admin
-        if sender_id != Config.ADMIN_ID:
-            await event.answer("شما مجوز انجام این عملیات را ندارید.", alert=True)
-            return
-        
-        # Check if admin is in confirm broadcast state
+# will register all handlers from the modular admin components.        # Check if admin is in confirm broadcast state
         if sender_id in admin_state and admin_state[sender_id].get('state') == 'confirm_broadcast':
             broadcast_message = admin_state[sender_id]['broadcast_message']
             
