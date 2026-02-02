@@ -27,17 +27,7 @@ __all__ = [
 ]
 
 # The main registration function register_admin_handlers in admin_core.py
-# will register all handlers from the modular admin components.                try:
-                    await bot.send_message(user_id[0], f"**پیام از طرف انجمن زبان**:\n\n{broadcast_message}")
-                    successful_sends += 1
-                except Exception as e:
-                    logger.error(f"Error sending broadcast to user {user_id[0]}: {e}")
-            
-            # Clear admin state
-            admin_state.pop(sender_id, None)
-            
-            await bot.send_message(sender_id, f"پیام گروهی با موفقیت به {successful_sends} کاربر از {len(users)} کاربر ارسال شد.",
-                                  buttons=KeyboardManager.back_to_main())
+# will register all handlers from the modular admin components.                                  buttons=KeyboardManager.back_to_main())
     
     @bot.on(events.CallbackQuery(pattern=r'cancel_broadcast'))
     async def cancel_broadcast_handler(event):
