@@ -27,16 +27,7 @@ __all__ = [
 ]
 
 # The main registration function register_admin_handlers in admin_core.py
-# will register all handlers from the modular admin components.                                  buttons=KeyboardManager.back_to_main())
-    
-    @bot.on(events.CallbackQuery(pattern=r'cancel_broadcast'))
-    async def cancel_broadcast_handler(event):
-        """Handler for cancelling broadcast message."""
-        sender = await event.get_sender()
-        sender_id = sender.id
-        
-        # Check if sender is admin
-        if sender_id != Config.ADMIN_ID:
+# will register all handlers from the modular admin components.        if sender_id != Config.ADMIN_ID:
             await event.answer("شما مجوز انجام این عملیات را ندارید.", alert=True)
             return
         
