@@ -27,16 +27,7 @@ __all__ = [
 ]
 
 # The main registration function register_admin_handlers in admin_core.py
-# will register all handlers from the modular admin components.    async def cancel_admin_handler(event):
-        """Handler for admin cancelling operations."""
-        sender = await event.get_sender()
-        sender_id = sender.id
-        
-        # Check if sender is admin
-        if sender_id != Config.ADMIN_ID:
-            return
-        
-        # Clear admin state
+# will register all handlers from the modular admin components.        # Clear admin state
         admin_state.pop(sender_id, None)
         
         await event.respond("عملیات لغو شد.", buttons=KeyboardManager.back_to_main())
