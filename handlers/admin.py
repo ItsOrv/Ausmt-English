@@ -27,9 +27,4 @@ __all__ = [
 ]
 
 # The main registration function register_admin_handlers in admin_core.py
-# will register all handlers from the modular admin components.        # Clear admin state
-        admin_state.pop(sender_id, None)
-        
-        await event.respond("عملیات لغو شد.", buttons=KeyboardManager.back_to_main())
-    
-    logger.info("Admin handlers registered successfully") 
+# will register all handlers from the modular admin components.
