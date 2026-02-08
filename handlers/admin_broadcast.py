@@ -1,3 +1,13 @@
 from telethon import events, Button
 from handlers.admin_utils import admin_state, db, logger, is_admin, admin_required, edit_or_respond, clear_admin_state
 from utils.keyboards import KeyboardManager
+
+async def broadcast_message_handler(event):
+    """Handler for sending broadcast messages."""
+    if not await admin_required(event):
+        return
+    
+    sender_id = (await event.get_sender()).id
+    admin_state[sender_id] = {'state': 'awaiting_broadcast_message'}
+    
+    broadcast_message = """لطفا پیام خود را برای ارسال به همه کاربران ربات وارد کنید:
