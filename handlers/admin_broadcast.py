@@ -11,3 +11,12 @@ async def broadcast_message_handler(event):
     admin_state[sender_id] = {'state': 'awaiting_broadcast_message'}
     
     broadcast_message = """لطفا پیام خود را برای ارسال به همه کاربران ربات وارد کنید:
+
+برای لغو عملیات، دستور /cancel را ارسال کنید."""
+    
+    try:
+        await event.edit(broadcast_message)
+    except Exception as e:
+        if "MessageNotModifiedError" in str(e):
+            # Message already shows the same content
+            await event.answer("لطفا پیام خود را برای ارسال گروهی وارد کنید.", alert=True)
