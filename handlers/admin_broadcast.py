@@ -20,3 +20,13 @@ async def broadcast_message_handler(event):
         if "MessageNotModifiedError" in str(e):
             # Message already shows the same content
             await event.answer("لطفا پیام خود را برای ارسال گروهی وارد کنید.", alert=True)
+        else:
+            logger.error(f"Error editing message in broadcast_message_handler: {e}")
+            # Try to delete and send a new message
+            try:
+                await event.delete()
+                await event.respond(broadcast_message)
+            except Exception as e2:
+                logger.error(f"Error handling broadcast message: {e2}")
+                await event.respond(broadcast_message)
+
