@@ -30,3 +30,12 @@ async def broadcast_message_handler(event):
                 logger.error(f"Error handling broadcast message: {e2}")
                 await event.respond(broadcast_message)
 
+async def confirm_broadcast_handler(event):
+    """Handler for confirming broadcast message."""
+    if not await admin_required(event):
+        return
+    
+    sender_id = (await event.get_sender()).id
+    
+    # Check if admin is in confirm broadcast state
+    if sender_id in admin_state and admin_state[sender_id].get('state') == 'confirm_broadcast':
