@@ -39,3 +39,12 @@ async def confirm_broadcast_handler(event):
     
     # Check if admin is in confirm broadcast state
     if sender_id in admin_state and admin_state[sender_id].get('state') == 'confirm_broadcast':
+        broadcast_message = admin_state[sender_id]['broadcast_message']
+        
+        # Get all users
+        db.cursor.execute("SELECT telegram_id FROM users")
+        users = db.cursor.fetchall()
+        
+        if not users:
+            await event.edit("هیچ کاربری برای ارسال پیام یافت نشد.")
+            return
