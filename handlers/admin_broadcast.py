@@ -58,3 +58,12 @@ async def confirm_broadcast_handler(event):
         for user_id in users:
             try:
                 await event.client.send_message(user_id[0], f"**پیام از طرف انجمن زبان**:\n\n{broadcast_message}")
+                successful_sends += 1
+            except Exception as e:
+                logger.error(f"Error sending broadcast to user {user_id[0]}: {e}")
+        
+        # Clear admin state
+        clear_admin_state(sender_id)
+        
+        await event.client.send_message(sender_id, f"پیام گروهی با موفقیت به {successful_sends} کاربر از {len(users)} کاربر ارسال شد.",
+                              buttons=KeyboardManager.back_to_main())
