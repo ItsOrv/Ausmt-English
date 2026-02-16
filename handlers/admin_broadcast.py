@@ -67,3 +67,13 @@ async def confirm_broadcast_handler(event):
         
         await event.client.send_message(sender_id, f"پیام گروهی با موفقیت به {successful_sends} کاربر از {len(users)} کاربر ارسال شد.",
                               buttons=KeyboardManager.back_to_main())
+
+async def cancel_broadcast_handler(event):
+    """Handler for cancelling broadcast message."""
+    if not await admin_required(event):
+        return
+    
+    sender_id = (await event.get_sender()).id
+    
+    # Clear admin state
+    clear_admin_state(sender_id)
