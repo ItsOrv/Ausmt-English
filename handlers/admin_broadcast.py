@@ -77,3 +77,12 @@ async def cancel_broadcast_handler(event):
     
     # Clear admin state
     clear_admin_state(sender_id)
+    
+    await event.edit("ارسال پیام گروهی لغو شد.", buttons=KeyboardManager.back_to_main())
+
+async def admin_message_handler(event):
+    """Handler for processing admin broadcast messages."""
+    sender = await event.get_sender()
+    sender_id = sender.id
+    
+    if not await is_admin(event):
