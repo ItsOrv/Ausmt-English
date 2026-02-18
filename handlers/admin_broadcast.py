@@ -86,3 +86,13 @@ async def admin_message_handler(event):
     sender_id = sender.id
     
     if not await is_admin(event):
+        return
+    
+    # Check if admin is in broadcasting state
+    if sender_id in admin_state and admin_state[sender_id].get('state') == 'awaiting_broadcast_message':
+        # Get broadcast message
+        broadcast_message = event.text
+        
+        # Confirm before sending
+        admin_state[sender_id]['broadcast_message'] = broadcast_message
+        admin_state[sender_id]['state'] = 'confirm_broadcast'
