@@ -96,3 +96,12 @@ async def admin_message_handler(event):
         # Confirm before sending
         admin_state[sender_id]['broadcast_message'] = broadcast_message
         admin_state[sender_id]['state'] = 'confirm_broadcast'
+        
+        confirm_message = f"""پیام شما برای ارسال گروهی:
+
+{broadcast_message}
+
+آیا از ارسال این پیام به تمام کاربران اطمینان دارید؟"""
+        
+        await event.respond(confirm_message, buttons=[
+            [Button.inline("✅ بله، ارسال شود", data="confirm_broadcast")],
