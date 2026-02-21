@@ -105,3 +105,12 @@ async def admin_message_handler(event):
         
         await event.respond(confirm_message, buttons=[
             [Button.inline("✅ بله، ارسال شود", data="confirm_broadcast")],
+            [Button.inline("❌ خیر، لغو شود", data="cancel_broadcast")]
+        ])
+        return True
+    return False
+
+async def register_handlers(bot):
+    """Register broadcast handlers."""
+    bot.add_event_handler(broadcast_message_handler, events.CallbackQuery(pattern=r'admin_broadcast'))
+    bot.add_event_handler(confirm_broadcast_handler, events.CallbackQuery(pattern=r'confirm_broadcast'))
