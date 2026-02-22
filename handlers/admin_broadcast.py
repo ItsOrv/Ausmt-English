@@ -114,3 +114,6 @@ async def register_handlers(bot):
     """Register broadcast handlers."""
     bot.add_event_handler(broadcast_message_handler, events.CallbackQuery(pattern=r'admin_broadcast'))
     bot.add_event_handler(confirm_broadcast_handler, events.CallbackQuery(pattern=r'confirm_broadcast'))
+    bot.add_event_handler(cancel_broadcast_handler, events.CallbackQuery(pattern=r'cancel_broadcast'))
+    
+    logger.info("Admin broadcast handlers registered successfully") 
