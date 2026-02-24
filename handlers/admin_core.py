@@ -14,3 +14,13 @@ import handlers.admin_payments as admin_payments
 
 async def admin_handler(event):
     """Handler principal para el comando admin."""
+    sender = await event.get_sender()
+    sender_id = sender.id
+    
+    # Debug logging
+    logger.info(f"Admin command received from {sender_id}, ADMIN_ID={Config.ADMIN_ID}, Type: {type(sender_id)} vs {type(Config.ADMIN_ID)}")
+    
+    # Check if sender is admin
+    if str(sender_id) == str(Config.ADMIN_ID):
+        admin_message = """🔐 **پنل مدیریت**
+
