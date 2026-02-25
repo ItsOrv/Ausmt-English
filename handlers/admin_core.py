@@ -24,3 +24,12 @@ async def admin_handler(event):
     if str(sender_id) == str(Config.ADMIN_ID):
         admin_message = """🔐 **پنل مدیریت**
 
+به پنل مدیریت ربات ثبت‌نام دوره‌های زبان خوش آمدید.
+لطفا از منوی زیر گزینه مورد نظر خود را انتخاب کنید:"""
+        
+        await event.respond(admin_message, buttons=KeyboardManager.admin_menu())
+    else:
+        logger.warning(f"Unauthorized admin access attempt from user {sender_id}")
+        await event.respond("شما مجوز دسترسی به پنل ادمین را ندارید.")
+
+async def back_to_admin_menu_handler(event):
