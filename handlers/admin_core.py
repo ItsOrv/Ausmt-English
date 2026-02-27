@@ -33,3 +33,13 @@ async def admin_handler(event):
         await event.respond("شما مجوز دسترسی به پنل ادمین را ندارید.")
 
 async def back_to_admin_menu_handler(event):
+    """Handler to go back to the admin menu.
+    Primary handler for returning to the admin menu from any submenu.
+    """
+    sender = await event.get_sender()
+    sender_id = sender.id
+    
+    # Check if sender is admin
+    if await is_admin(event):
+        logger.info(f"Admin {sender_id} returning to admin menu")
+        
