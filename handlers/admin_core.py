@@ -43,3 +43,12 @@ async def back_to_admin_menu_handler(event):
     if await is_admin(event):
         logger.info(f"Admin {sender_id} returning to admin menu")
         
+        # Clear any admin state if it exists
+        clear_admin_state(sender_id)
+        
+        admin_message = """🔐 **پنل مدیریت**
+
+به پنل مدیریت ربات ثبت‌نام دوره‌های زبان خوش آمدید.
+لطفا از منوی زیر گزینه مورد نظر خود را انتخاب کنید:"""
+        
+        await edit_or_respond(event, admin_message, buttons=KeyboardManager.admin_menu())
