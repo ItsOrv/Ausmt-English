@@ -52,3 +52,12 @@ async def back_to_admin_menu_handler(event):
 لطفا از منوی زیر گزینه مورد نظر خود را انتخاب کنید:"""
         
         await edit_or_respond(event, admin_message, buttons=KeyboardManager.admin_menu())
+    else:
+        await event.answer("⛔ شما دسترسی به این بخش را ندارید.", alert=True)
+
+async def exit_admin_panel_handler(event):
+    """Handler for exiting admin panel back to main menu."""
+    sender = await event.get_sender()
+    
+    if not await is_admin(event):
+        await event.answer("⛔ شما دسترسی به این بخش را ندارید.", alert=True)
