@@ -61,3 +61,13 @@ async def exit_admin_panel_handler(event):
     
     if not await is_admin(event):
         await event.answer("⛔ شما دسترسی به این بخش را ندارید.", alert=True)
+        return
+    
+    # Clear admin state
+    clear_admin_state(sender.id)
+    
+    main_message = """👋 به ربات ثبت‌نام دوره‌های زبان خوش آمدید.
+
+از منوی زیر گزینه مورد نظر خود را انتخاب کنید:"""
+    
+    await edit_or_respond(event, main_message, buttons=KeyboardManager.main_menu())
