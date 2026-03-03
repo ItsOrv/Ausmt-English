@@ -71,3 +71,12 @@ async def exit_admin_panel_handler(event):
 از منوی زیر گزینه مورد نظر خود را انتخاب کنید:"""
     
     await edit_or_respond(event, main_message, buttons=KeyboardManager.main_menu())
+    logger.info(f"Admin {sender.id} exited admin panel to main menu")
+
+async def cancel_admin_handler(event):
+    """Handler for admin canceling an action."""
+    sender = await event.get_sender()
+    
+    if not await is_admin(event):
+        return
+    
