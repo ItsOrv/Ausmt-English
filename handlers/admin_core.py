@@ -80,3 +80,13 @@ async def cancel_admin_handler(event):
     if not await is_admin(event):
         return
     
+    # Clear admin state
+    clear_admin_state(sender.id)
+    
+    await event.respond("عملیات لغو شد.", buttons=KeyboardManager.admin_menu())
+
+async def register_admin_handlers(bot):
+    """Register all admin handlers."""
+    
+    # Registro del manejador principal de admin
+    bot.add_event_handler(admin_handler, events.NewMessage(pattern='/admin'))
