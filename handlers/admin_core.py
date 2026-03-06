@@ -90,3 +90,12 @@ async def register_admin_handlers(bot):
     
     # Registro del manejador principal de admin
     bot.add_event_handler(admin_handler, events.NewMessage(pattern='/admin'))
+    
+    # Registro del manejador para volver al menú de admin
+    bot.add_event_handler(back_to_admin_menu_handler, events.CallbackQuery(pattern=r'back_to_admin_menu'))
+    bot.add_event_handler(back_to_admin_menu_handler, events.CallbackQuery(pattern=r'admin_back'))
+    
+    # Registro del manejador para salir del panel de admin
+    bot.add_event_handler(exit_admin_panel_handler, events.CallbackQuery(pattern=r'exit_admin_panel'))
+    
+    # Registro del manejador para cancelar acciones
