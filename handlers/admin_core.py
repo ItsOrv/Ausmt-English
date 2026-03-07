@@ -99,3 +99,13 @@ async def register_admin_handlers(bot):
     bot.add_event_handler(exit_admin_panel_handler, events.CallbackQuery(pattern=r'exit_admin_panel'))
     
     # Registro del manejador para cancelar acciones
+    bot.add_event_handler(cancel_admin_handler, events.NewMessage(pattern='/cancel'))
+    
+    # Registrar handlers de los otros módulos
+    await admin_broadcast.register_handlers(bot)
+    await admin_teachers.register_handlers(bot)
+    await admin_courses.register_handlers(bot)
+    await admin_terms.register_handlers(bot)
+    await admin_faq.register_handlers(bot)
+    await admin_payments.register_handlers(bot)
+    
