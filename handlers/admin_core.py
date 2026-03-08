@@ -109,3 +109,4 @@ async def register_admin_handlers(bot):
     await admin_faq.register_handlers(bot)
     await admin_payments.register_handlers(bot)
     
+    logger.info("Admin handlers registered successfully") 
