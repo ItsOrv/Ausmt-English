@@ -6,3 +6,12 @@ async def manage_courses_handler(event):
     """Handle manage courses request."""
     if not await admin_required(event):
         return
+    
+    logger.info(f"Admin {event.sender_id} accessing course management")
+    
+    # Get all courses from database
+    courses = db.get_all_courses()
+    
+    admin_message = "📚 مدیریت دوره‌ها\n\n"
+    if courses:
+        for course in courses:
