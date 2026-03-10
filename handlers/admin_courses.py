@@ -15,3 +15,13 @@ async def manage_courses_handler(event):
     admin_message = "📚 مدیریت دوره‌ها\n\n"
     if courses:
         for course in courses:
+            course_id, term_id, teacher_id, day, time, location, topics, price = course
+            admin_message += f"🔹 شناسه: {course_id}\n"
+            admin_message += f"🔹 شناسه ترم: {term_id}\n"
+            admin_message += f"🔹 شناسه استاد: {teacher_id}\n"
+            admin_message += f"🔹 برنامه: {day} ساعت {time}\n"
+            admin_message += f"🔹 قیمت: {price:,} تومان\n\n"
+    else:
+        admin_message += "هیچ دوره‌ای در پایگاه داده یافت نشد."
+    
+    # Add keyboard for course management options
