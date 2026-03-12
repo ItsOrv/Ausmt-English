@@ -25,3 +25,12 @@ async def manage_courses_handler(event):
         admin_message += "هیچ دوره‌ای در پایگاه داده یافت نشد."
     
     # Add keyboard for course management options
+    keyboard = [
+        [Button.inline("➕ افزودن دوره", data="add_course")],
+        [Button.inline("✏️ ویرایش دوره", data="edit_course")],
+        [Button.inline("❌ حذف دوره", data="delete_course")],
+        [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+    ]
+    
+    await edit_or_respond(event, admin_message, buttons=keyboard)
+
