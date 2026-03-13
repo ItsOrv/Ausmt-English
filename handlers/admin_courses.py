@@ -34,3 +34,13 @@ async def manage_courses_handler(event):
     
     await edit_or_respond(event, admin_message, buttons=keyboard)
 
+async def add_course_handler(event):
+    """Handle add course request."""
+    if not await admin_required(event):
+        return
+    
+    logger.info(f"Admin {event.sender_id} accessing add course form")
+    
+    # Get all terms and teachers for selection
+    terms = db.get_terms()
+    teachers = db.get_all_teachers()
