@@ -44,3 +44,12 @@ async def add_course_handler(event):
     # Get all terms and teachers for selection
     terms = db.get_terms()
     teachers = db.get_all_teachers()
+    
+    if not terms:
+        await event.edit("ابتدا باید ترم‌ها را تعریف کنید.", buttons=[
+            [Button.inline("🔙 بازگشت به مدیریت دوره‌ها", data="admin_manage_courses")]
+        ])
+        return
+    
+    if not teachers:
+        await event.edit("ابتدا باید استادی تعریف کنید.", buttons=[
