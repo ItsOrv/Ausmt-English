@@ -53,3 +53,12 @@ async def add_course_handler(event):
     
     if not teachers:
         await event.edit("ابتدا باید استادی تعریف کنید.", buttons=[
+            [Button.inline("🔙 بازگشت به مدیریت دوره‌ها", data="admin_manage_courses")]
+        ])
+        return
+    
+    # Store state
+    admin_state[event.sender_id] = {
+        'state': 'adding_course',
+        'step': 'term'
+    }
