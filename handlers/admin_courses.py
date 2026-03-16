@@ -62,3 +62,13 @@ async def add_course_handler(event):
         'state': 'adding_course',
         'step': 'term'
     }
+    
+    # Create keyboard for term selection
+    keyboard = []
+    for term in terms:
+        term_id, term_name, _ = term
+        keyboard.append([Button.inline(f"{term_name}", data=f"add_course_term_{term_id}")])
+    
+    keyboard.append([Button.inline("🔙 بازگشت به مدیریت دوره‌ها", data="admin_manage_courses")])
+    
+    await event.edit("لطفا ترم مربوط به دوره را انتخاب کنید:", buttons=keyboard)
