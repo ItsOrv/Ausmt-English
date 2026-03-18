@@ -72,3 +72,12 @@ async def add_course_handler(event):
     keyboard.append([Button.inline("🔙 بازگشت به مدیریت دوره‌ها", data="admin_manage_courses")])
     
     await event.edit("لطفا ترم مربوط به دوره را انتخاب کنید:", buttons=keyboard)
+
+async def add_course_term_handler(event):
+    """Handle term selection when adding a course."""
+    if not await admin_required(event):
+        return
+    
+    term_id = int(event.data.decode().split('_')[-1])
+    
+    # Store term ID in state
