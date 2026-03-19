@@ -81,3 +81,13 @@ async def add_course_term_handler(event):
     term_id = int(event.data.decode().split('_')[-1])
     
     # Store term ID in state
+    admin_state[event.sender_id]['term_id'] = term_id
+    admin_state[event.sender_id]['step'] = 'teacher'
+    
+    # Get term name for confirmation
+    term_name = "نامشخص"
+    terms = db.get_terms()
+    for term in terms:
+        if term[0] == term_id:
+            term_name = term[1]
+            break
