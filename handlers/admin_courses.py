@@ -91,3 +91,12 @@ async def add_course_term_handler(event):
         if term[0] == term_id:
             term_name = term[1]
             break
+    
+    # Get teachers for selection
+    teachers = db.get_all_teachers()
+    
+    # Create keyboard for teacher selection
+    keyboard = []
+    for teacher in teachers:
+        teacher_id, teacher_name, _, _ = teacher
+        keyboard.append([Button.inline(f"{teacher_name}", data=f"add_course_teacher_{teacher_id}")])
