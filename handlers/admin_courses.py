@@ -100,3 +100,13 @@ async def add_course_term_handler(event):
     for teacher in teachers:
         teacher_id, teacher_name, _, _ = teacher
         keyboard.append([Button.inline(f"{teacher_name}", data=f"add_course_teacher_{teacher_id}")])
+    
+    keyboard.append([Button.inline("🔙 بازگشت به مدیریت دوره‌ها", data="admin_manage_courses")])
+    
+    await event.edit(f"ترم انتخاب شده: {term_name}\n\nلطفا استاد دوره را انتخاب کنید:", buttons=keyboard)
+
+async def add_course_teacher_handler(event):
+    """Handle teacher selection when adding a course."""
+    if not await admin_required(event):
+        return
+    
