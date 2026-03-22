@@ -110,3 +110,12 @@ async def add_course_teacher_handler(event):
     if not await admin_required(event):
         return
     
+    teacher_id = int(event.data.decode().split('_')[-1])
+    
+    # Store teacher ID in state
+    admin_state[event.sender_id]['teacher_id'] = teacher_id
+    admin_state[event.sender_id]['step'] = 'day'
+    
+    # Get teacher name for confirmation
+    teacher_name = "نامشخص"
+    teachers = db.get_all_teachers()
