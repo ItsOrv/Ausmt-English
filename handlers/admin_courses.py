@@ -119,3 +119,12 @@ async def add_course_teacher_handler(event):
     # Get teacher name for confirmation
     teacher_name = "نامشخص"
     teachers = db.get_all_teachers()
+    for teacher in teachers:
+        if teacher[0] == teacher_id:
+            teacher_name = teacher[1]
+            break
+    
+    await event.edit(f"استاد انتخاب شده: {teacher_name}\n\nلطفا روز برگزاری دوره را وارد کنید (مثال: شنبه، یکشنبه، ...):")
+
+async def edit_course_handler(event):
+    """Handle edit course request."""
