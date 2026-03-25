@@ -128,3 +128,13 @@ async def add_course_teacher_handler(event):
 
 async def edit_course_handler(event):
     """Handle edit course request."""
+    if not await admin_required(event):
+        return
+    
+    logger.info(f"Admin {event.sender_id} accessing edit course form")
+    
+    # Get all courses
+    courses = db.get_all_courses()
+    
+    if not courses:
+        await event.edit("هیچ دوره‌ای برای ویرایش وجود ندارد.", buttons=[
