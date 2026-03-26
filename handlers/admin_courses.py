@@ -138,3 +138,12 @@ async def edit_course_handler(event):
     
     if not courses:
         await event.edit("هیچ دوره‌ای برای ویرایش وجود ندارد.", buttons=[
+            [Button.inline("🔙 بازگشت به مدیریت دوره‌ها", data="admin_manage_courses")]
+        ])
+        return
+    
+    # Create keyboard for course selection
+    keyboard = []
+    for course in courses:
+        course_id, term_id, teacher_id, day, time, _, _, _ = course
+        
