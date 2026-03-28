@@ -157,3 +157,12 @@ async def edit_course_handler(event):
         
         teacher_name = "نامشخص"
         teachers = db.get_all_teachers()
+        for teacher in teachers:
+            if teacher[0] == teacher_id:
+                teacher_name = teacher[1]
+                break
+        
+        keyboard.append([Button.inline(f"{term_name} با {teacher_name} روز {day}", data=f"edit_course_{course_id}")])
+    
+    keyboard.append([Button.inline("🔙 بازگشت به مدیریت دوره‌ها", data="admin_manage_courses")])
+    
