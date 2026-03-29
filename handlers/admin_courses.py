@@ -166,3 +166,13 @@ async def edit_course_handler(event):
     
     keyboard.append([Button.inline("🔙 بازگشت به مدیریت دوره‌ها", data="admin_manage_courses")])
     
+    await event.edit("لطفا دوره مورد نظر برای ویرایش را انتخاب کنید:", buttons=keyboard)
+
+async def delete_course_handler(event):
+    """Handle delete course request."""
+    if not await admin_required(event):
+        return
+    
+    logger.info(f"Admin {event.sender_id} accessing delete course form")
+    
+    # Get all courses
