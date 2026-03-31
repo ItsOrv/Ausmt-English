@@ -176,3 +176,12 @@ async def delete_course_handler(event):
     logger.info(f"Admin {event.sender_id} accessing delete course form")
     
     # Get all courses
+    courses = db.get_all_courses()
+    
+    if not courses:
+        await event.edit("هیچ دوره‌ای برای حذف وجود ندارد.", buttons=[
+            [Button.inline("🔙 بازگشت به مدیریت دوره‌ها", data="admin_manage_courses")]
+        ])
+        return
+    
+    # Create keyboard for course selection
