@@ -185,3 +185,12 @@ async def delete_course_handler(event):
         return
     
     # Create keyboard for course selection
+    keyboard = []
+    for course in courses:
+        course_id, term_id, teacher_id, day, time, _, _, _ = course
+        
+        # Get term and teacher names
+        term_name = "نامشخص"
+        terms = db.get_terms()
+        for term in terms:
+            if term[0] == term_id:
