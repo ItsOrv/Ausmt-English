@@ -194,3 +194,13 @@ async def delete_course_handler(event):
         terms = db.get_terms()
         for term in terms:
             if term[0] == term_id:
+                term_name = term[1]
+                break
+        
+        teacher_name = "نامشخص"
+        teachers = db.get_all_teachers()
+        for teacher in teachers:
+            if teacher[0] == teacher_id:
+                teacher_name = teacher[1]
+                break
+        
