@@ -204,3 +204,12 @@ async def delete_course_handler(event):
                 teacher_name = teacher[1]
                 break
         
+        keyboard.append([Button.inline(f"{term_name} با {teacher_name} روز {day}", data=f"confirm_delete_course_{course_id}")])
+    
+    keyboard.append([Button.inline("🔙 بازگشت به مدیریت دوره‌ها", data="admin_manage_courses")])
+    
+    await event.edit("لطفا دوره مورد نظر برای حذف را انتخاب کنید:", buttons=keyboard)
+
+async def edit_course_id_handler(event):
+    """Handle course selection for editing."""
+    if not await admin_required(event):
