@@ -223,3 +223,12 @@ async def edit_course_id_handler(event):
     courses = db.get_all_courses()
     for c in courses:
         if c[0] == course_id:
+            course = c
+            break
+    
+    if not course:
+        await event.edit("دوره مورد نظر یافت نشد.", buttons=[
+            [Button.inline("🔙 بازگشت به مدیریت دوره‌ها", data="admin_manage_courses")]
+        ])
+        return
+    
