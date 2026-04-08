@@ -242,3 +242,12 @@ async def edit_course_id_handler(event):
     
     teacher_name = "نامشخص"
     teachers = db.get_all_teachers()
+    for teacher in teachers:
+        if teacher[0] == course[2]:
+            teacher_name = teacher[1]
+            break
+    
+    # Initialize edit state
+    admin_state[event.sender_id] = {
+        'state': 'editing_course',
+        'step': 'term',
