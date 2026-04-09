@@ -251,3 +251,12 @@ async def edit_course_id_handler(event):
     admin_state[event.sender_id] = {
         'state': 'editing_course',
         'step': 'term',
+        'course_id': course_id,
+        'current_term_id': course[1],
+        'current_teacher_id': course[2],
+        'current_day': course[3],
+        'current_time': course[4],
+        'current_location': course[5],
+        'current_topics': course[6],
+        'current_price': course[7]
+    }
