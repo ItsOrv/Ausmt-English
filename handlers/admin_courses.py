@@ -260,3 +260,13 @@ async def edit_course_id_handler(event):
         'current_topics': course[6],
         'current_price': course[7]
     }
+    
+    # Get terms for selection
+    terms = db.get_terms()
+    
+    # Create keyboard for term selection
+    keyboard = []
+    for term in terms:
+        term_id, term_name, _ = term
+        keyboard.append([Button.inline(f"{term_name}", data=f"edit_course_term_{term_id}")])
+    
