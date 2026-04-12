@@ -270,3 +270,12 @@ async def edit_course_id_handler(event):
         term_id, term_name, _ = term
         keyboard.append([Button.inline(f"{term_name}", data=f"edit_course_term_{term_id}")])
     
+    keyboard.append([Button.inline("🔙 بازگشت به مدیریت دوره‌ها", data="admin_manage_courses")])
+    
+    await event.edit(f"ویرایش دوره با شناسه {course_id}\n\nترم فعلی: {term_name}\nاستاد فعلی: {teacher_name}\nروز: {course[3]}\nساعت: {course[4]}\nمکان: {course[5]}\nمباحث: {course[6]}\nقیمت: {course[7]:,} تومان\n\nلطفا ترم جدید را انتخاب کنید:", buttons=keyboard)
+
+async def edit_course_term_handler(event):
+    """Handle term selection when editing a course."""
+    if not await admin_required(event):
+        return
+    
