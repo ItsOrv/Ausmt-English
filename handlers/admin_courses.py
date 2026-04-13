@@ -279,3 +279,13 @@ async def edit_course_term_handler(event):
     if not await admin_required(event):
         return
     
+    term_id = int(event.data.decode().split('_')[-1])
+    
+    # Store term ID in state
+    admin_state[event.sender_id]['term_id'] = term_id
+    admin_state[event.sender_id]['step'] = 'teacher'
+    
+    # Get teachers for selection
+    teachers = db.get_all_teachers()
+    
+    # Create keyboard for teacher selection
