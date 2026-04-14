@@ -289,3 +289,12 @@ async def edit_course_term_handler(event):
     teachers = db.get_all_teachers()
     
     # Create keyboard for teacher selection
+    keyboard = []
+    for teacher in teachers:
+        teacher_id, teacher_name, _, _ = teacher
+        keyboard.append([Button.inline(f"{teacher_name}", data=f"edit_course_teacher_{teacher_id}")])
+    
+    keyboard.append([Button.inline("🔙 بازگشت به مدیریت دوره‌ها", data="admin_manage_courses")])
+    
+    await event.edit("لطفا استاد جدید دوره را انتخاب کنید:", buttons=keyboard)
+
