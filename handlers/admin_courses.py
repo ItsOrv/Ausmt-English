@@ -298,3 +298,12 @@ async def edit_course_term_handler(event):
     
     await event.edit("لطفا استاد جدید دوره را انتخاب کنید:", buttons=keyboard)
 
+async def edit_course_teacher_handler(event):
+    """Handle teacher selection when editing a course."""
+    if not await admin_required(event):
+        return
+    
+    teacher_id = int(event.data.decode().split('_')[-1])
+    
+    # Store teacher ID in state
+    admin_state[event.sender_id]['teacher_id'] = teacher_id
