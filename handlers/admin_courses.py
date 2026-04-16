@@ -307,3 +307,13 @@ async def edit_course_teacher_handler(event):
     
     # Store teacher ID in state
     admin_state[event.sender_id]['teacher_id'] = teacher_id
+    admin_state[event.sender_id]['step'] = 'day'
+    
+    await event.edit("لطفا روز جدید برگزاری دوره را وارد کنید (مثال: شنبه، یکشنبه، ...):")
+
+async def confirm_delete_course_handler(event):
+    """Handle confirmation for deleting a course."""
+    if not await admin_required(event):
+        return
+    
+    # Extract course ID from callback data
