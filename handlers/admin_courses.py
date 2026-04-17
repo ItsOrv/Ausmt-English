@@ -317,3 +317,12 @@ async def confirm_delete_course_handler(event):
         return
     
     # Extract course ID from callback data
+    course_id = int(event.data.decode().split('_')[-1])
+    
+    # Get course data
+    course = None
+    courses = db.get_all_courses()
+    for c in courses:
+        if c[0] == course_id:
+            course = c
+            break
