@@ -326,3 +326,13 @@ async def confirm_delete_course_handler(event):
         if c[0] == course_id:
             course = c
             break
+    
+    if not course:
+        await event.edit("دوره مورد نظر یافت نشد.", buttons=[
+            [Button.inline("🔙 بازگشت به مدیریت دوره‌ها", data="admin_manage_courses")]
+        ])
+        return
+    
+    # Get term and teacher names
+    term_name = "نامشخص"
+    terms = db.get_terms()
