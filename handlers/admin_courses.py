@@ -336,3 +336,12 @@ async def confirm_delete_course_handler(event):
     # Get term and teacher names
     term_name = "نامشخص"
     terms = db.get_terms()
+    for term in terms:
+        if term[0] == course[1]:
+            term_name = term[1]
+            break
+    
+    teacher_name = "نامشخص"
+    teachers = db.get_all_teachers()
+    for teacher in teachers:
+        if teacher[0] == course[2]:
