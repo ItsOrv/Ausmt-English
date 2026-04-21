@@ -345,3 +345,13 @@ async def confirm_delete_course_handler(event):
     teachers = db.get_all_teachers()
     for teacher in teachers:
         if teacher[0] == course[2]:
+            teacher_name = teacher[1]
+            break
+    
+    await event.edit(f"آیا از حذف دوره «{term_name} با {teacher_name} روز {course[3]}» اطمینان دارید؟", buttons=[
+        [Button.inline("✅ بله، حذف شود", data=f"delete_course_confirmed_{course_id}")],
+        [Button.inline("❌ خیر، لغو شود", data="admin_manage_courses")]
+    ])
+
+async def delete_course_confirmed_handler(event):
+    """Handle confirmed course deletion."""
