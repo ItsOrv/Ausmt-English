@@ -355,3 +355,12 @@ async def confirm_delete_course_handler(event):
 
 async def delete_course_confirmed_handler(event):
     """Handle confirmed course deletion."""
+    if not await admin_required(event):
+        return
+    
+    # Extract course ID from callback data
+    course_id = int(event.data.decode().split('_')[-1])
+    
+    try:
+        # Delete course from database
+        success = db.delete_course(course_id)
