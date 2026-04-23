@@ -364,3 +364,12 @@ async def delete_course_confirmed_handler(event):
     try:
         # Delete course from database
         success = db.delete_course(course_id)
+        
+        if success:
+            await event.edit("دوره با موفقیت حذف شد.", buttons=[
+                [Button.inline("🔙 بازگشت به مدیریت دوره‌ها", data="admin_manage_courses")]
+            ])
+        else:
+            await event.edit("خطا در حذف دوره. ممکن است این دوره در ثبت‌نام‌هایی استفاده شده باشد.", buttons=[
+                [Button.inline("🔙 بازگشت به مدیریت دوره‌ها", data="admin_manage_courses")]
+            ])
