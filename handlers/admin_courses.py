@@ -373,3 +373,13 @@ async def delete_course_confirmed_handler(event):
             await event.edit("خطا در حذف دوره. ممکن است این دوره در ثبت‌نام‌هایی استفاده شده باشد.", buttons=[
                 [Button.inline("🔙 بازگشت به مدیریت دوره‌ها", data="admin_manage_courses")]
             ])
+        
+    except Exception as e:
+        logger.error(f"Error deleting course: {e}")
+        await event.edit("خطا در حذف دوره. ممکن است این دوره در ثبت‌نام‌هایی استفاده شده باشد.", buttons=[
+            [Button.inline("🔙 بازگشت به مدیریت دوره‌ها", data="admin_manage_courses")]
+        ])
+
+async def process_course_message(event):
+    """Process messages from admin related to course management."""
+    sender = await event.get_sender()
