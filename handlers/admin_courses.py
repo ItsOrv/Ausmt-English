@@ -383,3 +383,12 @@ async def delete_course_confirmed_handler(event):
 async def process_course_message(event):
     """Process messages from admin related to course management."""
     sender = await event.get_sender()
+    sender_id = sender.id
+    
+    # Check if admin is adding a course
+    if sender_id in admin_state and admin_state[sender_id].get('state') == 'adding_course':
+        current_step = admin_state[sender_id].get('step')
+        
+        if current_step == 'day':
+            # Store course day
+            course_day = event.text
