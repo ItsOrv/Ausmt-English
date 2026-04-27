@@ -392,3 +392,13 @@ async def process_course_message(event):
         if current_step == 'day':
             # Store course day
             course_day = event.text
+            admin_state[sender_id]['day'] = course_day
+            admin_state[sender_id]['step'] = 'time'
+            
+            await event.respond(f"روز برگزاری: {course_day}\n\nلطفا ساعت برگزاری دوره را وارد کنید (مثال: 16:00):")
+            return True
+        
+        elif current_step == 'time':
+            # Store course time
+            course_time = event.text
+            admin_state[sender_id]['time'] = course_time
