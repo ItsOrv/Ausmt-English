@@ -421,3 +421,12 @@ async def process_course_message(event):
             course_topics = event.text
             admin_state[sender_id]['topics'] = course_topics
             admin_state[sender_id]['step'] = 'price'
+            
+            await event.respond(f"مباحث دوره: {course_topics}\n\nلطفا قیمت دوره را به تومان وارد کنید (فقط عدد):")
+            return True
+        
+        elif current_step == 'price':
+            # Store course price
+            try:
+                course_price = int(event.text.replace(',', ''))
+                
