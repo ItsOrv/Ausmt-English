@@ -430,3 +430,12 @@ async def process_course_message(event):
             try:
                 course_price = int(event.text.replace(',', ''))
                 
+                # Get stored data
+                term_id = admin_state[sender_id]['term_id']
+                teacher_id = admin_state[sender_id]['teacher_id']
+                day = admin_state[sender_id]['day']
+                time = admin_state[sender_id]['time']
+                location = admin_state[sender_id]['location']
+                topics = admin_state[sender_id]['topics']
+                
+                # Add course to database
