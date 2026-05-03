@@ -439,3 +439,13 @@ async def process_course_message(event):
                 topics = admin_state[sender_id]['topics']
                 
                 # Add course to database
+                try:
+                    course_id = db.add_course(term_id, teacher_id, day, time, location, topics, course_price)
+                    
+                    # Success message
+                    await event.respond(f"دوره جدید با موفقیت اضافه شد!\n\nشناسه: {course_id}\nروز: {day}\nساعت: {time}\nمکان: {location}\nمباحث: {topics}\nقیمت: {course_price:,} تومان", buttons=[
+                        [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+                    ])
+                    
+                    # Clear state
+                    clear_admin_state(sender_id)
