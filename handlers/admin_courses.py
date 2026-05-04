@@ -449,3 +449,12 @@ async def process_course_message(event):
                     
                     # Clear state
                     clear_admin_state(sender_id)
+                    
+                except Exception as e:
+                    logger.error(f"Error adding course: {e}")
+                    await event.respond("خطا در ثبت دوره. لطفا مجددا تلاش کنید.", buttons=[
+                        [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+                    ])
+            except ValueError:
+                await event.respond("لطفا قیمت را به صورت عدد صحیح وارد کنید (مثال: 1500000):")
+            return True
