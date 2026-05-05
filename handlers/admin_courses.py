@@ -458,3 +458,13 @@ async def process_course_message(event):
             except ValueError:
                 await event.respond("لطفا قیمت را به صورت عدد صحیح وارد کنید (مثال: 1500000):")
             return True
+    
+    # Check if admin is editing a course
+    elif sender_id in admin_state and admin_state[sender_id].get('state') == 'editing_course':
+        current_step = admin_state[sender_id].get('step')
+        
+        if current_step == 'day':
+            # Store course day
+            course_day = event.text
+            admin_state[sender_id]['day'] = course_day
+            admin_state[sender_id]['step'] = 'time'
