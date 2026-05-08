@@ -477,3 +477,13 @@ async def process_course_message(event):
             course_time = event.text
             admin_state[sender_id]['time'] = course_time
             admin_state[sender_id]['step'] = 'location'
+            
+            await event.respond(f"ساعت برگزاری جدید: {course_time}\n\nلطفا مکان برگزاری جدید دوره را وارد کنید:")
+            return True
+        
+        elif current_step == 'location':
+            # Store course location
+            course_location = event.text
+            admin_state[sender_id]['location'] = course_location
+            admin_state[sender_id]['step'] = 'topics'
+            
