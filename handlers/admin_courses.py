@@ -505,3 +505,13 @@ async def process_course_message(event):
                 course_price = int(event.text.replace(',', ''))
                 
                 # Get stored data
+                course_id = admin_state[sender_id]['course_id']
+                term_id = admin_state[sender_id]['term_id']
+                teacher_id = admin_state[sender_id]['teacher_id']
+                day = admin_state[sender_id]['day']
+                time = admin_state[sender_id]['time']
+                location = admin_state[sender_id]['location']
+                topics = admin_state[sender_id]['topics']
+                
+                # Update course in database
+                try:
