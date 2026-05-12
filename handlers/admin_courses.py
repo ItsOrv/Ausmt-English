@@ -515,3 +515,12 @@ async def process_course_message(event):
                 
                 # Update course in database
                 try:
+                    success = db.update_course(course_id, term_id, teacher_id, day, time, location, topics, course_price)
+                    
+                    if success:
+                        # Success message
+                        await event.respond(f"دوره با موفقیت بروزرسانی شد!\n\nشناسه: {course_id}\nروز جدید: {day}\nساعت جدید: {time}\nمکان جدید: {location}\nمباحث جدید: {topics}\nقیمت جدید: {course_price:,} تومان", buttons=[
+                            [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+                        ])
+                    else:
+                        await event.respond("دوره مورد نظر یافت نشد یا خطایی در بروزرسانی رخ داد.", buttons=[
