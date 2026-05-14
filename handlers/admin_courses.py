@@ -524,3 +524,13 @@ async def process_course_message(event):
                         ])
                     else:
                         await event.respond("دوره مورد نظر یافت نشد یا خطایی در بروزرسانی رخ داد.", buttons=[
+                            [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+                        ])
+                    
+                    # Clear state
+                    clear_admin_state(sender_id)
+                    
+                except Exception as e:
+                    logger.error(f"Error updating course: {e}")
+                    await event.respond("خطا در بروزرسانی دوره. لطفا مجددا تلاش کنید.", buttons=[
+                        [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
