@@ -543,3 +543,12 @@ async def process_course_message(event):
 
 async def register_handlers(bot):
     """Register course management handlers."""
+    bot.add_event_handler(manage_courses_handler, events.CallbackQuery(pattern=r'admin_manage_courses'))
+    bot.add_event_handler(add_course_handler, events.CallbackQuery(pattern=r'add_course'))
+    bot.add_event_handler(edit_course_handler, events.CallbackQuery(pattern=r'edit_course'))
+    bot.add_event_handler(delete_course_handler, events.CallbackQuery(pattern=r'delete_course'))
+    bot.add_event_handler(add_course_term_handler, events.CallbackQuery(pattern=r'add_course_term_\d+'))
+    bot.add_event_handler(add_course_teacher_handler, events.CallbackQuery(pattern=r'add_course_teacher_\d+'))
+    bot.add_event_handler(edit_course_id_handler, events.CallbackQuery(pattern=r'edit_course_\d+'))
+    bot.add_event_handler(edit_course_term_handler, events.CallbackQuery(pattern=r'edit_course_term_\d+'))
+    bot.add_event_handler(edit_course_teacher_handler, events.CallbackQuery(pattern=r'edit_course_teacher_\d+'))
