@@ -552,3 +552,7 @@ async def register_handlers(bot):
     bot.add_event_handler(edit_course_id_handler, events.CallbackQuery(pattern=r'edit_course_\d+'))
     bot.add_event_handler(edit_course_term_handler, events.CallbackQuery(pattern=r'edit_course_term_\d+'))
     bot.add_event_handler(edit_course_teacher_handler, events.CallbackQuery(pattern=r'edit_course_teacher_\d+'))
+    bot.add_event_handler(confirm_delete_course_handler, events.CallbackQuery(pattern=r'confirm_delete_course_\d+'))
+    bot.add_event_handler(delete_course_confirmed_handler, events.CallbackQuery(pattern=r'delete_course_confirmed_\d+'))
+    
+    logger.info("Admin course handlers registered successfully") 
