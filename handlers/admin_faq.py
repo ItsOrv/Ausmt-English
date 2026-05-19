@@ -13,3 +13,13 @@ async def manage_faq_handler(event):
     faqs = db.get_faq()
     
     admin_message = "❓ مدیریت سوالات متداول\n\n"
+    if faqs:
+        for faq in faqs:
+            faq_id, question, answer = faq
+            admin_message += f"🔹 شناسه: {faq_id}\n"
+            admin_message += f"🔹 سوال: {question}\n"
+            admin_message += f"🔹 پاسخ: {answer[:50]}...\n\n"
+    else:
+        admin_message += "هیچ سوال متداولی در پایگاه داده یافت نشد."
+    
+    # Add keyboard for FAQ management options
