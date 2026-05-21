@@ -23,3 +23,12 @@ async def manage_faq_handler(event):
         admin_message += "هیچ سوال متداولی در پایگاه داده یافت نشد."
     
     # Add keyboard for FAQ management options
+    keyboard = [
+        [Button.inline("➕ افزودن سوال", data="add_faq")],
+        [Button.inline("✏️ ویرایش سوال", data="edit_faq")],
+        [Button.inline("❌ حذف سوال", data="delete_faq")],
+        [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+    ]
+    
+    await edit_or_respond(event, admin_message, buttons=keyboard)
+
