@@ -32,3 +32,13 @@ async def manage_faq_handler(event):
     
     await edit_or_respond(event, admin_message, buttons=keyboard)
 
+async def add_faq_handler(event):
+    """Handle add FAQ request."""
+    if not await admin_required(event):
+        return
+    
+    logger.info(f"Admin {event.sender_id} accessing add FAQ form")
+    
+    # Store state
+    admin_state[event.sender_id] = {
+        'state': 'adding_faq',
