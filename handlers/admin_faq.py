@@ -42,3 +42,12 @@ async def add_faq_handler(event):
     # Store state
     admin_state[event.sender_id] = {
         'state': 'adding_faq',
+        'step': 'question'
+    }
+    
+    await event.edit("""لطفا سوال متداول را وارد کنید:
+
+برای لغو عملیات، دستور /cancel را ارسال کنید.""")
+
+async def edit_faq_handler(event):
+    """Handle edit FAQ request."""
