@@ -51,3 +51,12 @@ async def add_faq_handler(event):
 
 async def edit_faq_handler(event):
     """Handle edit FAQ request."""
+    if not await admin_required(event):
+        return
+    
+    logger.info(f"Admin {event.sender_id} accessing edit FAQ form")
+    
+    # Get all FAQs
+    faqs = db.get_faq()
+    
+    if not faqs:
