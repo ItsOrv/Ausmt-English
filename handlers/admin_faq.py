@@ -60,3 +60,13 @@ async def edit_faq_handler(event):
     faqs = db.get_faq()
     
     if not faqs:
+        await event.edit("هیچ سوال متداولی برای ویرایش وجود ندارد.", buttons=[
+            [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+        ])
+        return
+    
+    # Create keyboard for FAQ selection
+    keyboard = []
+    for faq in faqs:
+        faq_id, question, _ = faq
+        keyboard.append([Button.inline(f"{question[:40]}...", data=f"edit_faq_{faq_id}")])
