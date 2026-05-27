@@ -70,3 +70,12 @@ async def edit_faq_handler(event):
     for faq in faqs:
         faq_id, question, _ = faq
         keyboard.append([Button.inline(f"{question[:40]}...", data=f"edit_faq_{faq_id}")])
+    
+    keyboard.append([Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")])
+    
+    await event.edit("لطفا سوال مورد نظر برای ویرایش را انتخاب کنید:", buttons=keyboard)
+
+async def delete_faq_handler(event):
+    """Handle delete FAQ request."""
+    if not await admin_required(event):
+        return
