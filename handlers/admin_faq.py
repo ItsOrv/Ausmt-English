@@ -79,3 +79,13 @@ async def delete_faq_handler(event):
     """Handle delete FAQ request."""
     if not await admin_required(event):
         return
+    
+    logger.info(f"Admin {event.sender_id} accessing delete FAQ form")
+    
+    # Get all FAQs
+    faqs = db.get_faq()
+    
+    if not faqs:
+        await event.edit("هیچ سوال متداولی برای حذف وجود ندارد.", buttons=[
+            [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+        ])
