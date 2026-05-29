@@ -89,3 +89,12 @@ async def delete_faq_handler(event):
         await event.edit("هیچ سوال متداولی برای حذف وجود ندارد.", buttons=[
             [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
         ])
+        return
+    
+    # Create keyboard for FAQ selection
+    keyboard = []
+    for faq in faqs:
+        faq_id, question, _ = faq
+        keyboard.append([Button.inline(f"{question[:40]}...", data=f"confirm_delete_faq_{faq_id}")])
+    
+    keyboard.append([Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")])
