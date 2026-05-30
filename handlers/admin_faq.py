@@ -98,3 +98,13 @@ async def delete_faq_handler(event):
         keyboard.append([Button.inline(f"{question[:40]}...", data=f"confirm_delete_faq_{faq_id}")])
     
     keyboard.append([Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")])
+    
+    await event.edit("لطفا سوال مورد نظر برای حذف را انتخاب کنید:", buttons=keyboard)
+
+async def edit_faq_id_handler(event):
+    """Handle FAQ selection for editing."""
+    if not await admin_required(event):
+        return
+    
+    # Extract FAQ ID from callback data
+    faq_id = int(event.data.decode().split('_')[-1])
