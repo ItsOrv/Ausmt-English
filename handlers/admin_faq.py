@@ -108,3 +108,12 @@ async def edit_faq_id_handler(event):
     
     # Extract FAQ ID from callback data
     faq_id = int(event.data.decode().split('_')[-1])
+    
+    # Get FAQ data
+    faq = None
+    faqs = db.get_faq()
+    for f in faqs:
+        if f[0] == faq_id:
+            faq = f
+            break
+    
