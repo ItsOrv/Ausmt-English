@@ -117,3 +117,12 @@ async def edit_faq_id_handler(event):
             faq = f
             break
     
+    if not faq:
+        await event.edit("سوال مورد نظر یافت نشد.", buttons=[
+            [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+        ])
+        return
+    
+    # Initialize edit state
+    admin_state[event.sender_id] = {
+        'state': 'editing_faq',
