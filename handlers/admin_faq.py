@@ -126,3 +126,13 @@ async def edit_faq_id_handler(event):
     # Initialize edit state
     admin_state[event.sender_id] = {
         'state': 'editing_faq',
+        'step': 'question',
+        'faq_id': faq_id,
+        'current_question': faq[1],
+        'current_answer': faq[2]
+    }
+    
+    await event.edit(f"ویرایش سوال با شناسه {faq_id}\n\nسوال فعلی: {faq[1]}\n\nلطفا سوال جدید را وارد کنید (برای حفظ سوال فعلی، همان را وارد کنید):")
+
+async def confirm_delete_faq_handler(event):
+    """Handle confirmation for deleting a FAQ."""
