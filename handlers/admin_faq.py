@@ -145,3 +145,13 @@ async def confirm_delete_faq_handler(event):
     # Get FAQ data
     faq = None
     faqs = db.get_faq()
+    for f in faqs:
+        if f[0] == faq_id:
+            faq = f
+            break
+    
+    if not faq:
+        await event.edit("سوال مورد نظر یافت نشد.", buttons=[
+            [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+        ])
+        return
