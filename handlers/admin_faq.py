@@ -155,3 +155,12 @@ async def confirm_delete_faq_handler(event):
             [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
         ])
         return
+    
+    await event.edit(f"آیا از حذف سوال «{faq[1]}» اطمینان دارید؟", buttons=[
+        [Button.inline("✅ بله، حذف شود", data=f"delete_faq_confirmed_{faq_id}")],
+        [Button.inline("❌ خیر، لغو شود", data="back_to_admin_menu")]
+    ])
+
+async def delete_faq_confirmed_handler(event):
+    """Handle confirmed FAQ deletion."""
+    if not await admin_required(event):
