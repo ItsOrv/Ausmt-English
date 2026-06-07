@@ -164,3 +164,12 @@ async def confirm_delete_faq_handler(event):
 async def delete_faq_confirmed_handler(event):
     """Handle confirmed FAQ deletion."""
     if not await admin_required(event):
+        return
+    
+    # Extract FAQ ID from callback data
+    faq_id = int(event.data.decode().split('_')[-1])
+    
+    try:
+        # Delete FAQ from database
+        success = db.delete_faq(faq_id)
+        
