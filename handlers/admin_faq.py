@@ -173,3 +173,13 @@ async def delete_faq_confirmed_handler(event):
         # Delete FAQ from database
         success = db.delete_faq(faq_id)
         
+        if success:
+            await event.edit("سوال متداول با موفقیت حذف شد.", buttons=[
+                [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+            ])
+        else:
+            await event.edit("خطا در حذف سوال متداول.", buttons=[
+                [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+            ])
+        
+    except Exception as e:
