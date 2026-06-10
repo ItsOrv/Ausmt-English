@@ -183,3 +183,12 @@ async def delete_faq_confirmed_handler(event):
             ])
         
     except Exception as e:
+        logger.error(f"Error deleting FAQ: {e}")
+        await event.edit("خطا در حذف سوال متداول.", buttons=[
+            [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+        ])
+
+async def process_faq_message(event):
+    """Process messages from admin related to FAQ management."""
+    sender = await event.get_sender()
+    sender_id = sender.id
