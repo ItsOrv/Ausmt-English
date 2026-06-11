@@ -192,3 +192,13 @@ async def process_faq_message(event):
     """Process messages from admin related to FAQ management."""
     sender = await event.get_sender()
     sender_id = sender.id
+    
+    # Check if admin is adding a FAQ
+    if sender_id in admin_state and admin_state[sender_id].get('state') == 'adding_faq':
+        current_step = admin_state[sender_id].get('step')
+        
+        if current_step == 'question':
+            # Store FAQ question
+            faq_question = event.text
+            admin_state[sender_id]['question'] = faq_question
+            admin_state[sender_id]['step'] = 'answer'
