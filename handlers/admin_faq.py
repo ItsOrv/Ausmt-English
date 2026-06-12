@@ -202,3 +202,12 @@ async def process_faq_message(event):
             faq_question = event.text
             admin_state[sender_id]['question'] = faq_question
             admin_state[sender_id]['step'] = 'answer'
+            
+            await event.respond(f"سوال ثبت شد: {faq_question}\n\nلطفا پاسخ سوال را وارد کنید:")
+            return True
+        
+        elif current_step == 'answer':
+            # Store FAQ answer
+            faq_answer = event.text
+            
+            # Get stored data
