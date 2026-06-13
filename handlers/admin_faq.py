@@ -211,3 +211,13 @@ async def process_faq_message(event):
             faq_answer = event.text
             
             # Get stored data
+            question = admin_state[sender_id]['question']
+            
+            # Add FAQ to database
+            try:
+                faq_id = db.add_faq(question, faq_answer)
+                
+                # Success message
+                await event.respond(f"سوال متداول جدید با موفقیت اضافه شد!\n\nشناسه: {faq_id}\nسوال: {question}\nپاسخ: {faq_answer}", buttons=[
+                    [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+                ])
