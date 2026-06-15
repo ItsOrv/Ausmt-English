@@ -221,3 +221,12 @@ async def process_faq_message(event):
                 await event.respond(f"سوال متداول جدید با موفقیت اضافه شد!\n\nشناسه: {faq_id}\nسوال: {question}\nپاسخ: {faq_answer}", buttons=[
                     [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
                 ])
+                
+                # Clear state
+                clear_admin_state(sender_id)
+                
+            except Exception as e:
+                logger.error(f"Error adding FAQ: {e}")
+                await event.respond("خطا در ثبت سوال متداول. لطفا مجددا تلاش کنید.", buttons=[
+                    [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+                ])
