@@ -230,3 +230,12 @@ async def process_faq_message(event):
                 await event.respond("خطا در ثبت سوال متداول. لطفا مجددا تلاش کنید.", buttons=[
                     [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
                 ])
+            return True
+    
+    # Check if admin is editing a FAQ
+    elif sender_id in admin_state and admin_state[sender_id].get('state') == 'editing_faq':
+        current_step = admin_state[sender_id].get('step')
+        faq_id = admin_state[sender_id].get('faq_id')
+        
+        if current_step == 'question':
+            # Store FAQ question
