@@ -249,3 +249,12 @@ async def process_faq_message(event):
         elif current_step == 'answer':
             # Store FAQ answer
             faq_answer = event.text
+            
+            # Get stored data
+            question = admin_state[sender_id]['question']
+            
+            # Update FAQ in database
+            try:
+                success = db.update_faq(faq_id, question, faq_answer)
+                
+                if success:
