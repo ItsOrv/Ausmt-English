@@ -258,3 +258,13 @@ async def process_faq_message(event):
                 success = db.update_faq(faq_id, question, faq_answer)
                 
                 if success:
+                    # Success message
+                    await event.respond(f"سوال متداول با موفقیت بروزرسانی شد!\n\nشناسه: {faq_id}\nسوال جدید: {question}\nپاسخ جدید: {faq_answer}", buttons=[
+                        [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+                    ])
+                else:
+                    await event.respond("سوال متداول مورد نظر یافت نشد یا خطایی در بروزرسانی رخ داد.", buttons=[
+                        [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+                    ])
+                
+                # Clear state
