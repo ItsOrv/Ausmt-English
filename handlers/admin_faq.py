@@ -268,3 +268,12 @@ async def process_faq_message(event):
                     ])
                 
                 # Clear state
+                clear_admin_state(sender_id)
+                
+            except Exception as e:
+                logger.error(f"Error updating FAQ: {e}")
+                await event.respond("خطا در بروزرسانی سوال متداول. لطفا مجددا تلاش کنید.", buttons=[
+                    [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+                ])
+            return True
+    
