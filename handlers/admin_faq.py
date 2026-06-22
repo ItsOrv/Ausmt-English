@@ -277,3 +277,13 @@ async def process_faq_message(event):
                 ])
             return True
     
+    return False
+
+async def register_handlers(bot):
+    """Register FAQ management handlers."""
+    bot.add_event_handler(manage_faq_handler, events.CallbackQuery(pattern=r'admin_manage_faq'))
+    bot.add_event_handler(add_faq_handler, events.CallbackQuery(pattern=r'add_faq'))
+    bot.add_event_handler(edit_faq_handler, events.CallbackQuery(pattern=r'edit_faq'))
+    bot.add_event_handler(delete_faq_handler, events.CallbackQuery(pattern=r'delete_faq'))
+    bot.add_event_handler(edit_faq_id_handler, events.CallbackQuery(pattern=r'edit_faq_\d+'))
+    bot.add_event_handler(confirm_delete_faq_handler, events.CallbackQuery(pattern=r'confirm_delete_faq_\d+'))
