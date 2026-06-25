@@ -13,3 +13,13 @@ async def manage_payments_handler(event):
     try:
         pending_registrations = db.get_pending_registrations()
         logger.info(f"Found {len(pending_registrations) if pending_registrations else 0} pending registrations")
+    except Exception as e:
+        logger.error(f"Error getting pending registrations: {e}")
+        await event.answer("خطا در دریافت اطلاعات پرداخت‌ها", alert=True)
+        return
+    
+    if not pending_registrations:
+        try:
+            # Get the current message text to compare
+            current_message = await event.get_message()
+            current_text = current_message.text if hasattr(current_message, 'text') and current_message.text else ""
