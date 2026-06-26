@@ -23,3 +23,12 @@ async def manage_payments_handler(event):
             # Get the current message text to compare
             current_message = await event.get_message()
             current_text = current_message.text if hasattr(current_message, 'text') and current_message.text else ""
+            
+            new_text = "در حال حاضر هیچ درخواست پرداخت در انتظار تأیید وجود ندارد."
+            
+            # Only edit if the message content would change
+            if current_text != new_text:
+                await event.edit(new_text, buttons=KeyboardManager.back_to_main())
+            else:
+                # Just show an alert if the message is already correct
+                await event.answer("هیچ درخواست پرداختی در انتظار تأیید وجود ندارد.", alert=True)
