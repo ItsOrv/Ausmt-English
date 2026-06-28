@@ -32,3 +32,13 @@ async def manage_payments_handler(event):
             else:
                 # Just show an alert if the message is already correct
                 await event.answer("هیچ درخواست پرداختی در انتظار تأیید وجود ندارد.", alert=True)
+        except Exception as e:
+            logger.error(f"Error handling no pending payments: {e}")
+            # Don't try to edit, just show an alert
+            await event.answer("هیچ درخواست پرداختی در انتظار تأیید وجود ندارد.", alert=True)
+        return
+    
+    # Format pending registrations
+    message = "**درخواست‌های پرداخت در انتظار تأیید:**\n\n"
+    
+    for i, reg in enumerate(pending_registrations, 1):
