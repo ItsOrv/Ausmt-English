@@ -51,3 +51,13 @@ async def manage_payments_handler(event):
 نام: {first_name} {last_name}
 شماره دانشجویی: {student_id}
 دوره: {term_name} با استاد {teacher_name}
+نوع پرداخت: {payment_type} ({payment_info})
+مبلغ: {payment_amount:,} تومان
+
+"""
+    
+    message += "\nبرای بررسی جزئیات و تأیید/رد درخواست‌ها، از دکمه‌های ارسال شده در پیام‌های مربوط به هر درخواست استفاده کنید."
+    
+    await edit_or_respond(event, message, buttons=KeyboardManager.back_to_main())
+
+async def admin_payment_handler(event):
