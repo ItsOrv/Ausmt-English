@@ -61,3 +61,12 @@ async def manage_payments_handler(event):
     await edit_or_respond(event, message, buttons=KeyboardManager.back_to_main())
 
 async def admin_payment_handler(event):
+    """Handler for admin approving or rejecting payments."""
+    if not await admin_required(event):
+        return
+    
+    action = event.data.decode('utf-8').split('_')[1]  # approve or reject
+    
+    # Get registration ID from the current message
+    message = await event.get_message()
+    # Extract registration ID from message text using regex or other parsing methods
