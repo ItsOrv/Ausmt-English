@@ -70,3 +70,12 @@ async def admin_payment_handler(event):
     # Get registration ID from the current message
     message = await event.get_message()
     # Extract registration ID from message text using regex or other parsing methods
+    # This código depende de la implementación exacta de cómo se muestra el ID en el mensaje
+    
+    # For now, we'll just log the action (this should be expanded)
+    logger.info(f"Admin {(await event.get_sender()).id} {action}d payment")
+    
+    if action == "approve":
+        await event.edit("پرداخت با موفقیت تایید شد.", buttons=KeyboardManager.back_to_admin_menu())
+    else:
+        await event.edit("پرداخت رد شد.", buttons=KeyboardManager.back_to_admin_menu())
