@@ -79,3 +79,10 @@ async def admin_payment_handler(event):
         await event.edit("پرداخت با موفقیت تایید شد.", buttons=KeyboardManager.back_to_admin_menu())
     else:
         await event.edit("پرداخت رد شد.", buttons=KeyboardManager.back_to_admin_menu())
+
+async def register_handlers(bot):
+    """Register payment management handlers."""
+    bot.add_event_handler(manage_payments_handler, events.CallbackQuery(pattern=r'admin_manage_payments'))
+    bot.add_event_handler(admin_payment_handler, events.CallbackQuery(pattern=r'admin_(approve|reject)'))
+    
+    logger.info("Admin payment handlers registered successfully") 
