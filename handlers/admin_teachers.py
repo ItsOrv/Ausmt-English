@@ -20,3 +20,12 @@ async def manage_teachers_handler(event):
             admin_message += f"🔹 نام: {name}\n"
             admin_message += f"🔹 شناسه ترم: {term_id}\n"
             admin_message += f"🔹 بیوگرافی: {bio[:50]}...\n\n"
+    else:
+        admin_message += "هیچ استادی در پایگاه داده یافت نشد."
+    
+    # Add keyboard for teacher management options
+    keyboard = [
+        [Button.inline("➕ افزودن استاد", data="add_teacher")],
+        [Button.inline("✏️ ویرایش استاد", data="edit_teacher")],
+        [Button.inline("❌ حذف استاد", data="delete_teacher")],
+        [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
