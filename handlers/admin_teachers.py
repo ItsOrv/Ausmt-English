@@ -29,3 +29,12 @@ async def manage_teachers_handler(event):
         [Button.inline("✏️ ویرایش استاد", data="edit_teacher")],
         [Button.inline("❌ حذف استاد", data="delete_teacher")],
         [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+    ]
+    
+    await edit_or_respond(event, admin_message, buttons=keyboard)
+
+async def add_teacher_handler(event):
+    """Handle add teacher request."""
+    if not await admin_required(event):
+        return
+    
