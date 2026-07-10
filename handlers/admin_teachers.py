@@ -38,3 +38,13 @@ async def add_teacher_handler(event):
     if not await admin_required(event):
         return
     
+    logger.info(f"Admin {event.sender_id} accessing add teacher form")
+    
+    # Get all terms for selection
+    terms = db.get_terms()
+    
+    if not terms:
+        await event.edit("ابتدا باید ترم‌ها را تعریف کنید.", buttons=[
+            [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+        ])
+        return
