@@ -48,3 +48,12 @@ async def add_teacher_handler(event):
             [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
         ])
         return
+    
+    # Store state
+    admin_state[event.sender_id] = {
+        'state': 'adding_teacher',
+        'step': 'name'
+    }
+    
+    await event.edit("""لطفا نام استاد را وارد کنید:
+
