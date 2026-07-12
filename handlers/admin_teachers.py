@@ -57,3 +57,13 @@ async def add_teacher_handler(event):
     
     await event.edit("""لطفا نام استاد را وارد کنید:
 
+برای لغو عملیات، دستور /cancel را ارسال کنید.""")
+
+async def edit_teacher_handler(event):
+    """Handle edit teacher request."""
+    if not await admin_required(event):
+        return
+    
+    logger.info(f"Admin {event.sender_id} accessing edit teacher form")
+    
+    # Get all teachers
