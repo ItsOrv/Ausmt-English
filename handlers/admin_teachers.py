@@ -67,3 +67,12 @@ async def edit_teacher_handler(event):
     logger.info(f"Admin {event.sender_id} accessing edit teacher form")
     
     # Get all teachers
+    teachers = db.get_all_teachers()
+    
+    if not teachers:
+        await event.edit("هیچ استادی برای ویرایش وجود ندارد.", buttons=[
+            [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+        ])
+        return
+    
+    # Create keyboard for teacher selection
