@@ -76,3 +76,13 @@ async def edit_teacher_handler(event):
         return
     
     # Create keyboard for teacher selection
+    keyboard = []
+    for teacher in teachers:
+        teacher_id, name, _, _ = teacher
+        keyboard.append([Button.inline(f"{name}", data=f"edit_teacher_{teacher_id}")])
+    
+    keyboard.append([Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")])
+    
+    await event.edit("لطفا استاد مورد نظر برای ویرایش را انتخاب کنید:", buttons=keyboard)
+
+async def delete_teacher_handler(event):
