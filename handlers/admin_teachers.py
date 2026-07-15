@@ -86,3 +86,12 @@ async def edit_teacher_handler(event):
     await event.edit("لطفا استاد مورد نظر برای ویرایش را انتخاب کنید:", buttons=keyboard)
 
 async def delete_teacher_handler(event):
+    """Handle delete teacher request."""
+    if not await admin_required(event):
+        return
+    
+    logger.info(f"Admin {event.sender_id} accessing delete teacher form")
+    
+    # Get all teachers
+    teachers = db.get_all_teachers()
+    
