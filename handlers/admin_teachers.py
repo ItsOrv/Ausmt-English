@@ -95,3 +95,12 @@ async def delete_teacher_handler(event):
     # Get all teachers
     teachers = db.get_all_teachers()
     
+    if not teachers:
+        await event.edit("هیچ استادی برای حذف وجود ندارد.", buttons=[
+            [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+        ])
+        return
+    
+    # Create keyboard for teacher selection
+    keyboard = []
+    for teacher in teachers:
