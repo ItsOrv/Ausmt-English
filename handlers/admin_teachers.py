@@ -104,3 +104,13 @@ async def delete_teacher_handler(event):
     # Create keyboard for teacher selection
     keyboard = []
     for teacher in teachers:
+        teacher_id, name, _, _ = teacher
+        keyboard.append([Button.inline(f"{name}", data=f"confirm_delete_teacher_{teacher_id}")])
+    
+    keyboard.append([Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")])
+    
+    await event.edit("لطفا استاد مورد نظر برای حذف را انتخاب کنید:", buttons=keyboard)
+
+async def add_teacher_term_handler(event):
+    """Handle term selection when adding a teacher."""
+    if not await admin_required(event):
