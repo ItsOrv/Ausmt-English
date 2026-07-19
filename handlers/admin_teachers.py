@@ -114,3 +114,12 @@ async def delete_teacher_handler(event):
 async def add_teacher_term_handler(event):
     """Handle term selection when adding a teacher."""
     if not await admin_required(event):
+        return
+    
+    sender_id = event.sender_id
+    
+    # Check if admin is in the correct state
+    if sender_id not in admin_state or admin_state[sender_id].get('state') != 'adding_teacher':
+        await event.answer("وضعیت شما معتبر نیست. لطفا مجددا تلاش کنید.", alert=True)
+        return
+    
