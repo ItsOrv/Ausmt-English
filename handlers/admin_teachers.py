@@ -142,3 +142,13 @@ async def add_teacher_term_handler(event):
     if 'name' not in admin_state[sender_id]:
         logger.error(f"Missing 'name' in admin_state for {sender_id}")
         await event.edit("خطا در فرآیند افزودن استاد. لطفا مجددا تلاش کنید.", buttons=[
+            [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+        ])
+        return
+    
+    teacher_name = admin_state[sender_id]['name']
+    
+    await event.edit(f"نام استاد: {teacher_name}\nترم انتخاب شده: {term_name}\n\nلطفا بیوگرافی استاد را وارد کنید:")
+
+async def edit_teacher_term_handler(event):
+    """Handle term selection when editing a teacher."""
