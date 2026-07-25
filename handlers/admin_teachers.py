@@ -161,3 +161,12 @@ async def edit_teacher_term_handler(event):
     if sender_id not in admin_state or admin_state[sender_id].get('state') != 'editing_teacher':
         await event.answer("وضعیت شما معتبر نیست. لطفا مجددا تلاش کنید.", alert=True)
         return
+    
+    # Extract term ID from callback data
+    term_id = int(event.data.decode().split('_')[-1])
+    
+    # Store term ID in state
+    admin_state[sender_id]['term_id'] = term_id
+    admin_state[sender_id]['step'] = 'bio'
+    
+    # Get term name for confirmation
