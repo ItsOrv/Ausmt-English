@@ -170,3 +170,13 @@ async def edit_teacher_term_handler(event):
     admin_state[sender_id]['step'] = 'bio'
     
     # Get term name for confirmation
+    term_name = "نامشخص"
+    terms = db.get_terms()
+    for term in terms:
+        if term[0] == term_id:
+            term_name = term[1]
+            break
+    
+    # Ensure the admin state has the required data
+    if 'name' not in admin_state[sender_id] or 'teacher_id' not in admin_state[sender_id]:
+        logger.error(f"Missing data in admin_state for {sender_id}")
