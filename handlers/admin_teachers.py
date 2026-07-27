@@ -180,3 +180,12 @@ async def edit_teacher_term_handler(event):
     # Ensure the admin state has the required data
     if 'name' not in admin_state[sender_id] or 'teacher_id' not in admin_state[sender_id]:
         logger.error(f"Missing data in admin_state for {sender_id}")
+        await event.edit("خطا در فرآیند ویرایش استاد. لطفا مجددا تلاش کنید.", buttons=[
+            [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+        ])
+        return
+    
+    teacher_name = admin_state[sender_id]['name']
+    teacher_id = admin_state[sender_id]['teacher_id']
+    
+    await event.edit(f"شناسه استاد: {teacher_id}\nنام جدید: {teacher_name}\nترم جدید: {term_name}\n\nلطفا بیوگرافی جدید استاد را وارد کنید:")
