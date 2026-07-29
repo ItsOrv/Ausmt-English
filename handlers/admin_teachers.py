@@ -189,3 +189,13 @@ async def edit_teacher_term_handler(event):
     teacher_id = admin_state[sender_id]['teacher_id']
     
     await event.edit(f"شناسه استاد: {teacher_id}\nنام جدید: {teacher_name}\nترم جدید: {term_name}\n\nلطفا بیوگرافی جدید استاد را وارد کنید:")
+
+async def edit_teacher_id_handler(event):
+    """Handle teacher selection for editing."""
+    if not await admin_required(event):
+        return
+    
+    # Extract teacher ID from callback data
+    teacher_id = int(event.data.decode().split('_')[-1])
+    
+    # Get teacher data
