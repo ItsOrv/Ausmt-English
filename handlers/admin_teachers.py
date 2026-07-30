@@ -199,3 +199,12 @@ async def edit_teacher_id_handler(event):
     teacher_id = int(event.data.decode().split('_')[-1])
     
     # Get teacher data
+    teacher = None
+    teachers = db.get_all_teachers()
+    for t in teachers:
+        if t[0] == teacher_id:
+            teacher = t
+            break
+    
+    if not teacher:
+        await event.edit("استاد مورد نظر یافت نشد.", buttons=[
