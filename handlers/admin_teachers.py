@@ -208,3 +208,13 @@ async def edit_teacher_id_handler(event):
     
     if not teacher:
         await event.edit("استاد مورد نظر یافت نشد.", buttons=[
+            [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+        ])
+        return
+    
+    # Initialize edit state
+    admin_state[event.sender_id] = {
+        'state': 'editing_teacher',
+        'step': 'name',
+        'teacher_id': teacher_id,
+        'current_name': teacher[1],
