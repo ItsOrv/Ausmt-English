@@ -218,3 +218,12 @@ async def edit_teacher_id_handler(event):
         'step': 'name',
         'teacher_id': teacher_id,
         'current_name': teacher[1],
+        'current_term_id': teacher[2],
+        'current_bio': teacher[3]
+    }
+    
+    await event.edit(f"ویرایش استاد با شناسه {teacher_id}\n\nنام فعلی: {teacher[1]}\n\nلطفا نام جدید استاد را وارد کنید (برای حفظ نام فعلی، همان را وارد کنید):")
+
+async def confirm_delete_teacher_handler(event):
+    """Handle confirmation for deleting a teacher."""
+    if not await admin_required(event):
