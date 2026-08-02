@@ -227,3 +227,12 @@ async def edit_teacher_id_handler(event):
 async def confirm_delete_teacher_handler(event):
     """Handle confirmation for deleting a teacher."""
     if not await admin_required(event):
+        return
+    
+    # Extract teacher ID from callback data
+    teacher_id = int(event.data.decode().split('_')[-1])
+    
+    # Get teacher data
+    teacher = None
+    teachers = db.get_all_teachers()
+    for t in teachers:
