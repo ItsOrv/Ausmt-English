@@ -236,3 +236,13 @@ async def confirm_delete_teacher_handler(event):
     teacher = None
     teachers = db.get_all_teachers()
     for t in teachers:
+        if t[0] == teacher_id:
+            teacher = t
+            break
+    
+    if not teacher:
+        await event.edit("استاد مورد نظر یافت نشد.", buttons=[
+            [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+        ])
+        return
+    
