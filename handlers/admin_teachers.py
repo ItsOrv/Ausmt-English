@@ -246,3 +246,12 @@ async def confirm_delete_teacher_handler(event):
         ])
         return
     
+    await event.edit(f"آیا از حذف استاد «{teacher[1]}» اطمینان دارید؟", buttons=[
+        [Button.inline("✅ بله، حذف شود", data=f"delete_teacher_confirmed_{teacher_id}")],
+        [Button.inline("❌ خیر، لغو شود", data="back_to_admin_menu")]
+    ])
+
+async def delete_teacher_confirmed_handler(event):
+    """Handle confirmed teacher deletion."""
+    if not await admin_required(event):
+        return
