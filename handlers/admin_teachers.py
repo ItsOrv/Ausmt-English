@@ -255,3 +255,13 @@ async def delete_teacher_confirmed_handler(event):
     """Handle confirmed teacher deletion."""
     if not await admin_required(event):
         return
+    
+    # Extract teacher ID from callback data
+    teacher_id = int(event.data.decode().split('_')[-1])
+    
+    try:
+        # Delete teacher from database
+        success = db.delete_teacher(teacher_id)
+        
+        if success:
+            await event.edit("استاد با موفقیت حذف شد.", buttons=[
