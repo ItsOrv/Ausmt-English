@@ -265,3 +265,12 @@ async def delete_teacher_confirmed_handler(event):
         
         if success:
             await event.edit("استاد با موفقیت حذف شد.", buttons=[
+                [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+            ])
+        else:
+            await event.edit("خطا در حذف استاد. ممکن است این استاد در دوره‌هایی استفاده شده باشد.", buttons=[
+                [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+            ])
+        
+    except Exception as e:
+        logger.error(f"Error deleting teacher: {e}")
