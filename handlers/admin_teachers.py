@@ -274,3 +274,12 @@ async def delete_teacher_confirmed_handler(event):
         
     except Exception as e:
         logger.error(f"Error deleting teacher: {e}")
+        await event.edit("خطا در حذف استاد. ممکن است این استاد در دوره‌هایی استفاده شده باشد.", buttons=[
+            [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+        ])
+
+async def process_teacher_message(event):
+    """Process messages from admin related to teacher management."""
+    sender = await event.get_sender()
+    sender_id = sender.id
+    
