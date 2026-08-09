@@ -283,3 +283,13 @@ async def process_teacher_message(event):
     sender = await event.get_sender()
     sender_id = sender.id
     
+    # Check if admin is adding a teacher
+    if sender_id in admin_state and admin_state[sender_id].get('state') == 'adding_teacher':
+        current_step = admin_state[sender_id].get('step')
+        
+        if current_step == 'name':
+            # Store teacher name
+            teacher_name = event.text
+            admin_state[sender_id]['name'] = teacher_name
+            admin_state[sender_id]['step'] = 'term'
+            
