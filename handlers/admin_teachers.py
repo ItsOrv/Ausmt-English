@@ -293,3 +293,12 @@ async def process_teacher_message(event):
             admin_state[sender_id]['name'] = teacher_name
             admin_state[sender_id]['step'] = 'term'
             
+            # Get terms for selection
+            terms = db.get_terms()
+            
+            # Create keyboard for term selection
+            keyboard = []
+            for term in terms:
+                term_id, term_name, _ = term
+                keyboard.append([Button.inline(f"{term_name}", data=f"add_teacher_term_{term_id}")])
+            
