@@ -302,3 +302,13 @@ async def process_teacher_message(event):
                 term_id, term_name, _ = term
                 keyboard.append([Button.inline(f"{term_name}", data=f"add_teacher_term_{term_id}")])
             
+            keyboard.append([Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")])
+            
+            await event.respond(f"نام استاد ثبت شد: {teacher_name}\n\nلطفا ترم مربوطه را انتخاب کنید:", buttons=keyboard)
+            return True
+        
+        elif current_step == 'bio':
+            try:
+                # Store teacher bio
+                teacher_bio = event.text
+                
