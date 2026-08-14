@@ -321,3 +321,13 @@ async def process_teacher_message(event):
                     clear_admin_state(sender_id)
                     return True
                     
+                admin_state[sender_id]['bio'] = teacher_bio
+                
+                # Get stored data
+                name = admin_state[sender_id]['name']
+                term_id = admin_state[sender_id]['term_id']
+                
+                # Add teacher to database
+                try:
+                    teacher_id = db.add_teacher(name, term_id, teacher_bio)
+                    
