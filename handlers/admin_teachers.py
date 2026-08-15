@@ -331,3 +331,12 @@ async def process_teacher_message(event):
                 try:
                     teacher_id = db.add_teacher(name, term_id, teacher_bio)
                     
+                    # Success message
+                    await event.respond(f"استاد جدید با موفقیت اضافه شد!\n\nشناسه: {teacher_id}\nنام: {name}\nبیوگرافی: {teacher_bio}", buttons=[
+                        [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+                    ])
+                    
+                    # Clear state
+                    clear_admin_state(sender_id)
+                    
+                except Exception as e:
