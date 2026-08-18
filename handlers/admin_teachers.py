@@ -349,3 +349,13 @@ async def process_teacher_message(event):
                 logger.error(f"Error in bio step: {e}")
                 await event.respond("خطا در پردازش بیوگرافی استاد. لطفا مجددا تلاش کنید.", buttons=[
                     [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+                ])
+                clear_admin_state(sender_id)
+                return True
+    
+    # Check if admin is editing a teacher
+    elif sender_id in admin_state and admin_state[sender_id].get('state') == 'editing_teacher':
+        current_step = admin_state[sender_id].get('step')
+        
+        if current_step == 'name':
+            # Store teacher name
