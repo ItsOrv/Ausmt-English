@@ -359,3 +359,12 @@ async def process_teacher_message(event):
         
         if current_step == 'name':
             # Store teacher name
+            teacher_name = event.text
+            admin_state[sender_id]['name'] = teacher_name
+            admin_state[sender_id]['step'] = 'term'
+            
+            # Get terms for selection
+            terms = db.get_terms()
+            
+            # Create keyboard for term selection
+            keyboard = []
