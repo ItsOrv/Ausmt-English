@@ -368,3 +368,13 @@ async def process_teacher_message(event):
             
             # Create keyboard for term selection
             keyboard = []
+            for term in terms:
+                term_id, term_name, _ = term
+                keyboard.append([Button.inline(f"{term_name}", data=f"edit_teacher_term_{term_id}")])
+            
+            keyboard.append([Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")])
+            
+            await event.respond(f"نام استاد جدید: {teacher_name}\n\nلطفا ترم جدید را انتخاب کنید:", buttons=keyboard)
+            return True
+        
+        elif current_step == 'bio':
