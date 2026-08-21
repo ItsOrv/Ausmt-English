@@ -378,3 +378,12 @@ async def process_teacher_message(event):
             return True
         
         elif current_step == 'bio':
+            try:
+                # Store teacher bio
+                teacher_bio = event.text
+                
+                # Verify that required data exists in admin_state
+                if 'name' not in admin_state[sender_id] or 'term_id' not in admin_state[sender_id] or 'teacher_id' not in admin_state[sender_id]:
+                    logger.error(f"Missing required data in admin_state for {sender_id}: {admin_state[sender_id]}")
+                    await event.respond("خطا در فرآیند ویرایش استاد. لطفا مجددا تلاش کنید.", buttons=[
+                        [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
