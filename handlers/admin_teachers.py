@@ -387,3 +387,13 @@ async def process_teacher_message(event):
                     logger.error(f"Missing required data in admin_state for {sender_id}: {admin_state[sender_id]}")
                     await event.respond("خطا در فرآیند ویرایش استاد. لطفا مجددا تلاش کنید.", buttons=[
                         [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+                    ])
+                    clear_admin_state(sender_id)
+                    return True
+                
+                # Get stored data
+                name = admin_state[sender_id]['name']
+                term_id = admin_state[sender_id]['term_id']
+                teacher_id = admin_state[sender_id]['teacher_id']
+                
+                # Update teacher in database
