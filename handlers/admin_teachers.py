@@ -397,3 +397,12 @@ async def process_teacher_message(event):
                 teacher_id = admin_state[sender_id]['teacher_id']
                 
                 # Update teacher in database
+                try:
+                    success = db.update_teacher(teacher_id, name, term_id, teacher_bio)
+                    
+                    if success:
+                        # Success message
+                        await event.respond(f"استاد با موفقیت بروزرسانی شد!\n\nشناسه: {teacher_id}\nنام جدید: {name}\nبیوگرافی جدید: {teacher_bio}", buttons=[
+                            [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+                        ])
+                    else:
