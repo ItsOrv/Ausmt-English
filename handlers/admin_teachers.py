@@ -406,3 +406,12 @@ async def process_teacher_message(event):
                             [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
                         ])
                     else:
+                        await event.respond("استاد مورد نظر یافت نشد یا خطایی در بروزرسانی رخ داد.", buttons=[
+                            [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+                        ])
+                    
+                    # Clear state
+                    clear_admin_state(sender_id)
+                    
+                except Exception as e:
+                    logger.error(f"Error updating teacher: {e}")
