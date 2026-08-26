@@ -415,3 +415,13 @@ async def process_teacher_message(event):
                     
                 except Exception as e:
                     logger.error(f"Error updating teacher: {e}")
+                    await event.respond("خطا در بروزرسانی استاد. لطفا مجددا تلاش کنید.", buttons=[
+                        [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+                    ])
+                return True
+            except Exception as e:
+                logger.error(f"Error in bio edit step: {e}")
+                await event.respond("خطا در پردازش بیوگرافی استاد. لطفا مجددا تلاش کنید.", buttons=[
+                    [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+                ])
+                clear_admin_state(sender_id)
