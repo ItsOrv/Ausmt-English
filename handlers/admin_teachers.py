@@ -425,3 +425,12 @@ async def process_teacher_message(event):
                     [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
                 ])
                 clear_admin_state(sender_id)
+                return True
+    
+    return False
+
+async def register_handlers(bot):
+    """Register teacher management handlers."""
+    bot.add_event_handler(manage_teachers_handler, events.CallbackQuery(pattern=r'admin_manage_teachers'))
+    bot.add_event_handler(add_teacher_handler, events.CallbackQuery(pattern=r'add_teacher'))
+    bot.add_event_handler(edit_teacher_handler, events.CallbackQuery(pattern=r'edit_teacher'))
