@@ -434,3 +434,11 @@ async def register_handlers(bot):
     bot.add_event_handler(manage_teachers_handler, events.CallbackQuery(pattern=r'admin_manage_teachers'))
     bot.add_event_handler(add_teacher_handler, events.CallbackQuery(pattern=r'add_teacher'))
     bot.add_event_handler(edit_teacher_handler, events.CallbackQuery(pattern=r'edit_teacher'))
+    bot.add_event_handler(delete_teacher_handler, events.CallbackQuery(pattern=r'delete_teacher'))
+    bot.add_event_handler(add_teacher_term_handler, events.CallbackQuery(pattern=r'add_teacher_term_\d+'))
+    bot.add_event_handler(edit_teacher_term_handler, events.CallbackQuery(pattern=r'edit_teacher_term_\d+'))
+    bot.add_event_handler(edit_teacher_id_handler, events.CallbackQuery(pattern=r'edit_teacher_\d+'))
+    bot.add_event_handler(confirm_delete_teacher_handler, events.CallbackQuery(pattern=r'confirm_delete_teacher_\d+'))
+    bot.add_event_handler(delete_teacher_confirmed_handler, events.CallbackQuery(pattern=r'delete_teacher_confirmed_\d+'))
+    
+    logger.info("Admin teacher handlers registered successfully") 
