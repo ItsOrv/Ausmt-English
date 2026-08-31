@@ -9,3 +9,13 @@ async def manage_terms_handler(event):
     
     logger.info(f"Admin {event.sender_id} accessing term management")
     
+    # Get all terms from database
+    terms = db.get_terms()
+    
+    admin_message = "🗓️ مدیریت ترم‌ها\n\n"
+    if terms:
+        for term in terms:
+            term_id, name, description = term
+            admin_message += f"🔹 شناسه: {term_id}\n"
+            admin_message += f"🔹 نام: {name}\n"
+            admin_message += f"🔹 توضیحات: {description}\n\n"
