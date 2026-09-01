@@ -19,3 +19,12 @@ async def manage_terms_handler(event):
             admin_message += f"🔹 شناسه: {term_id}\n"
             admin_message += f"🔹 نام: {name}\n"
             admin_message += f"🔹 توضیحات: {description}\n\n"
+    else:
+        admin_message += "هیچ ترمی در پایگاه داده یافت نشد."
+    
+    # Add keyboard for term management options
+    keyboard = [
+        [Button.inline("➕ افزودن ترم", data="add_term")],
+        [Button.inline("✏️ ویرایش ترم", data="edit_term")],
+        [Button.inline("❌ حذف ترم", data="delete_term")],
+        [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
