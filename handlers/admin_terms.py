@@ -28,3 +28,12 @@ async def manage_terms_handler(event):
         [Button.inline("✏️ ویرایش ترم", data="edit_term")],
         [Button.inline("❌ حذف ترم", data="delete_term")],
         [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+    ]
+    
+    await edit_or_respond(event, admin_message, buttons=keyboard)
+
+async def add_term_handler(event):
+    """Handle add term request."""
+    if not await admin_required(event):
+        return
+    
