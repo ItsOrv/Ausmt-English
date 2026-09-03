@@ -37,3 +37,13 @@ async def add_term_handler(event):
     if not await admin_required(event):
         return
     
+    logger.info(f"Admin {event.sender_id} accessing add term form")
+    
+    # Store state
+    admin_state[event.sender_id] = {
+        'state': 'adding_term',
+        'step': 'name'
+    }
+    
+    await event.edit("""لطفا نام ترم را وارد کنید (مثلا: ترم بهار 1402):
+
