@@ -47,3 +47,12 @@ async def add_term_handler(event):
     
     await event.edit("""لطفا نام ترم را وارد کنید (مثلا: ترم بهار 1402):
 
+برای لغو عملیات، دستور /cancel را ارسال کنید.""")
+
+async def edit_term_handler(event):
+    """Handle edit term request."""
+    if not await admin_required(event):
+        return
+    
+    logger.info(f"Admin {event.sender_id} accessing edit term form")
+    
