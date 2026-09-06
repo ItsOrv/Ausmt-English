@@ -56,3 +56,13 @@ async def edit_term_handler(event):
     
     logger.info(f"Admin {event.sender_id} accessing edit term form")
     
+    # Get all terms
+    terms = db.get_terms()
+    
+    if not terms:
+        await event.edit("هیچ ترمی برای ویرایش وجود ندارد.", buttons=[
+            [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+        ])
+        return
+    
+    # Create keyboard for term selection
