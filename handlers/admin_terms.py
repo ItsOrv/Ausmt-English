@@ -66,3 +66,12 @@ async def edit_term_handler(event):
         return
     
     # Create keyboard for term selection
+    keyboard = []
+    for term in terms:
+        term_id, name, _ = term
+        keyboard.append([Button.inline(f"{name}", data=f"edit_term_{term_id}")])
+    
+    keyboard.append([Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")])
+    
+    await event.edit("لطفا ترم مورد نظر برای ویرایش را انتخاب کنید:", buttons=keyboard)
+
