@@ -75,3 +75,12 @@ async def edit_term_handler(event):
     
     await event.edit("لطفا ترم مورد نظر برای ویرایش را انتخاب کنید:", buttons=keyboard)
 
+async def delete_term_handler(event):
+    """Handle delete term request."""
+    if not await admin_required(event):
+        return
+    
+    logger.info(f"Admin {event.sender_id} accessing delete term form")
+    
+    # Get all terms
+    terms = db.get_terms()
