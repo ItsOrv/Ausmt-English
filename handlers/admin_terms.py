@@ -84,3 +84,13 @@ async def delete_term_handler(event):
     
     # Get all terms
     terms = db.get_terms()
+    
+    if not terms:
+        await event.edit("هیچ ترمی برای حذف وجود ندارد.", buttons=[
+            [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+        ])
+        return
+    
+    # Create keyboard for term selection
+    keyboard = []
+    for term in terms:
