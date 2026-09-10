@@ -94,3 +94,12 @@ async def delete_term_handler(event):
     # Create keyboard for term selection
     keyboard = []
     for term in terms:
+        term_id, name, _ = term
+        keyboard.append([Button.inline(f"{name}", data=f"confirm_delete_term_{term_id}")])
+    
+    keyboard.append([Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")])
+    
+    await event.edit("لطفا ترم مورد نظر برای حذف را انتخاب کنید:", buttons=keyboard)
+
+async def edit_term_id_handler(event):
+    """Handle term selection for editing."""
