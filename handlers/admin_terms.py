@@ -103,3 +103,13 @@ async def delete_term_handler(event):
 
 async def edit_term_id_handler(event):
     """Handle term selection for editing."""
+    if not await admin_required(event):
+        return
+    
+    # Extract term ID from callback data
+    term_id = int(event.data.decode().split('_')[-1])
+    
+    # Get term data
+    term = None
+    terms = db.get_terms()
+    for t in terms:
