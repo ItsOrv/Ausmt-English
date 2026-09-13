@@ -113,3 +113,12 @@ async def edit_term_id_handler(event):
     term = None
     terms = db.get_terms()
     for t in terms:
+        if t[0] == term_id:
+            term = t
+            break
+    
+    if not term:
+        await event.edit("ترم مورد نظر یافت نشد.", buttons=[
+            [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+        ])
+        return
