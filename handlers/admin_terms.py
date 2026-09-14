@@ -122,3 +122,13 @@ async def edit_term_id_handler(event):
             [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
         ])
         return
+    
+    # Initialize edit state
+    admin_state[event.sender_id] = {
+        'state': 'editing_term',
+        'step': 'name',
+        'term_id': term_id,
+        'current_name': term[1],
+        'current_description': term[2]
+    }
+    
