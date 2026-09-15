@@ -132,3 +132,12 @@ async def edit_term_id_handler(event):
         'current_description': term[2]
     }
     
+    await event.edit(f"ویرایش ترم با شناسه {term_id}\n\nنام فعلی: {term[1]}\n\nلطفا نام جدید ترم را وارد کنید (برای حفظ نام فعلی، همان را وارد کنید):")
+
+async def confirm_delete_term_handler(event):
+    """Handle confirmation for deleting a term."""
+    if not await admin_required(event):
+        return
+    
+    # Extract term ID from callback data
+    term_id = int(event.data.decode().split('_')[-1])
