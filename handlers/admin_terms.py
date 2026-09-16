@@ -141,3 +141,12 @@ async def confirm_delete_term_handler(event):
     
     # Extract term ID from callback data
     term_id = int(event.data.decode().split('_')[-1])
+    
+    # Get term data
+    term = None
+    terms = db.get_terms()
+    for t in terms:
+        if t[0] == term_id:
+            term = t
+            break
+    
