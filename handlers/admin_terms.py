@@ -150,3 +150,13 @@ async def confirm_delete_term_handler(event):
             term = t
             break
     
+    if not term:
+        await event.edit("ترم مورد نظر یافت نشد.", buttons=[
+            [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+        ])
+        return
+    
+    await event.edit(f"آیا از حذف ترم «{term[1]}» اطمینان دارید؟", buttons=[
+        [Button.inline("✅ بله، حذف شود", data=f"delete_term_confirmed_{term_id}")],
+        [Button.inline("❌ خیر، لغو شود", data="back_to_admin_menu")]
+    ])
