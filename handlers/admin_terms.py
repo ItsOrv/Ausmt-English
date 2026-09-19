@@ -160,3 +160,12 @@ async def confirm_delete_term_handler(event):
         [Button.inline("✅ بله، حذف شود", data=f"delete_term_confirmed_{term_id}")],
         [Button.inline("❌ خیر، لغو شود", data="back_to_admin_menu")]
     ])
+
+async def delete_term_confirmed_handler(event):
+    """Handle confirmed term deletion."""
+    if not await admin_required(event):
+        return
+    
+    # Extract term ID from callback data
+    term_id = int(event.data.decode().split('_')[-1])
+    
