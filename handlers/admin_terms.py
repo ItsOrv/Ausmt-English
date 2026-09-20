@@ -169,3 +169,13 @@ async def delete_term_confirmed_handler(event):
     # Extract term ID from callback data
     term_id = int(event.data.decode().split('_')[-1])
     
+    try:
+        # Delete term from database
+        success = db.delete_term(term_id)
+        
+        if success:
+            await event.edit("ترم با موفقیت حذف شد.", buttons=[
+                [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+            ])
+        else:
+            await event.edit("خطا در حذف ترم. ممکن است این ترم در دوره‌ها یا اساتید استفاده شده باشد.", buttons=[
