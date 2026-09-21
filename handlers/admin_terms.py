@@ -179,3 +179,12 @@ async def delete_term_confirmed_handler(event):
             ])
         else:
             await event.edit("خطا در حذف ترم. ممکن است این ترم در دوره‌ها یا اساتید استفاده شده باشد.", buttons=[
+                [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+            ])
+        
+    except Exception as e:
+        logger.error(f"Error deleting term: {e}")
+        await event.edit("خطا در حذف ترم. ممکن است این ترم در دوره‌ها یا اساتید استفاده شده باشد.", buttons=[
+            [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+        ])
+
