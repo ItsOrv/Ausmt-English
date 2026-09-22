@@ -188,3 +188,13 @@ async def delete_term_confirmed_handler(event):
             [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
         ])
 
+async def process_term_message(event):
+    """Process messages from admin related to term management."""
+    sender = await event.get_sender()
+    sender_id = sender.id
+    
+    # Check if admin is adding a term
+    if sender_id in admin_state and admin_state[sender_id].get('state') == 'adding_term':
+        current_step = admin_state[sender_id].get('step')
+        
+        if current_step == 'name':
