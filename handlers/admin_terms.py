@@ -198,3 +198,12 @@ async def process_term_message(event):
         current_step = admin_state[sender_id].get('step')
         
         if current_step == 'name':
+            # Store term name
+            term_name = event.text
+            admin_state[sender_id]['name'] = term_name
+            admin_state[sender_id]['step'] = 'description'
+            
+            await event.respond(f"نام ترم ثبت شد: {term_name}\n\nلطفا توضیحات ترم را وارد کنید:")
+            return True
+        
+        elif current_step == 'description':
