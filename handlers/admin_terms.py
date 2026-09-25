@@ -207,3 +207,12 @@ async def process_term_message(event):
             return True
         
         elif current_step == 'description':
+            # Store term description
+            term_description = event.text
+            
+            # Get stored data
+            name = admin_state[sender_id]['name']
+            
+            # Add term to database
+            try:
+                term_id = db.add_term(name, term_description)
