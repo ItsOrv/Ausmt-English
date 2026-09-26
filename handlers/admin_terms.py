@@ -216,3 +216,13 @@ async def process_term_message(event):
             # Add term to database
             try:
                 term_id = db.add_term(name, term_description)
+                
+                # Success message
+                await event.respond(f"ترم جدید با موفقیت اضافه شد!\n\nشناسه: {term_id}\nنام: {name}\nتوضیحات: {term_description}", buttons=[
+                    [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+                ])
+                
+                # Clear state
+                clear_admin_state(sender_id)
+                
+            except Exception as e:
