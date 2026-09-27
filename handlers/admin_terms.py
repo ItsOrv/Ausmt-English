@@ -226,3 +226,12 @@ async def process_term_message(event):
                 clear_admin_state(sender_id)
                 
             except Exception as e:
+                logger.error(f"Error adding term: {e}")
+                await event.respond("خطا در ثبت ترم. لطفا مجددا تلاش کنید.", buttons=[
+                    [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+                ])
+            return True
+    
+    # Check if admin is editing a term
+    elif sender_id in admin_state and admin_state[sender_id].get('state') == 'editing_term':
+        current_step = admin_state[sender_id].get('step')
