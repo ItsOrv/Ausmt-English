@@ -235,3 +235,13 @@ async def process_term_message(event):
     # Check if admin is editing a term
     elif sender_id in admin_state and admin_state[sender_id].get('state') == 'editing_term':
         current_step = admin_state[sender_id].get('step')
+        term_id = admin_state[sender_id].get('term_id')
+        
+        if current_step == 'name':
+            # Store term name
+            term_name = event.text
+            admin_state[sender_id]['name'] = term_name
+            admin_state[sender_id]['step'] = 'description'
+            
+            await event.respond(f"نام ترم جدید: {term_name}\n\nلطفا توضیحات جدید ترم را وارد کنید:")
+            return True
