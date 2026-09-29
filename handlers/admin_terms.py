@@ -245,3 +245,12 @@ async def process_term_message(event):
             
             await event.respond(f"نام ترم جدید: {term_name}\n\nلطفا توضیحات جدید ترم را وارد کنید:")
             return True
+        
+        elif current_step == 'description':
+            # Store term description
+            term_description = event.text
+            
+            # Get stored data
+            name = admin_state[sender_id]['name']
+            
+            # Update term in database
