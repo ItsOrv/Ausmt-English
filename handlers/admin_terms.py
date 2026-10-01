@@ -254,3 +254,13 @@ async def process_term_message(event):
             name = admin_state[sender_id]['name']
             
             # Update term in database
+            try:
+                success = db.update_term(term_id, name, term_description)
+                
+                if success:
+                    # Success message
+                    await event.respond(f"ترم با موفقیت بروزرسانی شد!\n\nشناسه: {term_id}\nنام جدید: {name}\nتوضیحات جدید: {term_description}", buttons=[
+                        [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+                    ])
+                else:
+                    await event.respond("ترم مورد نظر یافت نشد یا خطایی در بروزرسانی رخ داد.", buttons=[
