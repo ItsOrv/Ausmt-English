@@ -264,3 +264,12 @@ async def process_term_message(event):
                     ])
                 else:
                     await event.respond("ترم مورد نظر یافت نشد یا خطایی در بروزرسانی رخ داد.", buttons=[
+                        [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+                    ])
+                
+                # Clear state
+                clear_admin_state(sender_id)
+                
+            except Exception as e:
+                logger.error(f"Error updating term: {e}")
+                await event.respond("خطا در بروزرسانی ترم. لطفا مجددا تلاش کنید.", buttons=[
