@@ -273,3 +273,12 @@ async def process_term_message(event):
             except Exception as e:
                 logger.error(f"Error updating term: {e}")
                 await event.respond("خطا در بروزرسانی ترم. لطفا مجددا تلاش کنید.", buttons=[
+                    [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
+                ])
+            return True
+    
+    return False
+
+async def register_handlers(bot):
+    """Register term management handlers."""
+    bot.add_event_handler(manage_terms_handler, events.CallbackQuery(pattern=r'admin_manage_terms'))
