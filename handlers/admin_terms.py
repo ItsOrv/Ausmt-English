@@ -282,3 +282,11 @@ async def process_term_message(event):
 async def register_handlers(bot):
     """Register term management handlers."""
     bot.add_event_handler(manage_terms_handler, events.CallbackQuery(pattern=r'admin_manage_terms'))
+    bot.add_event_handler(add_term_handler, events.CallbackQuery(pattern=r'add_term'))
+    bot.add_event_handler(edit_term_handler, events.CallbackQuery(pattern=r'edit_term'))
+    bot.add_event_handler(delete_term_handler, events.CallbackQuery(pattern=r'delete_term'))
+    bot.add_event_handler(edit_term_id_handler, events.CallbackQuery(pattern=r'edit_term_\d+'))
+    bot.add_event_handler(confirm_delete_term_handler, events.CallbackQuery(pattern=r'confirm_delete_term_\d+'))
+    bot.add_event_handler(delete_term_confirmed_handler, events.CallbackQuery(pattern=r'delete_term_confirmed_\d+'))
+    
+    logger.info("Admin term handlers registered successfully") 
