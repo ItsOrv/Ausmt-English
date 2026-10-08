@@ -19,3 +19,12 @@ db = Database()
 
 # Dictionary to store admin state
 admin_state = {}
+
+async def is_admin(event):
+    """Check if the sender is an admin."""
+    sender = await event.get_sender()
+    return str(sender.id) == str(Config.ADMIN_ID)
+
+async def admin_required(event):
+    """Check if sender is admin, send error if not."""
+    if not await is_admin(event):
