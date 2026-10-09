@@ -28,3 +28,12 @@ async def is_admin(event):
 async def admin_required(event):
     """Check if sender is admin, send error if not."""
     if not await is_admin(event):
+        await event.answer("⛔ شما دسترسی به این بخش را ندارید.", alert=True)
+        return False
+    return True
+
+async def edit_or_respond(event, text, buttons=None):
+    """Edit the message if possible, otherwise respond with a new message."""
+    try:
+        await event.edit(text, buttons=buttons)
+    except Exception as e:
