@@ -37,3 +37,13 @@ async def edit_or_respond(event, text, buttons=None):
     try:
         await event.edit(text, buttons=buttons)
     except Exception as e:
+        logger.warning(f"Couldn't edit message: {e}")
+        await event.respond(text, buttons=buttons)
+
+def clear_admin_state(admin_id):
+    """Clear admin state."""
+    if admin_id in admin_state:
+        del admin_state[admin_id]
+        logger.info(f"Cleared admin state for {admin_id}")
+
+# Process text messages from admin based on current state
