@@ -47,3 +47,12 @@ def clear_admin_state(admin_id):
         logger.info(f"Cleared admin state for {admin_id}")
 
 # Process text messages from admin based on current state
+async def process_admin_message(event):
+    """Process text messages from admin based on current state."""
+    sender = await event.get_sender()
+    
+    # If not admin, ignore
+    if not await is_admin(event):
+        return False
+    
+    # Import here to avoid circular imports
