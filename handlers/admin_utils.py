@@ -56,3 +56,13 @@ async def process_admin_message(event):
         return False
     
     # Import here to avoid circular imports
+    from handlers.admin_courses import process_course_message
+    from handlers.admin_teachers import process_teacher_message
+    from handlers.admin_terms import process_term_message
+    from handlers.admin_faq import process_faq_message
+    from handlers.admin_broadcast import admin_message_handler
+    
+    # Try processing the message with each module
+    handlers = [
+        process_course_message,
+        process_teacher_message,
