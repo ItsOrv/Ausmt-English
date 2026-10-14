@@ -66,3 +66,12 @@ async def process_admin_message(event):
     handlers = [
         process_course_message,
         process_teacher_message,
+        process_term_message,
+        process_faq_message,
+        admin_message_handler
+    ]
+    
+    for handler in handlers:
+        try:
+            result = await handler(event)
+            if result:
