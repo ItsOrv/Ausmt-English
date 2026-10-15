@@ -75,3 +75,8 @@ async def process_admin_message(event):
         try:
             result = await handler(event)
             if result:
+                return True
+        except Exception as e:
+            logger.error(f"Error in admin message handler: {e}")
+    
+    return False 

@@ -36,11 +36,11 @@ async def register_registration_handlers(bot):
         message_text = message.raw_text
         
         # Extract course information from the message text
-        # In a real app, this would be stored in a user session
         try:
-            term_name = message_text.split("🔖 **ترم**: ")[1].split("\n")[0]
-            teacher_name = message_text.split("👨‍🏫 **استاد**: ")[1].split("\n")[0]
-            price = int(message_text.split("💰 **شهریه**: ")[1].split(" تومان")[0].replace(",", ""))
+            # Create more flexible pattern matching that works with or without bold formatting
+            term_pattern = "🔖 (?:\\*\\*)?ترم(?:\\*\\*)?:"
+            teacher_pattern = "👨‍🏫 (?:\\*\\*)?استاد(?:\\*\\*)?:"
+            price_pattern = "💰 (?:\\*\\*)?شهریه(?:\\*\\*)?:"
             
             # Get IDs from names
             term_id = db.cursor.execute("SELECT id FROM terms WHERE name = ?", (term_name,)).fetchone()[0]
