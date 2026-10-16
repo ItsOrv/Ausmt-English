@@ -42,6 +42,15 @@ async def register_registration_handlers(bot):
             teacher_pattern = "👨‍🏫 (?:\\*\\*)?استاد(?:\\*\\*)?:"
             price_pattern = "💰 (?:\\*\\*)?شهریه(?:\\*\\*)?:"
             
+            # Check if the message contains the required information
+            if not (re.search(term_pattern, message_text) and 
+                    re.search(teacher_pattern, message_text) and 
+                    re.search(price_pattern, message_text)):
+                logger.error(f"Required course information not found in message: {message_text}")
+                await event.edit("""اطلاعات کافی برای ثبت‌نام در دسترس نیست.
+
+لطفا ابتدا از منوی اصلی، گزینه «مشاهده دوره‌ها» را انتخاب کنید و پس از انتخاب ترم و استاد، از صفحه جزئیات دوره اقدام به ثبت‌نام نمایید.""", 
+            
             # Get IDs from names
             term_id = db.cursor.execute("SELECT id FROM terms WHERE name = ?", (term_name,)).fetchone()[0]
             teacher_id = db.cursor.execute("SELECT id FROM teachers WHERE name = ?", (teacher_name,)).fetchone()[0]
