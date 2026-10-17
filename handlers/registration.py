@@ -50,6 +50,15 @@ async def register_registration_handlers(bot):
                 await event.edit("""اطلاعات کافی برای ثبت‌نام در دسترس نیست.
 
 لطفا ابتدا از منوی اصلی، گزینه «مشاهده دوره‌ها» را انتخاب کنید و پس از انتخاب ترم و استاد، از صفحه جزئیات دوره اقدام به ثبت‌نام نمایید.""", 
+                               buttons=KeyboardManager.back_to_main())
+                return
+                
+            # Extract term name (handle both bold and non-bold formats)
+            term_match = re.search(f"{term_pattern} (.*?)(?:\\n|$)", message_text)
+            if not term_match:
+                raise Exception("Could not extract term name")
+            term_name = term_match.group(1).strip()
+            
             
             # Get IDs from names
             term_id = db.cursor.execute("SELECT id FROM terms WHERE name = ?", (term_name,)).fetchone()[0]
