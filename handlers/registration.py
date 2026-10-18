@@ -59,6 +59,16 @@ async def register_registration_handlers(bot):
                 raise Exception("Could not extract term name")
             term_name = term_match.group(1).strip()
             
+            # Extract teacher name (handle both bold and non-bold formats)
+            teacher_match = re.search(f"{teacher_pattern} (.*?)(?:\\n|$)", message_text)
+            if not teacher_match:
+                raise Exception("Could not extract teacher name")
+            teacher_name = teacher_match.group(1).strip()
+            
+            # Extract price (handle both bold and non-bold formats)
+            price_match = re.search(f"{price_pattern} (.*?)(?:\\s+تومان|$)", message_text)
+            if not price_match:
+                raise Exception("Could not extract price")
             
             # Get IDs from names
             term_id = db.cursor.execute("SELECT id FROM terms WHERE name = ?", (term_name,)).fetchone()[0]
