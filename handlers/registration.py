@@ -69,12 +69,17 @@ async def register_registration_handlers(bot):
             price_match = re.search(f"{price_pattern} (.*?)(?:\\s+تومان|$)", message_text)
             if not price_match:
                 raise Exception("Could not extract price")
+            price_str = price_match.group(1).strip()
+            price = int(price_str.replace(",", ""))
             
             # Get IDs from names
-            term_id = db.cursor.execute("SELECT id FROM terms WHERE name = ?", (term_name,)).fetchone()[0]
-            teacher_id = db.cursor.execute("SELECT id FROM teachers WHERE name = ?", (teacher_name,)).fetchone()[0]
-            course_id = db.cursor.execute("SELECT id FROM courses WHERE term_id = ? AND teacher_id = ?", 
-                                          (term_id, teacher_id)).fetchone()[0]
+            term_result = db.cursor.execute("SELECT id FROM terms WHERE name = ?", (term_name,)).fetchone()
+            if not term_result:
+                logger.error(f"Term not found in database: {term_name}")
+                await event.edit("ترم مورد نظر در سیستم یافت نشد. لطفا با پشتیبانی تماس بگیرید.", 
+                               buttons=KeyboardManager.back_to_main())
+                return
+                
             
             # Store registration info in user_data
             user_data[sender_id] = {
