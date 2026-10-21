@@ -80,6 +80,16 @@ async def register_registration_handlers(bot):
                                buttons=KeyboardManager.back_to_main())
                 return
                 
+            term_id = term_result[0]
+            
+            teacher_result = db.cursor.execute("SELECT id FROM teachers WHERE name = ?", (teacher_name,)).fetchone()
+            if not teacher_result:
+                logger.error(f"Teacher not found in database: {teacher_name}")
+                await event.edit("استاد مورد نظر در سیستم یافت نشد. لطفا با پشتیبانی تماس بگیرید.", 
+                               buttons=KeyboardManager.back_to_main())
+                return
+                
+            teacher_id = teacher_result[0]
             
             # Store registration info in user_data
             user_data[sender_id] = {
