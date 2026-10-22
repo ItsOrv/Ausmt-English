@@ -91,6 +91,15 @@ async def register_registration_handlers(bot):
                 
             teacher_id = teacher_result[0]
             
+            course_result = db.cursor.execute("SELECT id FROM courses WHERE term_id = ? AND teacher_id = ?", 
+                                          (term_id, teacher_id)).fetchone()
+            if not course_result:
+                logger.error(f"Course not found in database: term_id={term_id}, teacher_id={teacher_id}")
+                await event.edit("دوره مورد نظر در سیستم یافت نشد. لطفا با پشتیبانی تماس بگیرید.", 
+                               buttons=KeyboardManager.back_to_main())
+                return
+                
+            
             # Store registration info in user_data
             user_data[sender_id] = {
                 'term_id': term_id,
