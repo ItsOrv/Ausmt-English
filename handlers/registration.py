@@ -99,6 +99,7 @@ async def register_registration_handlers(bot):
                                buttons=KeyboardManager.back_to_main())
                 return
                 
+            course_id = course_result[0]
             
             # Store registration info in user_data
             user_data[sender_id] = {
@@ -111,12 +112,15 @@ async def register_registration_handlers(bot):
                 'registration_state': 'awaiting_student_id'
             }
             
-            # Ask for student ID
-            await event.edit("لطفا شماره دانشجویی خود را وارد کنید:")
+            # Ask for student ID or national ID
+            await event.edit("لطفا شماره دانشجویی یا کد ملی خود را وارد کنید:")
             
         except Exception as e:
             logger.error(f"Error extracting course info: {e}")
-            await event.edit("خطایی در فرآیند ثبت‌نام رخ داد. لطفا مجددا تلاش کنید.")
+            await event.edit("""خطایی در فرآیند ثبت‌نام رخ داد.
+
+لطفا از منوی اصلی، گزینه «مشاهده دوره‌ها» را انتخاب کرده و پس از انتخاب ترم و استاد، از صفحه جزئیات دوره اقدام به ثبت‌نام نمایید.""", 
+                           buttons=KeyboardManager.back_to_main())
     
     @bot.on(events.NewMessage(func=lambda e: e.is_private and not e.text.startswith('/')))
     async def message_handler(event):
@@ -132,9 +136,9 @@ async def register_registration_handlers(bot):
             if state == 'awaiting_student_id':
                 student_id = event.text.strip()
                 
-                # Validate student ID (simple validation for now)
-                if not re.match(r'^\d{7,10}$', student_id):
-                    await event.respond("شماره دانشجویی باید بین 7 تا 10 رقم باشد. لطفا مجددا وارد کنید:")
+                # Validate student ID (updated validation - only max length)
+                if not re.match(r'^\d{1,20}$', student_id):
+                    await event.respond("شماره دانشجویی یا کد ملی باید حداکثر ۲۰ رقم باشد. لطفا مجددا وارد کنید:")
                     return
                 
                 # Check student ID in Excel file
