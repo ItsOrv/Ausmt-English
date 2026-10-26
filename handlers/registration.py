@@ -163,7 +163,15 @@ async def register_registration_handlers(bot):
                     
                     await event.respond(confirm_message, buttons=KeyboardManager.confirm_keyboard())
                 else:
-                    await event.respond("شماره دانشجویی وارد شده در سیستم یافت نشد. لطفا مجددا وارد کنید یا با پشتیبانی تماس بگیرید.")
+                    # Student not found - use placeholder values and let them continue
+                    user_data[sender_id]['first_name'] = "در حال بررسی"
+                    user_data[sender_id]['last_name'] = "در حال بررسی"
+                    
+                    # Inform user and let them continue
+                    not_found_message = f"""در لیست فعلی مشخصات شما با شماره **{student_id}** پیدا نشد.
+
+در ساعات آینده بعد از بررسی دقیق‌تر، درخواست تایید اطلاعات برایتان ارسال خواهد شد.
+بدون در نظر گرفتن این مورد می‌توانید به بقیه مراحل ثبت‌نام خود بپردازید.
             
     @bot.on(events.CallbackQuery(pattern=r'confirm'))
     async def confirm_student_info_handler(event):
