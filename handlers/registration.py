@@ -172,6 +172,10 @@ async def register_registration_handlers(bot):
 
 در ساعات آینده بعد از بررسی دقیق‌تر، درخواست تایید اطلاعات برایتان ارسال خواهد شد.
 بدون در نظر گرفتن این مورد می‌توانید به بقیه مراحل ثبت‌نام خود بپردازید.
+
+آیا مایل به ادامه ثبت‌نام هستید؟"""
+                    
+                    await event.respond(not_found_message, buttons=KeyboardManager.confirm_keyboard())
             
     @bot.on(events.CallbackQuery(pattern=r'confirm'))
     async def confirm_student_info_handler(event):
@@ -268,13 +272,16 @@ async def register_registration_handlers(bot):
 ساعات کاری: شنبه تا چهارشنبه، 8 الی 16"""
                 
                 # Notify admin
+                needs_verification = user_data[sender_id]['first_name'] == "در حال بررسی"
+                verification_note = "\n⚠️ نیاز به بررسی هویت دانشجو (اطلاعات در سیستم یافت نشد)" if needs_verification else ""
+                
                 admin_message = f"""درخواست پرداخت حضوری جدید:
 
 نام و نام خانوادگی: {user_data[sender_id]['first_name']} {user_data[sender_id]['last_name']}
-شماره دانشجویی: {user_data[sender_id]['student_id']}
+شماره دانشجویی/کد ملی: {user_data[sender_id]['student_id']}
 دوره: {user_data[sender_id]['term_name']} با استاد {user_data[sender_id]['teacher_name']}
 نوع پرداخت: {'قسطی' if payment_method == 'installment' else 'کامل'}
-مبلغ: {payment_amount:,} تومان"""
+مبلغ: {payment_amount:,} تومان{verification_note}"""
                 
                 try:
                     admin_id = Config.ADMIN_ID
@@ -321,6 +328,7 @@ async def register_registration_handlers(bot):
                 )
                 
                 # Notify admin
+                needs_verification = user_data[sender_id]['first_name'] == "در حال بررسی"
                 admin_message = f"""درخواست بررسی پرداخت کارت به کارت جدید:
 
 نام و نام خانوادگی: {user_data[sender_id]['first_name']} {user_data[sender_id]['last_name']}
