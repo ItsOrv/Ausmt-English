@@ -329,13 +329,15 @@ async def register_registration_handlers(bot):
                 
                 # Notify admin
                 needs_verification = user_data[sender_id]['first_name'] == "در حال بررسی"
+                verification_note = "\n⚠️ نیاز به بررسی هویت دانشجو (اطلاعات در سیستم یافت نشد)" if needs_verification else ""
+                
                 admin_message = f"""درخواست بررسی پرداخت کارت به کارت جدید:
 
 نام و نام خانوادگی: {user_data[sender_id]['first_name']} {user_data[sender_id]['last_name']}
-شماره دانشجویی: {user_data[sender_id]['student_id']}
+شماره دانشجویی/کد ملی: {user_data[sender_id]['student_id']}
 دوره: {user_data[sender_id]['term_name']} با استاد {user_data[sender_id]['teacher_name']}
 نوع پرداخت: {'قسطی' if user_data[sender_id]['payment_method'] == 'installment' else 'کامل'}
-مبلغ: {user_data[sender_id]['payment_amount']:,} تومان"""
+مبلغ: {user_data[sender_id]['payment_amount']:,} تومان{verification_note}"""
                 
                 # Make registration ID available to admin for approval/rejection
                 user_data[sender_id]['receipt_data'] = {
@@ -362,18 +364,19 @@ async def register_registration_handlers(bot):
             else:
                 await event.respond("خطا در دریافت تصویر رسید. لطفا مجددا تلاش کنید.")
     
-    @bot.on(events.NewMessage(pattern='📄 پیگیری وضعیت ثبت‌نام و پرداخت'))
+    @bot.on(events.CallbackQuery(pattern=r'check_registration_status'))
     async def check_status_handler(event):
         """Handler for checking registration status."""
         sender = await event.get_sender()
         sender_id = sender.id
         
-        # Get user registrations
+        # Get user's registrations from database
         registrations = db.get_user_registrations(sender_id)
         
         if not registrations:
-            await event.respond("شما هیچ ثبت‌نامی انجام نداده‌اید.", 
-                                buttons=KeyboardManager.back_to_main())
+            await event.edit("""شما هیچ ثبت‌نامی در سیستم ندارید.
+
+برای ثبت‌نام در دوره‌ها، از منوی اصلی گزینه «مشاهده دوره‌ها» را انتخاب کنید.""", buttons=KeyboardManager.back_to_main())
             return
         
         # Format registration information
