@@ -379,11 +379,18 @@ async def register_registration_handlers(bot):
 برای ثبت‌نام در دوره‌ها، از منوی اصلی گزینه «مشاهده دوره‌ها» را انتخاب کنید.""", buttons=KeyboardManager.back_to_main())
             return
         
-        # Format registration information
-        status_message = "**وضعیت ثبت‌نام و پرداخت‌های شما:**\n\n"
+        # Format registrations list
+        message = "**ثبت‌نام‌های شما:**\n\n"
         
         for i, reg in enumerate(registrations, 1):
-            reg_id, term_name, teacher_name, price, payment_status, first_payment, second_payment, payment_type, payment_method, reg_date = reg
+            # Unpack the registration data to match the database columns
+            # From the SQL query, the columns are:
+            # r.id, tm.name as term_name, t.name as teacher_name, c.price, 
+            # r.payment_status, r.first_payment_confirmed, r.second_payment_confirmed,
+            # r.payment_type, r.payment_method, r.registration_date
+            
+            reg_id = reg[0]
+            term_name = reg[1]
             
             # Format payment status
             if payment_status == 'confirmed':
