@@ -391,6 +391,15 @@ async def register_registration_handlers(bot):
             
             reg_id = reg[0]
             term_name = reg[1]
+            teacher_name = reg[2]
+            price = reg[3]
+            payment_status = reg[4]
+            first_payment = reg[5]
+            second_payment = reg[6]
+            payment_type = reg[7]
+            payment_method = reg[8]
+            # registration_date = reg[9] (not used here)
+            
             
             # Format payment status
             if payment_status == 'confirmed':
