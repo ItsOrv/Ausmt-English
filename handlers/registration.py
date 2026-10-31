@@ -400,12 +400,18 @@ async def register_registration_handlers(bot):
             payment_method = reg[8]
             # registration_date = reg[9] (not used here)
             
+            payment_info = f"قسط {'دوم' if second_payment else 'اول'}" if payment_method == 'installment' else "پرداخت کامل"
+            payment_amount = price // 2 if payment_method == 'installment' and not second_payment else price
             
             # Format payment status
-            if payment_status == 'confirmed':
-                status_text = "✅ تأیید شده"
-            elif payment_status == 'rejected':
-                status_text = "❌ رد شده"
+            if payment_status == 'pending':
+                status_text = "در انتظار تأیید"
+            elif payment_status == 'approved':
+                if payment_method == 'installment' and not second_payment:
+                    status_text = "قسط اول تأیید شده"
+                    # Add button for second payment
+                    second_payment_button = KeyboardManager.second_payment_menu(reg_id)
+                else:
             else:
                 status_text = "⏳ در انتظار تأیید"
             
