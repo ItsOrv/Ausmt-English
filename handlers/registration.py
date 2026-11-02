@@ -412,14 +412,13 @@ async def register_registration_handlers(bot):
                     # Add button for second payment
                     second_payment_button = KeyboardManager.second_payment_menu(reg_id)
                 else:
+                    status_text = "تأیید شده"
+                    second_payment_button = None
             else:
-                status_text = "⏳ در انتظار تأیید"
+                status_text = "نامشخص"
+                second_payment_button = None
             
-            # Format payment method
-            if payment_method == 'installment':
-                if first_payment and second_payment:
-                    payment_text = "پرداخت قسطی (هر دو قسط پرداخت شده)"
-                elif first_payment:
+            message += f"""--- دوره شماره {i} ---
                     payment_text = "پرداخت قسطی (قسط اول پرداخت شده)"
                 else:
                     payment_text = "پرداخت قسطی (هیچ قسطی پرداخت نشده)"
