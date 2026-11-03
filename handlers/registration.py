@@ -419,16 +419,8 @@ async def register_registration_handlers(bot):
                 second_payment_button = None
             
             message += f"""--- دوره شماره {i} ---
-                    payment_text = "پرداخت قسطی (قسط اول پرداخت شده)"
-                else:
-                    payment_text = "پرداخت قسطی (هیچ قسطی پرداخت نشده)"
-            else:
-                payment_text = "پرداخت کامل"
-            
-            # Format message
-            status_message += f"""--- ثبت‌نام شماره {i} ---
 دوره: {term_name} با استاد {teacher_name}
-نوع پرداخت: {payment_type} ({payment_text})
+نوع پرداخت: {payment_type} ({payment_info})
 وضعیت: {status_text}
 تاریخ ثبت‌نام: {reg_date}
 """
