@@ -421,18 +421,15 @@ async def register_registration_handlers(bot):
             message += f"""--- دوره شماره {i} ---
 دوره: {term_name} با استاد {teacher_name}
 نوع پرداخت: {payment_type} ({payment_info})
+مبلغ: {payment_amount:,} تومان
 وضعیت: {status_text}
-تاریخ ثبت‌نام: {reg_date}
+
 """
             
-            # Add second payment button if needed
-            if payment_method == 'installment' and first_payment and not second_payment and payment_status == 'confirmed':
-                user_data[sender_id] = {
-                    'registration_id': reg_id,
-                    'term_name': term_name,
-                    'teacher_name': teacher_name,
-                    'payment_amount': price // 2,  # Half price for second installment
-                    'payment_type': payment_type
+            # If registration is approved and needs second payment, send separate message with payment button
+            if payment_status == 'approved' and payment_method == 'installment' and not second_payment:
+                second_payment_message = f"""برای پرداخت قسط دوم دوره {term_name} با استاد {teacher_name} به مبلغ {price // 2:,} تومان، از دکمه زیر استفاده کنید:"""
+                await bot.send_message(sender_id, second_payment_message, buttons=second_payment_button)
                 }
                 
                 status_message += "\nبرای پرداخت قسط دوم از دکمه زیر استفاده کنید:"
