@@ -430,15 +430,9 @@ async def register_registration_handlers(bot):
             if payment_status == 'approved' and payment_method == 'installment' and not second_payment:
                 second_payment_message = f"""برای پرداخت قسط دوم دوره {term_name} با استاد {teacher_name} به مبلغ {price // 2:,} تومان، از دکمه زیر استفاده کنید:"""
                 await bot.send_message(sender_id, second_payment_message, buttons=second_payment_button)
-                }
-                
-                status_message += "\nبرای پرداخت قسط دوم از دکمه زیر استفاده کنید:"
-                
-                await event.respond(status_message, 
-                                   buttons=KeyboardManager.second_payment_menu(reg_id))
-                return
         
-        await event.respond(status_message, buttons=KeyboardManager.back_to_main())
+        # Send main message with back button
+        await event.edit(message, buttons=KeyboardManager.back_to_main())
     
     @bot.on(events.CallbackQuery(pattern=r'pay_second_installment_(\d+)'))
     async def second_payment_handler(event):
