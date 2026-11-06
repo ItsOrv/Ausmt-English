@@ -474,9 +474,13 @@ async def register_registration_handlers(bot):
             admin_message = f"""درخواست پرداخت حضوری قسط دوم:
 
 نام و نام خانوادگی: {registration[15]} {registration[16]}
-شماره دانشجویی: {registration[2]}
+شماره دانشجویی/کد ملی: {registration[2]}
 دوره: {registration[19]} با استاد {registration[18]}
 مبلغ: {user_data[sender_id]['payment_amount']:,} تومان"""
+            
+            # Check if the name indicates the user needs verification
+            if registration[15] == "در حال بررسی":
+                admin_message += "\n⚠️ نیاز به بررسی هویت دانشجو (اطلاعات در سیستم یافت نشد)"
             
             try:
                 admin_id = Config.ADMIN_ID
@@ -522,8 +526,12 @@ async def register_registration_handlers(bot):
         try:
             lines = message_text.split('\n')
             name_line = [line for line in lines if "نام و نام خانوادگی:" in line][0]
-            student_id_line = [line for line in lines if "شماره دانشجویی:" in line][0]
+            # Check both formats for student ID line
+            student_id_line = next((line for line in lines if "شماره دانشجویی/کد ملی:" in line or "شماره دانشجویی:" in line), None)
             
+            if not student_id_line:
+                raise Exception("Student ID line not found in message")
+                
             name = name_line.split(": ")[1].strip()
             student_id = student_id_line.split(": ")[1].strip()
             
