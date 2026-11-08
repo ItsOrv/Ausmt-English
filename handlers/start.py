@@ -21,10 +21,16 @@ async def register_start_handlers(bot):
     async def start_handler(event):
         """Handler for /start command."""
         sender = await event.get_sender()
-        logger.info(f"Start command received from {sender.id}")
+        sender_id = sender.id
+        logger.info(f"Start command received from {sender_id}")
         
-        # Welcome message with user's first name
-        welcome_message = f"""سلام {sender.first_name}! 👋
+        # Check if sender is admin
+        if str(sender_id) == str(Config.ADMIN_ID):
+            logger.info(f"Admin identified: {sender_id}, redirecting to admin menu")
+            # Instead of trying to send a separate /admin command, just use the admin handler directly
+            admin_message = """🔐 **پنل مدیریت**
+
+به پنل مدیریت ربات ثبت‌نام دوره‌های زبان خوش آمدید.
 
 به ربات ثبت‌نام دوره‌های زبان انجمن خوش آمدید.
 لطفا از منوی زیر گزینه مورد نظر خود را انتخاب کنید:"""
