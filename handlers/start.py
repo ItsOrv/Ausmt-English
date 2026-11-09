@@ -31,12 +31,18 @@ async def register_start_handlers(bot):
             admin_message = """🔐 **پنل مدیریت**
 
 به پنل مدیریت ربات ثبت‌نام دوره‌های زبان خوش آمدید.
+لطفا از منوی زیر گزینه مورد نظر خود را انتخاب کنید:"""
+            
+            await event.respond(admin_message, buttons=KeyboardManager.admin_menu())
+        else:
+            # Welcome message with user's first name
+            welcome_message = f"""سلام {sender.first_name}! 👋
 
 به ربات ثبت‌نام دوره‌های زبان انجمن خوش آمدید.
 لطفا از منوی زیر گزینه مورد نظر خود را انتخاب کنید:"""
-        
-        # Send welcome message with main menu keyboard
-        await event.respond(welcome_message, buttons=KeyboardManager.main_menu())
+            
+            # Send welcome message with main menu keyboard for regular users
+            await event.respond(welcome_message, buttons=KeyboardManager.main_menu())
     
     @bot.on(events.NewMessage(pattern='📚 مشاهده دوره‌ها'))
     async def view_courses_handler(event):
