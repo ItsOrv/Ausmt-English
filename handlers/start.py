@@ -44,13 +44,13 @@ async def register_start_handlers(bot):
             # Send welcome message with main menu keyboard for regular users
             await event.respond(welcome_message, buttons=KeyboardManager.main_menu())
     
-    @bot.on(events.NewMessage(pattern='📚 مشاهده دوره‌ها'))
+    @bot.on(events.CallbackQuery(pattern=r'view_courses'))
     async def view_courses_handler(event):
         """Handler for viewing courses."""
         # Get all terms from database
         terms = db.get_terms()
         
-        await event.respond("لطفا ترم مورد نظر خود را انتخاب کنید:", 
+        await event.edit("لطفا ترم مورد نظر خود را انتخاب کنید:", 
                            buttons=KeyboardManager.terms_menu(terms))
     
     @bot.on(events.CallbackQuery(pattern=r'term_(\d+)'))
@@ -155,13 +155,13 @@ async def register_start_handlers(bot):
         await event.edit("لطفا استاد مورد نظر خود را انتخاب کنید:",
                          buttons=KeyboardManager.teachers_menu(teachers))
     
-    @bot.on(events.NewMessage(pattern='ℹ️ درباره انجمن'))
+    @bot.on(events.CallbackQuery(pattern=r'about_association'))
     async def about_handler(event):
         """Handler for about the association."""
         # Get about information from database
         about = db.get_about()
         
-        if about:
+        if about and len(about) == 2:
             title, content = about
             about_message = f"""**{title}**
 
@@ -169,17 +169,19 @@ async def register_start_handlers(bot):
         else:
             about_message = "اطلاعاتی درباره انجمن وجود ندارد."
         
-        await event.respond(about_message, buttons=KeyboardManager.back_to_main())
+        await event.edit(about_message, buttons=KeyboardManager.back_to_main())
     
-    @bot.on(events.NewMessage(pattern='❓ سوالات متداول'))
+    @bot.on(events.CallbackQuery(pattern=r'faq'))
     async def faq_handler(event):
         """Handler for FAQ."""
         # Get FAQ items from database
         faq_items = db.get_faq()
         
-        if faq_items:
+        if faq_items and len(faq_items) > 0:
             faq_message = "**سوالات متداول**\n\n"
-            for i, (question, answer) in enumerate(faq_items, 1):
+            for i, item in enumerate(faq_items, 1):
+                # Skip the ID field and use only question and answer
+                faq_id, question, answer = item
                 faq_message += f"**{i}. {question}**\n{answer}\n\n"
         else:
             faq_message = "در حال حاضر سوالی در بخش سوالات متداول وجود ندارد."
