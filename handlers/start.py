@@ -186,9 +186,9 @@ async def register_start_handlers(bot):
         else:
             faq_message = "در حال حاضر سوالی در بخش سوالات متداول وجود ندارد."
         
-        await event.respond(faq_message, buttons=KeyboardManager.back_to_main())
+        await event.edit(faq_message, buttons=KeyboardManager.back_to_main())
     
-    @bot.on(events.NewMessage(pattern='📞 ارتباط با پشتیبانی'))
+    @bot.on(events.CallbackQuery(pattern=r'contact_support'))
     async def contact_support_handler(event):
         """Handler for contacting support."""
         support_message = """**ارتباط با پشتیبانی**
@@ -200,6 +200,12 @@ async def register_start_handlers(bot):
 🌐 **کانال تلگرام**: @language_association
 ⏰ **ساعات پاسخگویی**: شنبه تا چهارشنبه، ساعت 8 تا 16"""
         
-        await event.respond(support_message, buttons=KeyboardManager.back_to_main())
+        await event.edit(support_message, buttons=KeyboardManager.back_to_main())
+    
+    @bot.on(events.CallbackQuery(pattern=r'check_registration_status'))
+    async def check_registration_status_handler(event):
+        """Handler for checking registration status."""
+        # This handler would normally check the user's registration status
+        sender = await event.get_sender()
     
     logger.info("Start and main menu handlers registered successfully") 
