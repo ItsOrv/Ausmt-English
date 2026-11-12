@@ -207,5 +207,12 @@ async def register_start_handlers(bot):
         """Handler for checking registration status."""
         # This handler would normally check the user's registration status
         sender = await event.get_sender()
+        
+        # For now, redirect to a simple message
+        status_message = """برای پیگیری وضعیت ثبت‌نام و پرداخت خود، لطفا شماره دانشجویی خود را وارد کنید.
+
+یا با پشتیبانی تماس بگیرید."""
+        
+        await event.edit(status_message, buttons=KeyboardManager.back_to_main())
     
     logger.info("Start and main menu handlers registered successfully") 

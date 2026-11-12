@@ -10,6 +10,7 @@ from utils.config import Config
 from handlers.start import register_start_handlers
 from handlers.registration import register_registration_handlers
 from handlers.admin import register_admin_handlers
+from handlers.admin_utils import process_admin_message
 
 # Set up logging
 logging.basicConfig(
@@ -36,8 +37,6 @@ async def main():
     # Initialize database
     db = Database()
     
-    # Add sample data for testing
-    db.add_sample_data()
     logger.info("Sample data added to database.")
     
     # Create the Telegram client
