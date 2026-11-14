@@ -37,12 +37,16 @@ async def main():
     # Initialize database
     db = Database()
     
-    logger.info("Sample data added to database.")
-    
     # Create the Telegram client
     bot = TelegramClient('language_course_bot', Config.API_ID, Config.API_HASH)
     
-    # Register handlers
+    # Register global message handler for admin text input
+    @bot.on(events.NewMessage(func=lambda e: e.text and not e.text.startswith('/')))
+    async def handle_text_messages(event):
+        """Handler for text messages that could be part of admin workflows."""
+        # Try to process as admin message first
+        processed = await process_admin_message(event)
+        if processed:
     await register_start_handlers(bot)
     await register_registration_handlers(bot)
     await register_admin_handlers(bot)
