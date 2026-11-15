@@ -47,6 +47,12 @@ async def main():
         # Try to process as admin message first
         processed = await process_admin_message(event)
         if processed:
+            return
+        
+        # If not processed as admin message, can add other text message handlers here
+        # or just ignore the message
+    
+    # Register feature-specific handlers
     await register_start_handlers(bot)
     await register_registration_handlers(bot)
     await register_admin_handlers(bot)
