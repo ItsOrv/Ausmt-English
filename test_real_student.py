@@ -11,3 +11,12 @@ student_emails = [
 ]
 
 print("Testing student lookup by email:")
+for email in student_emails:
+    print(f"\nLooking up student with email: {email}")
+    exists, first_name, last_name = handler.check_student_id(email)
+    
+    if exists:
+        print(f"✅ Found student: {first_name} {last_name}")
+    else:
+        print(f"❌ Student not found")
+
