@@ -21,7 +21,7 @@ class Config:
     BOT_TOKEN = os.getenv('BOT_TOKEN')
     
     # Admin Telegram ID
-    ADMIN_ID = int(os.getenv('ADMIN_ID', 0))
+    ADMIN_ID_RAW = os.getenv('ADMIN_ID', '0')
     
     # Payment information
     CARD_NUMBER = os.getenv('CARD_NUMBER', '6219-xxxx-xxxx-xxxx')

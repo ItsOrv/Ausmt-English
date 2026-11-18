@@ -20,3 +20,12 @@ for email in student_emails:
     else:
         print(f"❌ Student not found")
 
+# Try with a non-existent email
+non_existent_email = "nonexistent@example.com"
+print(f"\nLooking up non-existent email: {non_existent_email}")
+exists, first_name, last_name = handler.check_student_id(non_existent_email)
+
+if exists:
+    print(f"Found student: {first_name} {last_name}")
+else:
+    print("❌ Student not found (expected result)") 
