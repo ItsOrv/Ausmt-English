@@ -29,17 +29,20 @@ class ExcelHandler:
             'faculty': column_index_from_string(Config.FACULTY_COLUMN) - 1,
             'major': column_index_from_string(Config.MAJOR_COLUMN) - 1,
             'education_level': column_index_from_string(Config.EDUCATION_LEVEL_COLUMN) - 1,
-            'phone': column_index_from_string(Config.PHONE_COLUMN) - 1
+            'phone': column_index_from_string(Config.PHONE_COLUMN) - 1,
+            # Add columns for national ID and student ID
+            'national_id': column_index_from_string(Config.NATIONAL_ID_COLUMN) - 1 if hasattr(Config, 'NATIONAL_ID_COLUMN') else column_index_from_string('G') - 1,
+            'student_id': column_index_from_string(Config.STUDENT_ID_COLUMN) - 1 if hasattr(Config, 'STUDENT_ID_COLUMN') else column_index_from_string('I') - 1
         }
         self._validate_excel_file()
     
     def _validate_excel_file(self):
-        """Validate that the Excel file exists, if not create a sample one."""
+        """Validate that the Excel file exists."""
         if not os.path.exists(self.excel_path):
             # Create directory if it doesn't exist
             os.makedirs(os.path.dirname(self.excel_path), exist_ok=True)
-            
-            # Create a workbook with sample data
+            logger.error(f"Excel file not found at {self.excel_path}. Please add a valid student data file.")
+            # We won't create a sample file as we now have a real data file
             wb = openpyxl.Workbook()
             ws = wb.active
             

@@ -62,7 +62,9 @@ class Config:
         # Check if ADMIN_ID is a valid integer
         try:
             if cls.ADMIN_ID == 0:
-        except ValueError:
+                logger.warning("ADMIN_ID is set to 0, which might indicate a problem")
+            logger.info(f"Final ADMIN_ID validation: {cls.ADMIN_ID} (type: {type(cls.ADMIN_ID)})")
+        except (ValueError, TypeError):
             logger.error("ADMIN_ID must be a valid integer (Telegram user ID)")
             return False
             
