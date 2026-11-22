@@ -43,15 +43,6 @@ class ExcelHandler:
             os.makedirs(os.path.dirname(self.excel_path), exist_ok=True)
             logger.error(f"Excel file not found at {self.excel_path}. Please add a valid student data file.")
             # We won't create a sample file as we now have a real data file
-            wb = openpyxl.Workbook()
-            ws = wb.active
-            
-            # Create sample data with cells in the correct columns
-            sample_data = [
-                # Student 1
-                ('9512345', 'محمد', 'احمدی', 'علی', 'مهندسی', 'کامپیوتر', 'کارشناسی', 'mohammad@example.com', '09123456789'),
-                # Student 2
-                ('9623456', 'علی', 'محمدی', 'حسن', 'علوم پایه', 'فیزیک', 'کارشناسی ارشد', 'ali@example.com', '09123456788'),
                 # Student 3
                 ('9734567', 'فاطمه', 'حسینی', 'محمود', 'علوم انسانی', 'روانشناسی', 'کارشناسی', 'fateme@example.com', '09123456787'),
                 # Student 4
