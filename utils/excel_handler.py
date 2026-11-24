@@ -43,15 +43,6 @@ class ExcelHandler:
             os.makedirs(os.path.dirname(self.excel_path), exist_ok=True)
             logger.error(f"Excel file not found at {self.excel_path}. Please add a valid student data file.")
             # We won't create a sample file as we now have a real data file
-            for row_idx, student in enumerate(sample_data, start=1):
-                ws.cell(row=row_idx, column=student_id_col+1, value=student[0])
-                
-                # Add other data in their respective columns
-                ws.cell(row=row_idx, column=self.column_indices['email']+1, value=student[7])
-                ws.cell(row=row_idx, column=self.column_indices['first_name']+1, value=student[1])
-                ws.cell(row=row_idx, column=self.column_indices['last_name']+1, value=student[2])
-                ws.cell(row=row_idx, column=self.column_indices['father_name']+1, value=student[3])
-                ws.cell(row=row_idx, column=self.column_indices['faculty']+1, value=student[4])
                 ws.cell(row=row_idx, column=self.column_indices['major']+1, value=student[5])
                 ws.cell(row=row_idx, column=self.column_indices['education_level']+1, value=student[6])
                 ws.cell(row=row_idx, column=self.column_indices['phone']+1, value=student[8])
