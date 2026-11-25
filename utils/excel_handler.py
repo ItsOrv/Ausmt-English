@@ -43,17 +43,11 @@ class ExcelHandler:
             os.makedirs(os.path.dirname(self.excel_path), exist_ok=True)
             logger.error(f"Excel file not found at {self.excel_path}. Please add a valid student data file.")
             # We won't create a sample file as we now have a real data file
-                ws.cell(row=row_idx, column=self.column_indices['major']+1, value=student[5])
-                ws.cell(row=row_idx, column=self.column_indices['education_level']+1, value=student[6])
-                ws.cell(row=row_idx, column=self.column_indices['phone']+1, value=student[8])
-            
-            # Save the workbook
-            wb.save(self.excel_path)
-            logger.info(f"Created sample Excel file at {self.excel_path}")
     
     def check_student_id(self, student_id):
         """
-        Check if a student ID exists in the Excel file.
+        Check if a student ID or national ID exists in the Excel file.
+        Searches for matches in both national_id (column G) and student_id (column I) columns.
         
         Args:
             student_id (str): Student ID to check
