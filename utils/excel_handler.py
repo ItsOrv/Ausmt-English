@@ -50,7 +50,7 @@ class ExcelHandler:
         Searches for matches in both national_id (column G) and student_id (column I) columns.
         
         Args:
-            student_id (str): Student ID to check
+            student_id (str): Student ID or national ID to check
             
         Returns:
             tuple: (exists, first_name, last_name) or (False, None, None) if not found
@@ -63,19 +63,19 @@ class ExcelHandler:
             # Convert student_id to string to ensure proper comparison
             student_id = str(student_id)
             
+            logger.info(f"Looking for student ID or national ID: {student_id}")
+            
             # Find the student
             found = False
             first_name = None
             last_name = None
             
-            # Debug: Print all student IDs in the Excel file
-            logger.info(f"Looking for student ID: {student_id}")
-            logger.info("Student IDs in the Excel file:")
-            for row in ws.iter_rows(min_row=1, max_col=1, max_row=ws.max_row):
-                cell_value = str(row[0].value) if row[0].value is not None else ""
-                logger.info(f"  {cell_value}")
+            # We'll search in both national_id (column G) and student_id (column I) 
+            for row in ws.iter_rows(min_row=2, max_col=ws.max_column, max_row=ws.max_row):
+                # Check national ID
+                national_id_value = str(row[self.column_indices['national_id']].value).strip() if row[self.column_indices['national_id']].value is not None else ""
                 
-            # Assuming student_id is in column A (index 0)
+                # Check student ID
             for row in ws.iter_rows(min_row=1, max_col=ws.max_column, max_row=ws.max_row):
                 cell_value = str(row[0].value) if row[0].value is not None else ""
                 logger.info(f"Comparing '{cell_value}' with '{student_id}'")
