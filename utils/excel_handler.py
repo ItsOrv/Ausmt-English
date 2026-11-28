@@ -76,16 +76,17 @@ class ExcelHandler:
                 national_id_value = str(row[self.column_indices['national_id']].value).strip() if row[self.column_indices['national_id']].value is not None else ""
                 
                 # Check student ID
-            for row in ws.iter_rows(min_row=1, max_col=ws.max_column, max_row=ws.max_row):
-                cell_value = str(row[0].value) if row[0].value is not None else ""
-                logger.info(f"Comparing '{cell_value}' with '{student_id}'")
+                student_id_value = str(row[self.column_indices['student_id']].value).strip() if row[self.column_indices['student_id']].value is not None else ""
                 
-                if cell_value == student_id:
-                    logger.info(f"Match found! Fetching first_name from column index {self.column_indices['first_name']}")
-                    logger.info(f"Fetching last_name from column index {self.column_indices['last_name']}")
+                # Compare with input (which could be national ID or student ID)
+                if national_id_value == student_id or student_id_value == student_id:
+                    logger.info(f"Match found for ID: {student_id}")
                     
+                    # Get name and last name from the columns specified in config
                     first_name = row[self.column_indices['first_name']].value
                     last_name = row[self.column_indices['last_name']].value
+                    
+                    # Handle case where name might be None
                     logger.info(f"Found student: {first_name} {last_name}")
                     found = True
                     break
