@@ -18,9 +18,9 @@ class KeyboardManager:
     def main_menu():
         """Create main menu keyboard."""
         keyboard = [
-            [Button.text("📚 مشاهده دوره‌ها", resize=True)],
-            [Button.text("📄 پیگیری وضعیت ثبت‌نام و پرداخت", resize=True)],
-            [Button.text("ℹ️ درباره انجمن", resize=True)],
+            [Button.inline("📚 مشاهده دوره‌ها", data="view_courses")],
+            [Button.inline("📄 پیگیری وضعیت ثبت‌نام و پرداخت", data="check_registration_status")],
+            [Button.inline("ℹ️ درباره انجمن", data="about_association")],
             [Button.text("❓ سوالات متداول", resize=True)],
             [Button.text("📞 ارتباط با پشتیبانی", resize=True)]
         ]

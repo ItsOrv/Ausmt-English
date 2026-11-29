@@ -87,6 +87,11 @@ class ExcelHandler:
                     last_name = row[self.column_indices['last_name']].value
                     
                     # Handle case where name might be None
+                    if first_name is None:
+                        first_name = "نام نامشخص"
+                    if last_name is None:
+                        last_name = "نام خانوادگی نامشخص"
+                        
                     logger.info(f"Found student: {first_name} {last_name}")
                     found = True
                     break
@@ -95,4 +100,6 @@ class ExcelHandler:
                 
         except Exception as e:
             logger.error(f"Error checking student ID: {e}")
+            import traceback
+            logger.error(traceback.format_exc())
             return False, None, None 
