@@ -137,5 +137,14 @@ class KeyboardManager:
             [Button.inline("📨 ارسال پیام گروهی", data="admin_broadcast")],
             [Button.inline("📈 آمار و گزارشات", data="admin_statistics")],
             [Button.inline("❓ مدیریت سوالات متداول", data="admin_manage_faq")],
+            [Button.inline("🔙 خروج از پنل مدیریت", data="exit_admin_panel")]
+        ]
+        return keyboard
+    
+    @staticmethod
+    def back_to_admin_menu():
+        """Create back to admin menu keyboard."""
+        keyboard = [
+            [Button.inline("🔙 بازگشت به منوی مدیریت", data="back_to_admin_menu")]
         ]
         return keyboard 
